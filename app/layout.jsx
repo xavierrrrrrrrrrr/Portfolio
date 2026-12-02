@@ -10,9 +10,9 @@ export const viewport = {
 };
 
 export const metadata = {
-  title: "Xavier Boudreault — Portfolio & Creative Tech",
+  title: "Xavier Boudreault — B2B Product Studio",
   description:
-    "Full-stack software engineering meets editorial art direction. Building resilient digital products, interactive media, and tactile web interfaces.",
+    "Digital products engineered to earn trust. Full-stack web platforms, automations, and interactive experiences from first prototype to production.",
   icons: {
     icon: "/favicon.ico",
   },

@@ -28,7 +28,7 @@ export default function Footer() {
   }, []);
 
   return (
-    <footer className="bg-[#f5f1e8] py-12 sm:py-14 text-[#1f2119] border-t border-[#ddd4c0]">
+    <footer className="border-t border-[#ddd4c0] bg-[linear-gradient(to_bottom,#f8f2e6,#f5f1e8)] py-12 text-[#1f2119] sm:py-14">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-12 gap-8 items-start mb-10 sm:mb-12">
           {/* Col 1: Wordmark & Bio */}
@@ -51,7 +51,7 @@ export default function Footer() {
             </h4>
             <div className="flex flex-wrap gap-x-4 gap-y-2 text-xs font-editorial-mono text-[#585a49]">
               <a
-                className="hover:text-[#1f2119] hover:underline underline-offset-4 py-1"
+                className="hover:text-[#2f6b45] hover:underline underline-offset-4 py-1"
                 href="https://github.com/xavierrrrrrrrrrr"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -59,7 +59,7 @@ export default function Footer() {
                 GitHub
               </a>
               <a
-                className="hover:text-[#1f2119] hover:underline underline-offset-4 py-1"
+                className="hover:text-[#2f6b45] hover:underline underline-offset-4 py-1"
                 href="https://x.com"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -67,7 +67,7 @@ export default function Footer() {
                 X / Twitter
               </a>
               <a
-                className="hover:text-[#1f2119] hover:underline underline-offset-4 py-1"
+                className="hover:text-[#2f6b45] hover:underline underline-offset-4 py-1"
                 href="https://linkedin.com"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -75,7 +75,7 @@ export default function Footer() {
                 LinkedIn
               </a>
               <a
-                className="hover:text-[#1f2119] hover:underline underline-offset-4 py-1"
+                className="hover:text-[#2f6b45] hover:underline underline-offset-4 py-1"
                 href="https://bsky.app"
                 target="_blank"
                 rel="noopener noreferrer"

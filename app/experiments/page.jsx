@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useLanguage } from "../context/LanguageContext";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
+import PageIntro from "../components/PageIntro";
 
 export default function ExperimentsPage() {
   const { language } = useLanguage();
@@ -79,9 +80,9 @@ export default function ExperimentsPage() {
       ctx.fillRect(0, 0, w, h);
 
       // Phosphor green wave
-      ctx.strokeStyle = "#34d399";
+      ctx.strokeStyle = "#93c08a";
       ctx.lineWidth = 2.5;
-      ctx.shadowColor = "#34d399";
+      ctx.shadowColor = "#93c08a";
       ctx.shadowBlur = glow;
       ctx.beginPath();
 
@@ -112,15 +113,15 @@ export default function ExperimentsPage() {
   }, [glow, scanlines, crtFreq]);
 
   return (
-    <div className="bg-[#f5f1e8] text-[#1f2119] font-editorial-mono antialiased selection:bg-[#2f6b45] selection:text-white min-h-screen flex flex-col justify-between">
+    <div className="page-shell">
       <Header />
 
-      <main className="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 py-10 sm:py-16 w-full">
+      <main className="site-main flex-1">
         {/* Breadcrumb */}
         <div className="mb-6 sm:mb-8">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-xs uppercase tracking-wider text-[#716d5e] hover:text-[#1f2119] transition-colors"
+            className="inline-flex items-center gap-2 text-xs uppercase tracking-wider text-[#716d5e] transition-colors hover:text-[#2f6b45]"
           >
             <span>←</span>
             <span>{isFr ? "Retour à l'accueil" : "Back to Home"}</span>
@@ -128,46 +129,42 @@ export default function ExperimentsPage() {
         </div>
 
         {/* Page Header */}
-        <div className="mb-12 sm:mb-16">
-          <span className="text-xs font-editorial-mono uppercase tracking-widest text-[#c0802c] font-bold block mb-2">
-            {isFr ? "Laboratoire de Recherche & Expérimentations" : "The Living Feed & Research Lab"}
-          </span>
-          <h1 className="font-editorial-serif text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight text-[#1f2119] mb-3 sm:mb-4">
-            {isFr ? "Expérimentations & Outils." : "Experiments & Dispatches."}
-          </h1>
-          <p className="font-editorial-serif italic text-xl sm:text-3xl text-[#585a49] max-w-3xl leading-relaxed">
-            {isFr
+        <PageIntro
+          eyebrow={isFr ? "Laboratoire de Recherche & Expérimentations" : "The Living Feed & Research Lab"}
+          title={isFr ? "Expérimentations & Outils." : "Experiments & Dispatches."}
+          lead={
+            isFr
               ? "Des prototypes interactifs, des outils typographiques algorithmiques et des essais explorant les limites du navigateur."
-              : "Interactive shader playgrounds, algorithmic typography calculators, and editorial essays exploring web craft."}
-          </p>
-        </div>
+              : "Interactive shader playgrounds, algorithmic typography calculators, and editorial essays exploring web craft."
+          }
+        />
 
         {/* 4 Interactive Stations */}
         <div className="space-y-10 sm:space-y-16">
           {/* Station 01: Bespoke CRT Shader Pass */}
-          <section className="bg-white border border-[#ddd4c0] rounded-2xl p-5 sm:p-8 lg:p-10 shadow-2xs">
-            <div className="flex flex-wrap justify-between items-center pb-3 sm:pb-4 mb-4 sm:mb-6 border-b border-black/10 gap-3">
+          <section className="surface-card p-5 sm:p-8 lg:p-10">
+            <div className="flex flex-wrap justify-between items-center pb-3 sm:pb-4 mb-4 sm:mb-6 border-b border-[#ddd4c0] gap-3">
               <div className="flex items-center gap-2 sm:gap-3">
-                <span className="w-6 sm:w-7 h-6 sm:h-7 rounded-full bg-emerald-500 text-white flex items-center justify-center text-xs font-bold font-editorial-mono">
+                <span className="w-6 sm:w-7 h-6 sm:h-7 rounded-full bg-[#2f6b45] text-white flex items-center justify-center text-xs font-bold font-editorial-mono">
                   01
                 </span>
-                <span className="text-xs uppercase font-bold tracking-wider text-emerald-600">
+                <span className="text-xs uppercase font-bold tracking-wider text-[#2f6b45]">
                   {isFr ? "Shader Interactif WebGL" : "Interactive GLSL Shader Pass"}
                 </span>
               </div>
-              <span className="bg-emerald-100 text-emerald-800 text-[10px] font-bold uppercase px-2.5 py-1 rounded">
+              <span className="bg-[#e7edda] text-[#2f6b45] border border-[#2f6b45]/20 text-[10px] font-bold uppercase px-2.5 py-1 rounded-full">
                 ★ 428 stars · WebGL
               </span>
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center">
               <div className="lg:col-span-6 space-y-3 sm:space-y-4">
-                <h3 className="font-editorial-serif text-2xl sm:text-3xl font-bold text-black">
+                <h3 className="font-editorial-serif text-2xl sm:text-3xl font-bold text-[#1f2119]">
                   {isFr
                     ? "Passe de post-traitement CRT avec phosphore"
                     : "Bespoke CRT Post-Processing Pass"}
                 </h3>
-                <p className="text-xs text-black/80 leading-relaxed">
+                <p className="text-xs text-[#585a49] leading-relaxed">
                   {isFr
                     ? "Shader fragment reproduisant les rémanences de phosphore vert authentiques des moniteurs Sony Trinitron vintage de 1989. Ajustez les paramètres pour constater la réactivité en temps réel."
                     : "Reproducing authentic phosphor trails, scanline rasterization, and bezel vignette from 1989 Sony Trinitron CRTs. Tweak the live shader parameters below."}
@@ -187,7 +184,7 @@ export default function ExperimentsPage() {
                       step="0.05"
                       value={scanlines}
                       onChange={(e) => setScanlines(parseFloat(e.target.value))}
-                      className="w-full accent-emerald-500 cursor-pointer h-2 bg-stone-200 rounded-lg"
+                      className="w-full accent-[#2f6b45] cursor-pointer h-2 bg-[#ddd4c0] rounded-lg"
                     />
                   </div>
 
@@ -203,7 +200,7 @@ export default function ExperimentsPage() {
                       step="1"
                       value={glow}
                       onChange={(e) => setGlow(parseInt(e.target.value))}
-                      className="w-full accent-emerald-500 cursor-pointer h-2 bg-stone-200 rounded-lg"
+                      className="w-full accent-[#2f6b45] cursor-pointer h-2 bg-[#ddd4c0] rounded-lg"
                     />
                   </div>
 
@@ -219,7 +216,7 @@ export default function ExperimentsPage() {
                       step="1"
                       value={crtFreq}
                       onChange={(e) => setCrtFreq(parseInt(e.target.value))}
-                      className="w-full accent-emerald-500 cursor-pointer h-2 bg-stone-200 rounded-lg"
+                      className="w-full accent-[#2f6b45] cursor-pointer h-2 bg-[#ddd4c0] rounded-lg"
                     />
                   </div>
                 </div>
@@ -227,19 +224,19 @@ export default function ExperimentsPage() {
 
               {/* Canvas viewport */}
               <div className="lg:col-span-6 flex justify-center">
-                <div className="w-full max-w-md bg-stone-900 p-3 sm:p-4 rounded-xl border-3 sm:border-4 border-stone-800 shadow-xl relative overflow-hidden">
-                  <div className="absolute top-2 left-4 text-[9px] font-mono text-emerald-400/80">
+                <div className="w-full max-w-md rounded-2xl border-4 border-[#363d2b] bg-[#1b2014] p-3 shadow-xl relative overflow-hidden sm:border-[6px] sm:p-4">
+                  <div className="absolute top-2 left-4 text-[9px] font-mono text-[#93c08a]/80">
                     GLSL_PASS_01 :: 60FPS
                   </div>
                   <canvas
                     ref={crtCanvasRef}
                     width={400}
                     height={220}
-                    className="w-full h-auto rounded border border-emerald-950 mt-4"
+                    className="mt-4 w-full h-auto rounded border border-[#0e120b]"
                   />
                   <div className="mt-2 text-[9px] font-mono text-stone-400 flex justify-between">
                     <span>CANVAS 2D / SHADER EMULATION</span>
-                    <span className="text-emerald-400 font-bold">● ACTIVE</span>
+                    <span className="text-[#93c08a] font-bold">● ACTIVE</span>
                   </div>
                 </div>
               </div>
@@ -247,7 +244,7 @@ export default function ExperimentsPage() {
           </section>
 
           {/* Station 02: Fluid Type Scale Calculator */}
-          <section className="bg-white border border-[#ddd4c0] rounded-2xl p-5 sm:p-8 lg:p-10 shadow-2xs">
+          <section className="surface-card p-5 sm:p-8 lg:p-10">
             <div className="flex flex-wrap justify-between items-center pb-3 sm:pb-4 mb-4 sm:mb-6 border-b border-[#ddd4c0] gap-3">
               <div className="flex items-center gap-2 sm:gap-3">
                 <span className="w-6 sm:w-7 h-6 sm:h-7 rounded-full bg-[#c0802c] text-white flex items-center justify-center text-xs font-bold font-editorial-mono">
@@ -257,7 +254,7 @@ export default function ExperimentsPage() {
                   {isFr ? "Outil Typographique Algorithmique" : "Algorithmic Typography Engine"}
                 </span>
               </div>
-              <span className="bg-orange-50 text-[#c0802c] border border-orange-200 text-[10px] font-bold uppercase px-2.5 py-1 rounded">
+              <span className="bg-[#f7e7c8] text-[#c0802c] border border-[#c0802c]/25 text-[10px] font-bold uppercase px-2.5 py-1 rounded-full">
                 ★ 890 stars · npm tool
               </span>
             </div>
@@ -286,7 +283,7 @@ export default function ExperimentsPage() {
                       step="0.1"
                       value={minFont}
                       onChange={(e) => setMinFont(parseFloat(e.target.value) || 1)}
-                      className="w-full bg-[#f5f1e8] border border-[#d2c9b4] rounded p-2 text-xs font-mono font-bold"
+                      className="field p-2 text-xs font-bold"
                     />
                   </div>
                   <div>
@@ -298,7 +295,7 @@ export default function ExperimentsPage() {
                       step="0.1"
                       value={maxFont}
                       onChange={(e) => setMaxFont(parseFloat(e.target.value) || 2)}
-                      className="w-full bg-[#f5f1e8] border border-[#d2c9b4] rounded p-2 text-xs font-mono font-bold"
+                      className="field p-2 text-xs font-bold"
                     />
                   </div>
                   <div>
@@ -310,7 +307,7 @@ export default function ExperimentsPage() {
                       step="10"
                       value={minWidth}
                       onChange={(e) => setMinWidth(parseInt(e.target.value) || 320)}
-                      className="w-full bg-[#f5f1e8] border border-[#d2c9b4] rounded p-2 text-xs font-mono font-bold"
+                      className="field p-2 text-xs font-bold"
                     />
                   </div>
                   <div>
@@ -322,18 +319,18 @@ export default function ExperimentsPage() {
                       step="10"
                       value={maxWidth}
                       onChange={(e) => setMaxWidth(parseInt(e.target.value) || 1200)}
-                      className="w-full bg-[#f5f1e8] border border-[#d2c9b4] rounded p-2 text-xs font-mono font-bold"
+                      className="field p-2 text-xs font-bold"
                     />
                   </div>
                 </div>
 
                 {/* Generated Code snippet */}
-                <div className="bg-[#12160e] text-emerald-400 p-3 sm:p-4 rounded-xl font-mono text-[11px] sm:text-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 sm:gap-3 overflow-x-auto">
+                <div className="flex flex-col items-start justify-between gap-2 overflow-x-auto rounded-2xl bg-[#12160e] p-3 font-mono text-[11px] text-[#93c08a] sm:flex-row sm:items-center sm:p-4 sm:text-xs">
                   <span className="truncate max-w-full">font-size: {clampCode}</span>
                   <button
                     type="button"
                     onClick={copyClamp}
-                    className="bg-emerald-500 text-black px-3 py-1.5 rounded font-bold uppercase text-[10px] shrink-0 hover:bg-emerald-400 transition-colors cursor-pointer self-end sm:self-auto"
+                    className="shrink-0 cursor-pointer self-end rounded-full bg-[#93c08a] px-3 py-1.5 font-bold uppercase text-[10px] text-[#0e120b] transition-colors hover:bg-white sm:self-auto"
                   >
                     {copiedClamp ? "Copied!" : "Copy CSS"}
                   </button>
@@ -341,7 +338,7 @@ export default function ExperimentsPage() {
               </div>
 
               {/* Live Headline Preview */}
-              <div className="lg:col-span-6 bg-[#f5f1e8] border border-[#ddd4c0] rounded-xl p-5 sm:p-6 flex flex-col justify-center min-h-[180px] sm:min-h-[200px]">
+              <div className="flex flex-col justify-center rounded-2xl border border-[#ddd4c0] bg-[#f8f3e8] p-5 min-h-[180px] sm:min-h-[200px] sm:p-6 lg:col-span-6">
                 <span className="text-[10px] uppercase font-bold text-[#716d5e] mb-3 tracking-widest block">
                   {isFr ? "Aperçu en direct" : "Live Render Preview"}
                 </span>
@@ -366,7 +363,7 @@ export default function ExperimentsPage() {
           </section>
 
           {/* Station 03: Zero-Bundle State Store */}
-          <section className="bg-white border border-[#ddd4c0] rounded-2xl p-5 sm:p-8 lg:p-10 shadow-2xs">
+          <section className="surface-card p-5 sm:p-8 lg:p-10">
             <div className="flex flex-wrap justify-between items-center pb-3 sm:pb-4 mb-4 sm:mb-6 border-b border-[#ddd4c0] gap-3">
               <div className="flex items-center gap-2 sm:gap-3">
                 <span className="w-6 sm:w-7 h-6 sm:h-7 rounded-full bg-[#2f6b45] text-white flex items-center justify-center text-xs font-bold font-editorial-mono">
@@ -376,7 +373,7 @@ export default function ExperimentsPage() {
                   {isFr ? "Laboratoire de Performance" : "Microsecond Event Bus"}
                 </span>
               </div>
-              <span className="bg-[#e7edda] text-[#2f6b45] border border-[#2f6b45]/20 text-[10px] font-bold uppercase px-2.5 py-1 rounded">
+              <span className="bg-[#e7edda] text-[#2f6b45] border border-[#2f6b45]/20 text-[10px] font-bold uppercase px-2.5 py-1 rounded-full">
                 ★ 1.2k stars · MIT License
               </span>
             </div>
@@ -398,24 +395,24 @@ export default function ExperimentsPage() {
                   <button
                     type="button"
                     onClick={dispatchEvent}
-                    className="bg-[#2f6b45] hover:bg-[#27573a] text-white text-xs uppercase tracking-wider px-5 sm:px-6 py-3 rounded-lg font-bold transition-all shadow-xs active:scale-95 cursor-pointer"
+                    className="btn-primary"
                   >
                     <span>{isFr ? "Déclencher un événement" : "Dispatch Event"}</span>{" "}
                     (#{eventCount})
                   </button>
-                  <span className="text-xs font-mono text-emerald-700 font-bold">
+                  <span className="text-xs font-mono font-bold text-[#2f6b45]">
                     ⏱ {lastLatency}ms latency
                   </span>
                 </div>
               </div>
 
               {/* Event Log Output */}
-              <div className="lg:col-span-6 bg-[#0e120b] text-emerald-400 p-4 sm:p-5 rounded-xl border border-[#363d2b] font-mono text-[10px] sm:text-[11px] space-y-1.5 shadow-inner overflow-x-auto">
+              <div className="space-y-1.5 overflow-x-auto rounded-2xl border border-[#363d2b] bg-[#0e120b] p-4 font-mono text-[10px] text-[#93c08a] shadow-inner sm:p-5 sm:text-[11px] lg:col-span-6">
                 <div className="text-[10px] text-stone-400 uppercase tracking-widest pb-2 border-b border-[#363d2b]">
                   EVENT LOG BUFFER [LIVE]
                 </div>
                 {eventLog.map((log, idx) => (
-                  <p key={idx} className={`truncate ${idx === 0 ? "text-emerald-300 font-bold" : "text-emerald-600/70"}`}>
+                  <p key={idx} className={`truncate ${idx === 0 ? "font-bold text-[#cfe6cf]" : "text-[#93c08a]/60"}`}>
                     &gt; {log}
                   </p>
                 ))}
@@ -424,7 +421,7 @@ export default function ExperimentsPage() {
           </section>
 
           {/* Station 04: Editorial Essay */}
-          <section className="bg-white border border-[#ddd4c0] rounded-2xl p-5 sm:p-8 lg:p-12 shadow-2xs">
+          <section className="surface-card p-5 sm:p-8 lg:p-12">
             <div className="flex flex-wrap justify-between items-center pb-3 sm:pb-4 mb-6 sm:mb-8 border-b border-[#ddd4c0] gap-3">
               <div className="flex items-center gap-2 sm:gap-3">
                 <span className="w-6 sm:w-7 h-6 sm:h-7 rounded-full bg-[#1f2119] text-white flex items-center justify-center text-xs font-bold font-editorial-mono">

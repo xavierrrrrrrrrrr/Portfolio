@@ -12,10 +12,12 @@ const TRANSLATIONS = {
       talk: "Let's Talk",
     },
     hero: {
-      title: "",
-      reimagining: "Reimagining",
-      theWeb: " the web.",
-      bio: "Full-stack software engineering meets editorial art direction. Building resilient digital products, interactive media, and tactile web interfaces from scratch.",
+      eyebrow: "B2B product studio — Montreal",
+      headline: "Digital products engineered to earn trust.",
+      support:
+        "I help ambitious teams ship resilient web platforms, automations, and interactive experiences — from first prototype to production.",
+      primaryCta: "Start a project",
+      secondaryCta: "Explore selected work",
       badgeContracts: "Available Q2/Q3 for contracts",
       badgeStack: "TypeScript · Next.js · Creative Tech",
       badgeLocation: "Montreal, QC [EST]",
@@ -43,6 +45,7 @@ const TRANSLATIONS = {
       titlePrefix: "Built with Creators & Code",
       titleSuffix: "you trust",
       viewArchive: "View All Projects Archive →",
+      becomeNext: "Become our next project",
     },
     matrix: {
       badge: "Capabilities Matrix",
@@ -131,10 +134,12 @@ const TRANSLATIONS = {
       talk: "Parlons-en",
     },
     hero: {
-      title: "xboudreault",
-      reimagining: "Réinventer",
-      theWeb: " le web.",
-      bio: "L'ingénierie logicielle full-stack rencontre la direction artistique éditoriale. Conception de produits numériques résilients, de médias interactifs et d'interfaces tactiles sur mesure.",
+      eyebrow: "Studio produit B2B — Montréal",
+      headline: "Des produits digitaux conçus pour inspirer confiance.",
+      support:
+        "J'aide les équipes ambitieuses à livrer des plateformes web résilientes, des automatisations et des expériences interactives — du prototype à la production.",
+      primaryCta: "Démarrer un projet",
+      secondaryCta: "Voir les projets sélectionnés",
       badgeContracts: "Disponible T2/T3 pour mandats",
       badgeStack: "JavaScript · Next.js · Tech Créative",
       badgeLocation: "Montréal, QC [HNE]",
@@ -162,6 +167,7 @@ const TRANSLATIONS = {
       titlePrefix: "Conçu avec les créateurs & le code",
       titleSuffix: "de confiance",
       viewArchive: "Voir l'archive complète des projets →",
+      becomeNext: "Devenez notre prochain projet",
     },
     matrix: {
       badge: "Matrice des compétences",

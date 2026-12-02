@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useLanguage } from "../context/LanguageContext";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
+import PageIntro from "../components/PageIntro";
 
 const TIME_SLOTS = ["10:30 EST", "14:00 EST", "16:30 EST"];
 
@@ -323,21 +324,21 @@ export default function LetsTalkPage() {
     : ["Mon", "Tue", "Wed", "Thu", "Fri"];
 
   return (
-    <div className="bg-[#f5f1e8] text-[#1f2119] font-editorial-mono antialiased selection:bg-[#2f6b45] selection:text-white min-h-screen flex flex-col justify-between relative overflow-x-hidden">
+    <div className="page-shell">
       {/* Subtle studio light accent */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-0 inset-x-0 h-[420px] bg-[radial-gradient(ellipse_at_top_right,rgba(47,107,69,0.06),transparent_60%)]"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[420px] bg-[radial-gradient(ellipse_at_top_right,rgba(47,107,69,0.07),transparent_60%),radial-gradient(ellipse_at_top_left,rgba(192,128,44,0.05),transparent_55%)]"
       />
 
       <Header />
 
-      <main className="relative z-10 flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 py-10 sm:py-16 w-full">
+      <main className="site-main relative z-10 flex-1">
         {/* Breadcrumb / DB Inspector Bar */}
         <div className="mb-6 sm:mb-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-xs uppercase tracking-wider text-[#716d5e] hover:text-[#1f2119] transition-colors font-medium"
+            className="inline-flex items-center gap-2 text-xs uppercase tracking-wider text-[#716d5e] transition-colors hover:text-[#2f6b45] font-medium"
           >
             <span>←</span>
             <span>{isFr ? "Retour à l'accueil" : "Back to Home"}</span>
@@ -348,7 +349,7 @@ export default function LetsTalkPage() {
             onClick={toggleDbLog}
             className="text-xs font-bold text-[#585a49] hover:text-[#2f6b45] flex items-center gap-2 cursor-pointer bg-white px-3.5 py-1.5 rounded-full border border-[#ddd4c0] shadow-2xs transition-all hover:border-[#c5bca7]"
           >
-            <span className="w-2 h-2 rounded-full bg-emerald-500" />
+            <span className="w-2 h-2 rounded-full bg-[#2f6b45]" />
             <span>
               {showDbLog
                 ? isFr
@@ -363,10 +364,10 @@ export default function LetsTalkPage() {
 
         {/* Database Live Inspector Drawer */}
         {showDbLog && (
-          <div className="mb-8 sm:mb-12 bg-[#12160e] text-white p-4 sm:p-6 rounded-2xl border border-[#363d2b] shadow-lg">
+          <div className="mb-8 rounded-[1.5rem] border border-[#363d2b] bg-[#12160e] p-4 text-white shadow-lg sm:mb-12 sm:p-6">
             <div className="flex justify-between items-center pb-3 sm:pb-4 mb-4 border-b border-white/10 gap-2">
               <div className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse shrink-0" />
+                <span className="w-2.5 h-2.5 rounded-full bg-[#93c08a] animate-pulse shrink-0" />
                 <h3 className="font-editorial-serif text-lg sm:text-xl font-bold text-white truncate">
                   {isFr ? "Base SQLite des demandes clients" : "Client Inquiries Database (SQLite)"}
                 </h3>
@@ -377,7 +378,7 @@ export default function LetsTalkPage() {
               <button
                 type="button"
                 onClick={fetchInquiries}
-                className="text-xs bg-[#2f6b45] text-white px-3 py-1.5 rounded-lg font-bold hover:bg-[#27573a] transition-colors shrink-0 cursor-pointer"
+                className="shrink-0 cursor-pointer rounded-full bg-[#93c08a] px-3 py-1.5 text-xs font-bold text-[#0e120b] transition-colors hover:bg-white"
               >
                 {loadingDb ? "..." : isFr ? "Actualiser" : "Refresh"}
               </button>
@@ -429,15 +430,10 @@ export default function LetsTalkPage() {
         )}
 
         {/* Page Header */}
-        <div className="mb-10 sm:mb-12">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#ddd4c0] text-[#1f2119] text-xs font-bold uppercase tracking-widest mb-4 shadow-2xs">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-            <span>
-              {isFr ? "Disponible pour mandats Q2/Q3" : "Open for Q2/Q3 Engineering Contracts"}
-            </span>
-          </div>
-          <h1 className="font-editorial-serif text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight text-[#1f2119] mb-3 sm:mb-4">
-            {isFr ? (
+        <PageIntro
+          eyebrow={isFr ? "Disponible pour mandats Q2/Q3" : "Open for Q2/Q3 Engineering Contracts"}
+          title={
+            isFr ? (
               <>
                 Parlons de votre <span className="text-[#2f6b45] italic">projet.</span>
               </>
@@ -445,21 +441,21 @@ export default function LetsTalkPage() {
               <>
                 Let’s build <span className="text-[#2f6b45] italic">together.</span>
               </>
-            )}
-          </h1>
-          <p className="font-editorial-serif italic text-xl sm:text-3xl text-[#585a49] max-w-2xl leading-relaxed">
-            {isFr
+            )
+          }
+          lead={
+            isFr
               ? "De l'architecture logicielle full-stack au design d'interfaces tactiles d'exception."
-              : "From distributed system architecture to world-class tactile editorial interfaces."}
-          </p>
-        </div>
+              : "From distributed system architecture to world-class tactile editorial interfaces."
+          }
+        />
 
         {/* Main Two-Column Grid: Secondary B2B Sidebar (Left) + Primary Form Card (Right) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           {/* Left Column: Direct Dispatch & B2B Engagement Process */}
           <aside className="lg:col-span-4 space-y-5 order-2 lg:order-1">
             {/* Direct Email Card */}
-            <div className="bg-white border border-[#ddd4c0] rounded-2xl p-5 sm:p-6 shadow-2xs">
+            <div className="surface-card surface-card-hover p-5 sm:p-6">
               <span className="text-[10px] uppercase font-bold tracking-widest text-[#c0802c]">
                 {isFr ? "Courriel direct" : "Direct Dispatch"}
               </span>
@@ -474,7 +470,7 @@ export default function LetsTalkPage() {
               <button
                 type="button"
                 onClick={copyEmail}
-                className="w-full inline-flex items-center justify-center gap-2 bg-[#1f2119] text-white hover:bg-[#2f6b45] px-4 py-2.5 rounded-lg text-xs uppercase tracking-wider font-bold transition-colors cursor-pointer"
+                className="btn-primary w-full"
               >
                 <span>
                   {copied
@@ -489,7 +485,7 @@ export default function LetsTalkPage() {
             </div>
 
             {/* B2B Process / What Happens Next Card */}
-            <div className="bg-[#ece7da] border border-[#ddd4c0] rounded-2xl p-5 sm:p-6 space-y-4">
+            <div className="rounded-[1.5rem] border border-[#ddd4c0] bg-[#ece7da] p-5 sm:p-6 space-y-4">
               <div>
                 <span className="text-[10px] uppercase font-bold tracking-widest text-[#716d5e]">
                   {isFr ? "Processus B2B" : "How We Work"}
@@ -516,7 +512,7 @@ export default function LetsTalkPage() {
                   </div>
                 </li>
                 <li className="flex items-start gap-3">
-                  <span className="w-6 h-6 rounded-full bg-white text-[#1f2119] border border-[#d2c9b4] font-bold flex items-center justify-center text-[10px] shrink-0">
+                  <span className="w-6 h-6 rounded-full bg-[#fffdf8] text-[#1f2119] border border-[#d2c9b4] font-bold flex items-center justify-center text-[10px] shrink-0">
                     02
                   </span>
                   <div>
@@ -531,7 +527,7 @@ export default function LetsTalkPage() {
                   </div>
                 </li>
                 <li className="flex items-start gap-3">
-                  <span className="w-6 h-6 rounded-full bg-white text-[#1f2119] border border-[#d2c9b4] font-bold flex items-center justify-center text-[10px] shrink-0">
+                  <span className="w-6 h-6 rounded-full bg-[#fffdf8] text-[#1f2119] border border-[#d2c9b4] font-bold flex items-center justify-center text-[10px] shrink-0">
                     03
                   </span>
                   <div>
@@ -548,34 +544,10 @@ export default function LetsTalkPage() {
               </ol>
             </div>
 
-            {/* Studio Metadata */}
-            <div className="bg-white/80 border border-[#ddd4c0] rounded-2xl p-5 text-xs text-[#585a49] space-y-2">
-              <p>
-                <strong className="text-[#1f2119]">{isFr ? "Studio :" : "Base Studio:"}</strong>{" "}
-                Montreal, QC, Canada (UTC-5)
-              </p>
-              <p>
-                <strong className="text-[#1f2119]">{isFr ? "Stockage :" : "Persistence:"}</strong>{" "}
-                SQLite / Supabase via Next.js API
-              </p>
-              <p>
-                <strong className="text-[#1f2119]">
-                  {isFr ? "Projet vedette :" : "Recent Flagship:"}
-                </strong>{" "}
-                <a
-                  href="https://rocky-pouliot.vercel.app"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-[#2f6b45] hover:text-[#27573a] underline font-bold"
-                >
-                  rocky-pouliot.vercel.app ↗
-                </a>
-              </p>
-            </div>
           </aside>
 
           {/* Right Column: Primary Focal Card (Project Inquiry & Call Scheduler Form) */}
-          <div className="lg:col-span-8 order-1 lg:order-2 bg-white border border-[#ddd4c0] rounded-2xl p-5 sm:p-8 lg:p-10 shadow-sm">
+          <div className="surface-card order-1 p-5 sm:p-8 lg:order-2 lg:col-span-8 lg:p-10">
             {isSubmitted ? (
               <div className="text-center py-8 sm:py-12 space-y-4 sm:space-y-5" aria-live="polite">
                 <div className="w-14 sm:w-16 h-14 sm:h-16 rounded-full bg-[#e7edda] text-[#2f6b45] border border-[#2f6b45]/20 flex items-center justify-center text-2xl sm:text-3xl mx-auto font-bold">
@@ -594,7 +566,7 @@ export default function LetsTalkPage() {
                       : `Thank you, ${formData.name}. Your inquiry (${refId}) has been saved. We will reply by email within 24 hours.`}
                 </p>
 
-                <div className="p-3.5 sm:p-4 bg-[#12160e] rounded-xl text-[11px] sm:text-xs font-editorial-mono text-stone-300 max-w-md mx-auto space-y-1 border border-[#363d2b] text-left shadow-inner">
+                <div className="max-w-md space-y-1 rounded-2xl border border-[#363d2b] bg-[#12160e] p-3.5 text-left font-editorial-mono text-[11px] text-stone-300 shadow-inner sm:p-4 sm:text-xs">
                   <div className="text-[#93c08a]">$ sqlite3 data/inquiries.db</div>
                   <div className="text-stone-400">
                     &gt; INSERT INTO inquiries (...) VALUES (...)
@@ -607,9 +579,9 @@ export default function LetsTalkPage() {
                         ? " · Courriel seulement"
                         : " · Email brief only"}
                   </div>
-                  <div className="text-emerald-400">
+                  <div className="text-[#93c08a]">
                     {isFr ? "-- statut : OK, ligne insérée" : "-- status: OK, 1 row inserted"}
-                    <span className="inline-block w-2 h-3 bg-emerald-400 ml-1 animate-pulse align-middle" />
+                    <span className="inline-block w-2 h-3 bg-[#93c08a] ml-1 animate-pulse align-middle" />
                   </div>
                 </div>
 
@@ -620,7 +592,7 @@ export default function LetsTalkPage() {
                       setShowDbLog(true);
                       fetchInquiries();
                     }}
-                    className="w-full sm:w-auto bg-[#1f2119] text-white px-5 py-2.5 rounded-lg text-xs uppercase font-bold tracking-wider hover:bg-[#2f6b45] transition-colors cursor-pointer"
+                    className="btn-primary w-full sm:w-auto"
                   >
                     {isFr ? "Voir l'enregistrement dans la base" : "Inspect Database Entry"}
                   </button>
@@ -648,13 +620,13 @@ export default function LetsTalkPage() {
                       {isFr ? "Fiche de cadrage projet" : "Project Inquiry Sheet"}
                     </h2>
                   </div>
-                  <span className="text-[11px] text-emerald-700 font-bold bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full self-start sm:self-auto">
+                  <span className="self-start rounded-full border border-[#2f6b45]/20 bg-[#e7edda] px-2.5 py-1 text-[11px] font-bold text-[#2f6b45] sm:self-auto">
                     ● {isFr ? "Réponse < 24h" : "Reply < 24h"}
                   </span>
                 </div>
 
                 {errorMessage && (
-                  <div className="p-3.5 bg-red-50 border border-red-200 text-red-700 text-xs rounded-xl font-medium">
+                  <div className="rounded-2xl border border-red-200 bg-red-50 p-3.5 text-xs font-medium text-red-700">
                     {errorMessage}
                   </div>
                 )}
@@ -693,7 +665,7 @@ export default function LetsTalkPage() {
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                         placeholder={isFr ? "ex. Julie Tremblay" : "e.g. Elena Rostova"}
-                        className="w-full bg-[#f5f1e8] border border-[#d2c9b4] focus:bg-white focus:border-[#2f6b45] focus:ring-2 focus:ring-[#2f6b45]/15 rounded-lg px-4 py-3 text-base sm:text-sm font-editorial-mono outline-hidden transition-all"
+                        className="field"
                       />
                     </div>
                     <div>
@@ -706,7 +678,7 @@ export default function LetsTalkPage() {
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                         placeholder="name@company.com"
-                        className="w-full bg-[#f5f1e8] border border-[#d2c9b4] focus:bg-white focus:border-[#2f6b45] focus:ring-2 focus:ring-[#2f6b45]/15 rounded-lg px-4 py-3 text-base sm:text-sm font-editorial-mono outline-hidden transition-all"
+                        className="field"
                       />
                     </div>
                   </div>
@@ -722,7 +694,7 @@ export default function LetsTalkPage() {
                       value={formData.company}
                       onChange={(e) => setFormData({ ...formData, company: e.target.value })}
                       placeholder="https://yourcompany.com"
-                      className="w-full bg-[#f5f1e8] border border-[#d2c9b4] focus:bg-white focus:border-[#2f6b45] focus:ring-2 focus:ring-[#2f6b45]/15 rounded-lg px-4 py-3 text-base sm:text-sm font-editorial-mono outline-hidden transition-all"
+                      className="field"
                     />
                   </div>
                 </section>
@@ -749,10 +721,10 @@ export default function LetsTalkPage() {
                           key={s}
                           type="button"
                           onClick={() => setServiceIndex(idx)}
-                          className={`text-xs px-3.5 py-2 rounded-lg border transition-all cursor-pointer ${
+                          className={`rounded-full border px-3.5 py-2 text-xs transition-all cursor-pointer ${
                             serviceIndex === idx
-                              ? "bg-[#1f2119] text-white border-[#1f2119] font-bold shadow-2xs"
-                              : "bg-[#f5f1e8] border-[#ddd4c0] text-[#585a49] hover:border-[#c5bca7] hover:text-[#1f2119]"
+                              ? "border-[#1f2119] bg-[#1f2119] font-bold text-white shadow-2xs"
+                              : "border-[#ddd4c0] bg-[#fffdf8] text-[#585a49] hover:border-[#c5bca7] hover:text-[#1f2119]"
                           }`}
                         >
                           {s}
@@ -777,10 +749,10 @@ export default function LetsTalkPage() {
                           key={b}
                           type="button"
                           onClick={() => setBudgetIndex(idx)}
-                          className={`py-2.5 px-2 sm:px-3 text-center rounded-lg border text-xs transition-all cursor-pointer font-bold ${
+                          className={`rounded-2xl border px-2 py-2.5 text-center text-xs transition-all cursor-pointer font-bold sm:px-3 ${
                             budgetIndex === idx
-                              ? "bg-[#2f6b45] text-white border-[#2f6b45] shadow-xs"
-                              : "bg-[#f5f1e8] border-[#ddd4c0] text-[#585a49] hover:border-[#2f6b45]/40 hover:text-[#1f2119]"
+                              ? "border-[#1f2119] bg-[#1f2119] text-white shadow-2xs"
+                              : "border-[#ddd4c0] bg-[#fffdf8] text-[#585a49] hover:border-[#2f6b45]/40 hover:text-[#1f2119]"
                           }`}
                         >
                           {b}
@@ -800,10 +772,10 @@ export default function LetsTalkPage() {
                           key={opt}
                           type="button"
                           onClick={() => setTimelineIndex(idx)}
-                          className={`py-2 px-2 sm:px-3 text-center rounded-lg border text-xs transition-all cursor-pointer ${
+                          className={`rounded-2xl border px-2 py-2 text-center text-xs transition-all cursor-pointer sm:px-3 ${
                             timelineIndex === idx
-                              ? "bg-[#1f2119] text-white border-[#1f2119] font-bold shadow-2xs"
-                              : "bg-[#f5f1e8] border-[#ddd4c0] text-[#585a49] hover:border-[#c5bca7] hover:text-[#1f2119]"
+                              ? "border-[#1f2119] bg-[#1f2119] font-bold text-white shadow-2xs"
+                              : "border-[#ddd4c0] bg-[#fffdf8] text-[#585a49] hover:border-[#c5bca7] hover:text-[#1f2119]"
                           }`}
                         >
                           {opt}
@@ -831,7 +803,7 @@ export default function LetsTalkPage() {
 
                     {/* Call vs Email-only Toggle */}
                     <div
-                      className="inline-flex rounded-lg bg-[#ece7da] border border-[#ddd4c0] p-0.5 text-[11px] self-start sm:self-auto"
+                      className="inline-flex self-start rounded-full border border-[#ddd4c0] bg-[#ece7da] p-1 text-[11px] sm:self-auto"
                       role="group"
                       aria-label={isFr ? "Mode d'échange" : "Call preference"}
                     >
@@ -839,7 +811,7 @@ export default function LetsTalkPage() {
                         type="button"
                         onClick={() => setIncludeCall(true)}
                         aria-pressed={includeCall}
-                        className={`px-3 py-1.5 rounded-md font-bold transition-all cursor-pointer ${
+                        className={`cursor-pointer rounded-full px-3 py-1.5 font-bold transition-all ${
                           includeCall
                             ? "bg-[#2f6b45] text-white shadow-2xs"
                             : "text-[#716d5e] hover:text-[#1f2119]"
@@ -851,7 +823,7 @@ export default function LetsTalkPage() {
                         type="button"
                         onClick={() => setIncludeCall(false)}
                         aria-pressed={!includeCall}
-                        className={`px-3 py-1.5 rounded-md font-bold transition-all cursor-pointer ${
+                        className={`cursor-pointer rounded-full px-3 py-1.5 font-bold transition-all ${
                           !includeCall
                             ? "bg-[#1f2119] text-white shadow-2xs"
                             : "text-[#716d5e] hover:text-[#1f2119]"
@@ -863,7 +835,7 @@ export default function LetsTalkPage() {
                   </div>
 
                   {includeCall ? (
-                    <div className="bg-[#f5f1e8] border border-[#ddd4c0] rounded-xl p-4 sm:p-5 space-y-4">
+                    <div className="bg-[#f8f3e8] border border-[#ddd4c0] rounded-2xl p-4 sm:p-5 space-y-4">
                       <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-start">
                         {/* Calendar Week Grid (7 cols) */}
                         <div className="md:col-span-7 space-y-3">
@@ -883,7 +855,7 @@ export default function LetsTalkPage() {
                                 onClick={() => setWeekPage((p) => Math.max(0, p - 1))}
                                 disabled={weekPage === 0}
                                 aria-label={isFr ? "Semaines précédentes" : "Previous 2 weeks"}
-                                className="w-8 h-8 rounded-lg bg-white border border-[#d2c9b4] hover:border-[#1f2119] disabled:opacity-35 disabled:hover:border-[#d2c9b4] flex items-center justify-center text-sm font-bold text-[#1f2119] transition-colors cursor-pointer disabled:cursor-not-allowed"
+                                className="w-8 h-8 rounded-full bg-[#fffdf8] border border-[#d2c9b4] hover:border-[#1f2119] disabled:opacity-35 disabled:hover:border-[#d2c9b4] flex items-center justify-center text-sm font-bold text-[#1f2119] transition-colors cursor-pointer disabled:cursor-not-allowed"
                               >
                                 ‹
                               </button>
@@ -897,7 +869,7 @@ export default function LetsTalkPage() {
                                 }
                                 disabled={weekPage >= totalWeekPages - 1}
                                 aria-label={isFr ? "Semaines suivantes" : "Next 2 weeks"}
-                                className="w-8 h-8 rounded-lg bg-white border border-[#d2c9b4] hover:border-[#1f2119] disabled:opacity-35 disabled:hover:border-[#d2c9b4] flex items-center justify-center text-sm font-bold text-[#1f2119] transition-colors cursor-pointer disabled:cursor-not-allowed"
+                                className="w-8 h-8 rounded-full bg-[#fffdf8] border border-[#d2c9b4] hover:border-[#1f2119] disabled:opacity-35 disabled:hover:border-[#d2c9b4] flex items-center justify-center text-sm font-bold text-[#1f2119] transition-colors cursor-pointer disabled:cursor-not-allowed"
                               >
                                 ›
                               </button>
@@ -934,7 +906,7 @@ export default function LetsTalkPage() {
                                       onClick={() => setSelectedDayKey(day.key)}
                                       aria-pressed={isSelected}
                                       aria-label={`${isFr ? day.fullDateFr : day.fullDateEn}`}
-                                      className={`relative rounded-xl border p-2 sm:p-2.5 flex flex-col items-center justify-center min-h-[66px] sm:min-h-[74px] transition-all ${
+                                      className={`relative rounded-2xl border p-2 sm:p-2.5 flex flex-col items-center justify-center min-h-[66px] sm:min-h-[74px] transition-all ${
                                         day.isPast
                                           ? "bg-[#ece7da] border-[#ddd4c0] text-[#c5bca7] cursor-not-allowed"
                                           : unavailable
@@ -982,7 +954,7 @@ export default function LetsTalkPage() {
                                                 dotIdx < freeSlots
                                                   ? isSelected
                                                     ? "bg-white"
-                                                    : "bg-emerald-500"
+                                                    : "bg-[#2f6b45]"
                                                   : isSelected
                                                     ? "bg-white/30"
                                                     : "bg-[#ddd4c0]"
@@ -1021,7 +993,7 @@ export default function LetsTalkPage() {
                                   disabled={slotBooked}
                                   onClick={() => setSelectedSlot(slot)}
                                   aria-pressed={isChosen}
-                                  className={`w-full px-3.5 py-2.5 rounded-xl border text-left transition-all flex items-center justify-between gap-2 ${
+                                  className={`w-full px-3.5 py-2.5 rounded-2xl border text-left transition-all flex items-center justify-between gap-2 ${
                                     slotBooked
                                       ? "bg-[#ece7da] border-[#ddd4c0] text-[#9b9480] line-through cursor-not-allowed"
                                       : isChosen
@@ -1036,7 +1008,7 @@ export default function LetsTalkPage() {
                                         ? "bg-[#ddd4c0] text-[#716d5e] no-underline"
                                         : isChosen
                                           ? "bg-white/20 text-white"
-                                          : "bg-emerald-50 text-emerald-700"
+                                          : "bg-[#e7edda] text-[#2f6b45]"
                                     }`}
                                   >
                                     {slotBooked
@@ -1063,7 +1035,7 @@ export default function LetsTalkPage() {
                       {/* Live Selected Slot Confirmation Bar */}
                       <div className="pt-3 border-t border-[#ddd4c0] flex flex-wrap items-center justify-between gap-2 text-xs">
                         <div className="flex items-center gap-2">
-                          <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
+                          <span className="w-2 h-2 shrink-0 rounded-full bg-[#2f6b45] animate-pulse" />
                           <span className="text-[#585a49]">
                             {isFr ? "Créneau inclus :" : "Call slot attached:"}
                           </span>
@@ -1077,7 +1049,7 @@ export default function LetsTalkPage() {
                       </div>
                     </div>
                   ) : (
-                    <div className="bg-[#f5f1e8] border border-[#ddd4c0] rounded-xl p-4 text-xs text-[#585a49] flex items-center justify-between gap-3">
+                    <div className="bg-[#f8f3e8] border border-[#ddd4c0] rounded-2xl p-4 text-xs text-[#585a49] flex items-center justify-between gap-3">
                       <span>
                         {isFr
                           ? "Aucun appel planifié — nous vous répondrons directement par courriel sous 24h."
@@ -1121,12 +1093,12 @@ export default function LetsTalkPage() {
                           ? "Décrivez les objectifs, le contexte ou les besoins techniques..."
                           : "Tell us about your objectives, visual aesthetic expectations, or engineering constraints..."
                       }
-                      className="w-full bg-[#f5f1e8] border border-[#d2c9b4] focus:bg-white focus:border-[#2f6b45] focus:ring-2 focus:ring-[#2f6b45]/15 rounded-lg px-4 py-3 text-base sm:text-sm font-editorial-mono outline-hidden transition-all"
+                      className="field"
                     />
                   </div>
 
                   {/* Unified Submission Recap */}
-                  <div className="bg-[#ece7da] border border-[#ddd4c0] rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#585a49]">
+                  <div className="bg-[#ece7da] border border-[#ddd4c0] rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#585a49]">
                     <span className="truncate">
                       <strong className="text-[#1f2119]">{serviceType}</strong> · {budget} ·{" "}
                       {timeline}
@@ -1143,7 +1115,7 @@ export default function LetsTalkPage() {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full bg-[#2f6b45] hover:bg-[#27573a] disabled:opacity-50 text-white font-editorial-mono uppercase text-xs tracking-wider py-4 rounded-xl font-bold transition-all shadow-sm active:scale-99 flex items-center justify-center gap-2 cursor-pointer"
+                    className="btn-primary w-full"
                   >
                     <span>
                       {isSubmitting

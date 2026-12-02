@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useLanguage } from "../context/LanguageContext";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
+import PageIntro from "../components/PageIntro";
 
 export default function CapabilitiesPage() {
   const { language } = useLanguage();
@@ -90,15 +91,15 @@ Full-Stack MVP 0-to-1 Buildout, Technical Architecture Lead, Creative Prototypin
   ];
 
   return (
-    <div className="bg-[#f5f1e8] text-[#1f2119] font-editorial-mono antialiased selection:bg-[#2f6b45] selection:text-white min-h-screen flex flex-col justify-between">
+    <div className="page-shell">
       <Header />
 
-      <main className="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 py-10 sm:py-16 w-full">
+      <main className="site-main flex-1">
         {/* Breadcrumb */}
         <div className="mb-6 sm:mb-8">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-xs uppercase tracking-wider text-[#716d5e] hover:text-[#1f2119] transition-colors"
+            className="inline-flex items-center gap-2 text-xs uppercase tracking-wider text-[#716d5e] transition-colors hover:text-[#2f6b45]"
           >
             <span>←</span>
             <span>{isFr ? "Retour à l'accueil" : "Back to Home"}</span>
@@ -106,44 +107,33 @@ Full-Stack MVP 0-to-1 Buildout, Technical Architecture Lead, Creative Prototypin
         </div>
 
         {/* Page Header */}
-        <div className="mb-12 sm:mb-16">
-          <span className="text-xs font-editorial-mono uppercase tracking-widest text-[#c0802c] font-bold block mb-2">
-            {isFr ? "Matrice des compétences & Architecture" : "Capabilities & Engineering Philosophy"}
-          </span>
-          <h1 className="font-editorial-serif text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight text-[#1f2119] mb-3 sm:mb-4">
-            {isFr
-              ? "L'avantage du profil polyvalent."
-              : "The Generalist Advantage."}
-          </h1>
-          <p className="font-editorial-serif italic text-xl sm:text-3xl text-[#585a49] max-w-3xl leading-relaxed">
-            {isFr
+        <PageIntro
+          eyebrow={isFr ? "Matrice des compétences & Architecture" : "Capabilities & Engineering Philosophy"}
+          title={isFr ? "L'avantage du profil polyvalent." : "The Generalist Advantage."}
+          lead={
+            isFr
               ? "Allier la rigueur mathématique de l'informatique fondamentale avec une direction artistique intemporelle."
-              : "Uniting deep distributed systems engineering with obsessive graphic sensibility and Swiss typographic rhythm."}
-          </p>
-
-          <div className="mt-6 sm:mt-8 flex flex-col sm:flex-row gap-3 sm:gap-4 max-w-md sm:max-w-none">
-            <button
-              type="button"
-              onClick={triggerDownload}
-              className="w-full sm:w-auto bg-[#1f2119] hover:bg-[#2f6b45] text-white text-xs font-editorial-mono uppercase tracking-wider px-6 py-3.5 rounded-xl font-bold transition-all flex items-center justify-center gap-2 cursor-pointer shadow-2xs active:scale-95"
-            >
-              <span>{downloading ? (isFr ? "✓ Téléchargement..." : "✓ Downloading...") : (isFr ? "Télécharger le CV (Format Texte)" : "Download Curriculum Vitae")}</span>
-              <span>↓</span>
-            </button>
-            <Link
-              href="/talk"
-              className="w-full sm:w-auto border-2 border-[#1f2119] hover:bg-[#1f2119] hover:text-white text-[#1f2119] text-xs font-editorial-mono uppercase tracking-wider px-6 py-3 rounded-xl font-bold transition-all flex items-center justify-center gap-2 text-center"
-            >
-              <span>{isFr ? "Discuter d'un mandat" : "Inquire Contract Availability"}</span>
-              <span>→</span>
-            </Link>
-          </div>
-        </div>
+              : "Uniting deep distributed systems engineering with obsessive graphic sensibility and Swiss typographic rhythm."
+          }
+        >
+          <button
+            type="button"
+            onClick={triggerDownload}
+            className="btn-primary w-full sm:w-auto"
+          >
+            <span>{downloading ? (isFr ? "✓ Téléchargement..." : "✓ Downloading...") : (isFr ? "Télécharger le CV (Format Texte)" : "Download Curriculum Vitae")}</span>
+            <span>↓</span>
+          </button>
+          <Link href="/talk" className="btn-secondary w-full sm:w-auto">
+            <span>{isFr ? "Discuter d'un mandat" : "Inquire Contract Availability"}</span>
+            <span>→</span>
+          </Link>
+        </PageIntro>
 
         {/* 3 Main Pillars Deep Dive */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 mb-16 sm:mb-20">
           {/* Pillar 01 */}
-          <div className="bg-white border border-[#ddd4c0] rounded-2xl p-6 sm:p-8 space-y-4 sm:space-y-6 shadow-2xs">
+          <div className="surface-card surface-card-hover p-6 sm:p-8 space-y-4 sm:space-y-6">
             <div className="flex justify-between items-center pb-3 sm:pb-4 border-b border-[#ddd4c0]">
               <span className="font-bold text-xs uppercase tracking-widest text-[#2f6b45]">
                 01 / Code
@@ -162,12 +152,11 @@ Full-Stack MVP 0-to-1 Buildout, Technical Architecture Lead, Creative Prototypin
               <p>• Next.js 16 App Router &amp; Server Actions</p>
               <p>• Edge Function Caching &amp; Partial Prerender</p>
               <p>• PostgreSQL / SQLite Schema &amp; Migration</p>
-              <p>• WebSocket Deterministic State Synchronization</p>
             </div>
           </div>
 
           {/* Pillar 02 */}
-          <div className="bg-white border border-[#ddd4c0] rounded-2xl p-6 sm:p-8 space-y-4 sm:space-y-6 shadow-2xs">
+          <div className="surface-card surface-card-hover p-6 sm:p-8 space-y-4 sm:space-y-6">
             <div className="flex justify-between items-center pb-3 sm:pb-4 border-b border-[#ddd4c0]">
               <span className="font-bold text-xs uppercase tracking-widest text-[#c0802c]">
                 02 / Design
@@ -186,17 +175,16 @@ Full-Stack MVP 0-to-1 Buildout, Technical Architecture Lead, Creative Prototypin
               <p>• Multi-brand Design Tokens &amp; Primitives</p>
               <p>• Fluid Clamp() Algorithmic Typography</p>
               <p>• Framer Motion Spring Micro-Physics</p>
-              <p>• Strict WCAG AAA Contrast Accessibility</p>
             </div>
           </div>
 
           {/* Pillar 03 */}
-          <div className="bg-white border border-[#ddd4c0] rounded-2xl p-6 sm:p-8 space-y-4 sm:space-y-6 shadow-2xs">
+          <div className="surface-card surface-card-hover p-6 sm:p-8 space-y-4 sm:space-y-6">
             <div className="flex justify-between items-center pb-3 sm:pb-4 border-b border-[#ddd4c0]">
-              <span className="font-bold text-xs uppercase tracking-widest text-emerald-700">
+              <span className="font-bold text-xs uppercase tracking-widest text-[#2f6b45]">
                 03 / Synthesis
               </span>
-              <span className="w-2 h-2 rounded-full bg-emerald-500" />
+              <span className="w-2 h-2 rounded-full bg-[#93c08a]" />
             </div>
             <h3 className="font-editorial-serif text-2xl sm:text-3xl font-bold text-[#1f2119]">
               {isFr ? "Tech Créative & WebGL" : "Creative Tech & Shaders"}
@@ -210,13 +198,12 @@ Full-Stack MVP 0-to-1 Buildout, Technical Architecture Lead, Creative Prototypin
               <p>• Custom GLSL Fragment &amp; Vertex Passes</p>
               <p>• CRT Tube Curvature &amp; Phosphor Trails</p>
               <p>• Web Audio API Synthesizers &amp; Spatial Sound</p>
-              <p>• 0-to-1 Interactive MVP Prototypes</p>
             </div>
           </div>
         </div>
 
         {/* Technical Stack Breakdown Matrix */}
-        <div className="bg-[#12160e] text-white rounded-2xl p-6 sm:p-10 lg:p-12 mb-16 sm:mb-20 border border-[#363d2b]">
+        <div className="rounded-[1.5rem] border border-[#363d2b] bg-[#12160e] p-6 text-white sm:p-10 lg:p-12 mb-16 sm:mb-20">
           <div className="mb-8 sm:mb-10 text-center sm:text-left">
             <span className="text-xs font-editorial-mono uppercase tracking-widest text-[#93c08a] font-bold block mb-2">
               {isFr ? "Matrice des technologies" : "Technical Stack Matrix"}
@@ -228,12 +215,12 @@ Full-Stack MVP 0-to-1 Buildout, Technical Architecture Lead, Creative Prototypin
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
             {stackCategories.map((cat) => (
-              <div key={cat.title} className="bg-[#1b2014] rounded-xl p-5 sm:p-6 border border-[#363d2b]">
+              <div key={cat.title} className="rounded-2xl border border-[#363d2b] bg-[#1b2014] p-5 sm:p-6">
                 <h4 className="font-editorial-serif text-lg sm:text-xl font-bold text-white mb-4 pb-2 border-b border-white/10">
                   {cat.title}
                 </h4>
                 <ul className="space-y-2.5 sm:space-y-3 text-xs font-editorial-mono text-stone-300">
-                  {cat.skills.map((skill) => (
+                  {cat.skills.slice(0, 4).map((skill) => (
                     <li key={skill} className="flex items-center gap-2">
                       <span className="w-1.5 h-1.5 rounded-full bg-[#93c08a]" />
                       <span>{skill}</span>
@@ -251,7 +238,7 @@ Full-Stack MVP 0-to-1 Buildout, Technical Architecture Lead, Creative Prototypin
             {isFr ? "Modalités de collaboration" : "Engagement Models"}
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-            <div className="bg-white border border-[#ddd4c0] p-5 sm:p-6 rounded-xl">
+            <div className="surface-card surface-card-hover p-5 sm:p-6">
               <span className="text-xs font-bold text-[#c0802c] uppercase block mb-2">01 / Contract</span>
               <h4 className="font-editorial-serif text-xl font-bold mb-2">
                 {isFr ? "Lead Full-Stack" : "Principal Engineer"}
@@ -263,7 +250,7 @@ Full-Stack MVP 0-to-1 Buildout, Technical Architecture Lead, Creative Prototypin
               </p>
             </div>
 
-            <div className="bg-white border border-[#ddd4c0] p-5 sm:p-6 rounded-xl">
+            <div className="surface-card surface-card-hover p-5 sm:p-6">
               <span className="text-xs font-bold text-[#2f6b45] uppercase block mb-2">02 / 0 to 1</span>
               <h4 className="font-editorial-serif text-xl font-bold mb-2">
                 {isFr ? "MVP Clé en main" : "0-to-1 MVP Build"}
@@ -275,8 +262,8 @@ Full-Stack MVP 0-to-1 Buildout, Technical Architecture Lead, Creative Prototypin
               </p>
             </div>
 
-            <div className="bg-white border border-[#ddd4c0] p-5 sm:p-6 rounded-xl">
-              <span className="text-xs font-bold text-emerald-700 uppercase block mb-2">03 / Systems</span>
+            <div className="surface-card surface-card-hover p-5 sm:p-6">
+              <span className="text-xs font-bold text-[#2f6b45] uppercase block mb-2">03 / Systems</span>
               <h4 className="font-editorial-serif text-xl font-bold mb-2">
                 {isFr ? "Système de Design" : "Design Systems"}
               </h4>
@@ -287,7 +274,7 @@ Full-Stack MVP 0-to-1 Buildout, Technical Architecture Lead, Creative Prototypin
               </p>
             </div>
 
-            <div className="bg-white border border-[#ddd4c0] p-5 sm:p-6 rounded-xl">
+            <div className="surface-card surface-card-hover p-5 sm:p-6">
               <span className="text-xs font-bold text-[#716d5e] uppercase block mb-2">04 / Audit</span>
               <h4 className="font-editorial-serif text-xl font-bold mb-2">
                 {isFr ? "Audit Technique" : "Architectural Audit"}
@@ -302,7 +289,7 @@ Full-Stack MVP 0-to-1 Buildout, Technical Architecture Lead, Creative Prototypin
         </div>
 
         {/* CTA Bridge */}
-        <div className="bg-[#ece7da] border border-[#ddd4c0] rounded-2xl p-6 sm:p-12 text-center space-y-4">
+        <div className="rounded-[1.5rem] border border-[#ddd4c0] bg-[#ece7da] p-6 text-center space-y-4 sm:p-12">
           <h3 className="font-editorial-serif text-2xl sm:text-4xl font-bold text-[#1f2119]">
             {isFr ? "Un projet ambitieux en vue ?" : "Planning an ambitious digital build?"}
           </h3>
@@ -314,7 +301,7 @@ Full-Stack MVP 0-to-1 Buildout, Technical Architecture Lead, Creative Prototypin
           <div className="pt-2">
             <Link
               href="/talk"
-              className="inline-flex items-center gap-2 bg-[#2f6b45] hover:bg-[#27573a] text-white font-editorial-mono uppercase text-xs tracking-wider px-6 sm:px-8 py-3.5 sm:py-4 rounded-xl font-bold transition-all shadow-sm active:scale-95"
+              className="btn-primary"
             >
               <span>{isFr ? "Planifier un appel d'orientation" : "Schedule an Exploratory Call"}</span>
               <span>→</span>

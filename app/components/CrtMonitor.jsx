@@ -156,7 +156,7 @@ export default function CrtMonitor() {
 
     const groundY = H * 0.86;
     const dancerCount = 5;
-    const colors = ["#34d399", "#34d399", "#38bdf8", "#34d399", "#fb923c"];
+    const colors = ["#93c08a", "#93c08a", "#38bdf8", "#93c08a", "#fb923c"];
     const freqData = new Uint8Array(1024);
 
     // Each dancer owns a frequency band (bin ranges at 48 kHz, ~23 Hz/bin):
@@ -246,7 +246,7 @@ export default function CrtMonitor() {
       // dance-floor strip
       ctx.fillStyle = "rgba(0,0,0,0.4)";
       ctx.fillRect(0, groundY - H * 0.05, W, H * 0.2);
-      ctx.strokeStyle = "rgba(52,211,153,0.35)";
+      ctx.strokeStyle = "rgba(147,192,138,0.35)";
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.moveTo(0, groundY);
@@ -311,9 +311,9 @@ export default function CrtMonitor() {
         ctx.stroke();
 
         // Waveform
-        ctx.strokeStyle = "#34d399";
+        ctx.strokeStyle = "#93c08a";
         ctx.lineWidth = 2;
-        ctx.shadowColor = "#34d399";
+        ctx.shadowColor = "#93c08a";
         ctx.shadowBlur = 8;
         ctx.beginPath();
 
@@ -369,7 +369,7 @@ export default function CrtMonitor() {
         ctx.closePath();
         ctx.fill();
 
-        ctx.strokeStyle = "#34d399";
+        ctx.strokeStyle = "#93c08a";
         ctx.lineWidth = 1.5;
         ctx.beginPath();
         ctx.moveTo(cx, cy);
@@ -379,8 +379,8 @@ export default function CrtMonitor() {
         // Target Blip: Petite-Nation excavation site
         const blipX = cx + maxR * 0.52;
         const blipY = cy - maxR * 0.35;
-        ctx.fillStyle = "#34d399";
-        ctx.shadowColor = "#34d399";
+        ctx.fillStyle = "#93c08a";
+        ctx.shadowColor = "#93c08a";
         ctx.shadowBlur = 10;
         ctx.beginPath();
         ctx.arc(blipX, blipY, 3, 0, Math.PI * 2);
@@ -441,9 +441,9 @@ export default function CrtMonitor() {
           return [cx + x1 * size * scale, cy + y2 * size * scale];
         });
 
-        ctx.strokeStyle = "#34d399";
+        ctx.strokeStyle = "#93c08a";
         ctx.lineWidth = 1.8;
-        ctx.shadowColor = "#34d399";
+        ctx.shadowColor = "#93c08a";
         ctx.shadowBlur = 6;
         ctx.beginPath();
 
@@ -485,7 +485,7 @@ export default function CrtMonitor() {
 
       <div className="grid grid-cols-12 gap-2 sm:gap-3 items-stretch">
         {/* CRT Convex Tube Screen */}
-        <div className="col-span-8 sm:col-span-9 relative bg-zinc-950 rounded-lg sm:rounded-xl overflow-hidden border-3 sm:border-4 border-stone-900 aspect-[4/3] flex flex-col justify-center items-center shadow-inner">
+        <div className="col-span-8 sm:col-span-9 relative bg-[#0e120b] rounded-lg sm:rounded-xl overflow-hidden border-3 sm:border-4 border-stone-900 aspect-[4/3] flex flex-col justify-center items-center shadow-inner">
           {/* Scanline overlay */}
           <div className="absolute inset-0 crt-scanlines pointer-events-none z-20 opacity-70" />
 
@@ -505,13 +505,13 @@ export default function CrtMonitor() {
           {!isPowerOn ? (
             <div className="z-10 flex flex-col items-center justify-center text-center p-3">
               <div className="w-2 h-0.5 bg-white shadow-[0_0_8px_white] animate-pulse" />
-              <span className="mt-2 text-[8px] sm:text-[10px] font-editorial-mono text-zinc-600 tracking-widest uppercase">
+              <span className="mt-2 text-[8px] sm:text-[10px] font-editorial-mono text-[#8b8774] tracking-widest uppercase">
                 {language === "fr" ? "[ TÉLÉVISEUR ÉTEINT ]" : "[ CRT POWER OFF ]"}
               </span>
             </div>
           ) : isSwitching ? (
-            <div className="z-10 absolute inset-0 bg-zinc-800 flex items-center justify-center">
-              <div className="text-[8px] sm:text-[10px] font-editorial-mono text-emerald-400 tracking-widest animate-pulse">
+            <div className="z-10 absolute inset-0 bg-[#1b2014] flex items-center justify-center">
+              <div className="text-[8px] sm:text-[10px] font-editorial-mono text-[#93c08a] tracking-widest animate-pulse">
                 &gt;&gt; TUNING CH-0{channel} &lt;&lt;
               </div>
             </div>
@@ -520,10 +520,10 @@ export default function CrtMonitor() {
               {/* Channel 1: Terminal text */}
               {channel === 1 && (
                 <div className="z-10 text-center p-2 sm:p-4">
-                  <span className="font-editorial-serif italic text-lg sm:text-2xl md:text-3xl text-emerald-400 font-bold tracking-wider drop-shadow-[0_0_8px_rgba(52,211,153,0.8)]">
+                  <span className="font-editorial-serif italic text-lg sm:text-2xl md:text-3xl text-[#93c08a] font-bold tracking-wider drop-shadow-[0_0_8px_rgba(147,192,138,0.8)]">
                     {t.tv.ch1Title}
                   </span>
-                  <p className="font-editorial-mono text-[8px] sm:text-[11px] text-emerald-500/90 mt-1 sm:mt-2 leading-relaxed">
+                  <p className="font-editorial-mono text-[8px] sm:text-[11px] text-[#93c08a]/90 mt-1 sm:mt-2 leading-relaxed">
                     {t.tv.ch1Sub1}
                     <br />
                     &gt; mtl: {clock || "--:--:--"} ET · latency: {latency}ms · {fps}fps
@@ -531,7 +531,7 @@ export default function CrtMonitor() {
                     &gt; reserved slots:{" "}
                     {reservedSlots === null ? "…" : reservedSlots}
                   </p>
-                  <div className="mt-1 sm:mt-2 text-[7px] sm:text-[9px] font-editorial-mono text-emerald-600/80">
+                  <div className="mt-1 sm:mt-2 text-[7px] sm:text-[9px] font-editorial-mono text-[#93c08a]/80">
                     &gt; node: mtl-edge-01 [ACTIVE]
                   </div>
                 </div>
@@ -540,13 +540,13 @@ export default function CrtMonitor() {
               {/* Channels 2, 3, 4: Canvas rendering with HUD info */}
               {(channel === 2 || channel === 3 || channel === 4) && (
                 <div className="absolute inset-0 flex flex-col justify-between p-1.5 sm:p-3 z-10 pointer-events-none">
-                  <div className="flex justify-between items-center text-[7px] sm:text-[9px] font-editorial-mono text-emerald-400/90 drop-shadow-[0_0_4px_rgba(52,211,153,0.6)]">
+                  <div className="flex justify-between items-center text-[7px] sm:text-[9px] font-editorial-mono text-[#93c08a]/90 drop-shadow-[0_0_4px_rgba(147,192,138,0.6)]">
                     <span className="font-bold tracking-widest uppercase truncate max-w-[100px] sm:max-w-[130px]">
                       {channel === 2 && t.tv.ch2Title}
                       {channel === 3 && t.tv.ch3Title}
                       {channel === 4 && t.tv.ch4Title}
                     </span>
-                    <span className="bg-emerald-950/80 px-1 py-0.5 rounded border border-emerald-500/30 shrink-0">
+                    <span className="bg-[#0e120b]/80 px-1 py-0.5 rounded border border-[#93c08a]/30 shrink-0">
                       CH-0{channel}
                     </span>
                   </div>
@@ -558,7 +558,7 @@ export default function CrtMonitor() {
                     className="w-full h-full object-contain my-auto"
                   />
 
-                  <div className="flex justify-between items-center text-[7px] sm:text-[9px] font-editorial-mono text-emerald-500/80">
+                  <div className="flex justify-between items-center text-[7px] sm:text-[9px] font-editorial-mono text-[#93c08a]/80">
                     <span className="truncate max-w-[100px] sm:max-w-[130px]">
                       {channel === 2 && "440.0Hz · STEREO"}
                       {channel === 3 && "Petite-Nation · 200 OK"}
@@ -570,7 +570,7 @@ export default function CrtMonitor() {
               )}
 
               {/* Bottom Power / Channel Bar */}
-              <div className="absolute bottom-1 text-[7px] sm:text-[9px] font-editorial-mono text-zinc-500 tracking-tighter z-10 px-1 text-center truncate max-w-full">
+              <div className="absolute bottom-1 text-[7px] sm:text-[9px] font-editorial-mono text-[#716d5e] tracking-tighter z-10 px-1 text-center truncate max-w-full">
                 {audioError
                   ? "♪ AUDIO STREAM UNAVAILABLE"
                   : isPlaying
@@ -610,17 +610,17 @@ export default function CrtMonitor() {
               !isPowerOn
                 ? "bg-stone-500/50 border-stone-500 text-stone-300 cursor-not-allowed"
                 : isPlaying
-                  ? "bg-emerald-900 border-emerald-500 text-emerald-300 shadow-[0_0_8px_rgba(52,211,153,0.4)] cursor-pointer"
-                  : "bg-stone-800 border-stone-600 text-stone-200 hover:border-emerald-400 cursor-pointer"
+                  ? "bg-[#0e120b] border-[#93c08a] text-[#cfe6cf] shadow-[0_0_8px_rgba(147,192,138,0.4)] cursor-pointer"
+                  : "bg-stone-800 border-stone-600 text-stone-200 hover:border-[#93c08a] cursor-pointer"
             }`}
           >
             <span className="text-[10px] sm:text-xs leading-none">♪</span>
             <span className="truncate">{isPlaying ? "❚❚" : "BAIANA"}</span>
             {isPlaying && (
               <span className="flex items-end gap-px h-2.5" aria-hidden="true">
-                <span className="w-0.5 bg-emerald-300 animate-pulse" style={{ height: "60%" }} />
-                <span className="w-0.5 bg-emerald-300 animate-pulse" style={{ height: "100%", animationDelay: "150ms" }} />
-                <span className="w-0.5 bg-emerald-300 animate-pulse" style={{ height: "40%", animationDelay: "300ms" }} />
+                <span className="w-0.5 bg-[#93c08a] animate-pulse" style={{ height: "60%" }} />
+                <span className="w-0.5 bg-[#93c08a] animate-pulse" style={{ height: "100%", animationDelay: "150ms" }} />
+                <span className="w-0.5 bg-[#93c08a] animate-pulse" style={{ height: "40%", animationDelay: "300ms" }} />
               </span>
             )}
           </button>
@@ -634,7 +634,7 @@ export default function CrtMonitor() {
                 onClick={cycleChannel}
                 aria-label="Switch TV Channel"
                 title="Click to cycle channels (CH 1-4)"
-                className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-stone-800 border-2 border-stone-600 flex items-center justify-center shadow-md active:scale-95 transition-transform cursor-pointer hover:border-emerald-400"
+                className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-stone-800 border-2 border-stone-600 flex items-center justify-center shadow-md active:scale-95 transition-transform cursor-pointer hover:border-[#93c08a]"
               >
                 <div
                   className="w-1 h-3 sm:h-3.5 bg-stone-300 transition-transform duration-300"
@@ -653,7 +653,7 @@ export default function CrtMonitor() {
                 onClick={tweakTuning}
                 aria-label="Fine Tune Frequency"
                 title="Click to tweak frequency/latency"
-                className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-stone-800 border-2 border-stone-600 flex items-center justify-center shadow-md active:scale-95 transition-transform cursor-pointer hover:border-emerald-400"
+                className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-stone-800 border-2 border-stone-600 flex items-center justify-center shadow-md active:scale-95 transition-transform cursor-pointer hover:border-[#93c08a]"
               >
                 <div
                   className="w-0.5 sm:w-1 h-2.5 sm:h-3 bg-stone-300 transition-transform duration-300"
@@ -690,7 +690,7 @@ export default function CrtMonitor() {
       {/* Model & Instruction footer label */}
       <div className="mt-2.5 sm:mt-3 pt-2 border-t border-stone-400/60 flex justify-between items-center text-[7px] sm:text-[8px] font-editorial-mono text-stone-600">
         <span className="font-bold tracking-wider">{t.tv.model}</span>
-        <span className="text-emerald-700 font-bold">{t.tv.vsync}</span>
+        <span className="text-[#2f6b45] font-bold">{t.tv.vsync}</span>
         <span className="hidden sm:inline uppercase text-stone-500">
           {t.tv.knobHint}
         </span>

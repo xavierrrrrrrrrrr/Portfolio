@@ -50,7 +50,7 @@ export default function BootScreen() {
 
   return (
     <div
-      className={`fixed inset-0 z-[100] bg-zinc-950 flex items-center justify-center p-4 sm:p-8 transition-opacity duration-700 ${
+      className={`fixed inset-0 z-[100] bg-[#0d110a] flex items-center justify-center p-4 sm:p-8 transition-opacity duration-700 ${
         bootFading ? "opacity-0 pointer-events-none" : "opacity-100"
       }`}
       aria-hidden={bootFading}
@@ -62,34 +62,34 @@ export default function BootScreen() {
       <div className="absolute inset-0 bg-[radial-gradient(circle,transparent_35%,rgba(0,0,0,0.9)_100%)] pointer-events-none" />
 
       {/* Fake CRT screen bezel */}
-      <div className="relative w-full max-w-md bg-zinc-900 border-4 border-stone-700 rounded-2xl p-5 sm:p-8 shadow-[0_0_60px_rgba(52,211,153,0.15)]">
-        <div className="flex justify-between items-center mb-5 sm:mb-7 text-[9px] sm:text-[10px] font-editorial-mono tracking-widest text-zinc-500 uppercase">
+      <div className="relative w-full max-w-md bg-[#1b2014] border-4 border-[#363d2b] rounded-2xl p-5 sm:p-8 shadow-[0_0_60px_rgba(147,192,138,0.15)]">
+        <div className="flex justify-between items-center mb-5 sm:mb-7 text-[9px] sm:text-[10px] font-editorial-mono tracking-widest text-[#8b8774] uppercase">
           <span>XB-OS · KERNEL 2.6</span>
           <span className="flex items-center gap-1.5">
-            <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-ping" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#c0802c] animate-ping" />
             <span>ROUTE {pathname.toUpperCase()}</span>
           </span>
         </div>
 
-        <div className="font-editorial-mono text-emerald-400 text-xs sm:text-sm leading-relaxed space-y-1.5 drop-shadow-[0_0_6px_rgba(52,211,153,0.6)]">
-          <p>&gt; mounting {pathname} ... <span className="text-emerald-600">OK</span></p>
-          <p>&gt; rendering view_tree ... <span className="text-emerald-600">OK</span></p>
-          <p>&gt; calibrating crt_phosphor ... <span className="text-emerald-600">OK</span></p>
+        <div className="font-editorial-mono text-[#93c08a] text-xs sm:text-sm leading-relaxed space-y-1.5 drop-shadow-[0_0_6px_rgba(147,192,138,0.6)]">
+          <p>&gt; mounting {pathname} ... <span className="text-[#93c08a]/80">OK</span></p>
+          <p>&gt; rendering view_tree ... <span className="text-[#93c08a]/80">OK</span></p>
+          <p>&gt; calibrating crt_phosphor ... <span className="text-[#93c08a]/80">OK</span></p>
           <p className="pt-2">
             &gt; progress: <span className="text-white font-bold">{Math.floor(bootProgress)}%</span>
-            <span className="inline-block w-2 h-3.5 bg-emerald-400 ml-1 animate-pulse align-middle" />
+            <span className="inline-block w-2 h-3.5 bg-[#93c08a] ml-1 animate-pulse align-middle" />
           </p>
         </div>
 
         {/* Progress bar */}
-        <div className="mt-5 h-2.5 rounded-sm bg-zinc-800 border border-zinc-700 overflow-hidden">
+        <div className="mt-5 h-2.5 rounded-sm bg-[#0e120b] border border-[#363d2b] overflow-hidden">
           <div
-            className="h-full bg-emerald-400 transition-all duration-150 shadow-[0_0_10px_rgba(52,211,153,0.8)]"
+            className="h-full bg-[#93c08a] transition-all duration-150 shadow-[0_0_10px_rgba(147,192,138,0.8)]"
             style={{ width: `${bootProgress}%` }}
           />
         </div>
 
-        <div className="mt-4 flex justify-between text-[8px] sm:text-[9px] font-editorial-mono text-zinc-600 tracking-widest uppercase">
+        <div className="mt-4 flex justify-between text-[8px] sm:text-[9px] font-editorial-mono text-[#716d5e] tracking-widest uppercase">
           <span>SONY TRINITRON 1989</span>
           <span>PLEASE STAND BY</span>
         </div>

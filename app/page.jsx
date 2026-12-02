@@ -6,7 +6,8 @@ import { useLanguage } from "./context/LanguageContext";
 import { getProjects } from "../data/projects";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
-import CrtMonitor from "./components/CrtMonitor";
+import HeroScene from "./components/HeroScene";
+import { WaveBackdrop } from "./components/WaveShape";
 
 export default function Portfolio() {
   const { language, t } = useLanguage();
@@ -45,9 +46,9 @@ export default function Portfolio() {
       title: t.matrix.col3Title,
       subtitle: t.matrix.col3Sub,
       points: t.matrix.col3Points,
-      accentText: "text-emerald-300",
-      accentBg: "bg-emerald-300",
-      hoverBorder: "hover:border-emerald-300/70",
+      accentText: "text-[#93c08a]",
+      accentBg: "bg-[#93c08a]",
+      hoverBorder: "hover:border-[#93c08a]/70",
       cardSurface: "bg-[#111810]",
     },
   ];
@@ -60,8 +61,8 @@ export default function Portfolio() {
       status: t.experiments.exp1Status,
       metric: "★ 428 stars",
       span: "xl:col-span-7",
-      accentText: "text-emerald-300",
-      accentBg: "bg-emerald-300",
+      accentText: "text-[#93c08a]",
+      accentBg: "bg-[#93c08a]",
     },
     {
       badge: t.experiments.exp2Badge,
@@ -96,59 +97,66 @@ export default function Portfolio() {
   ];
 
   return (
-    <div className="bg-[#f5f1e8] text-[#1f2119] font-editorial-mono antialiased selection:bg-[#2f6b45] selection:text-white relative min-h-screen scroll-smooth flex flex-col justify-between">
+    <div className="page-shell">
       <Header />
 
       <main className="flex-1">
         {/* BEGIN: HeroSection */}
-        <section className="relative pt-8 sm:pt-12 pb-16 sm:pb-24 border-b border-[#ddd4c0] overflow-hidden bg-[radial-gradient(ellipse_at_top_right,rgba(47,107,69,0.06),transparent_55%)]">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center">
-            {/* Left Hero Text Column */}
-            <div className="lg:col-span-7 flex flex-col justify-center">
-              <div className="space-y-2 sm:space-y-3 mb-4 sm:mb-6">
-                <h1 className="font-editorial-pixel pixel-text text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-[#1f2119] select-none">
-                  {t.hero.title}
-                </h1>
-                <p className="font-editorial-serif italic text-3xl sm:text-5xl md:text-6xl lg:text-7xl leading-tight tracking-normal text-[#1f2119]">
-                  <span className="text-[#c0802c] font-normal">
-                    {t.hero.reimagining}
-                  </span>
-                  {t.hero.theWeb}
-                </p>
+        <section className="relative min-h-screen overflow-hidden bg-[#f5f1e8]">
+          <HeroScene />
+          <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_bottom,rgba(248,240,221,0.42),transparent_24%,transparent_72%,rgba(245,241,232,0.72))]" />
+
+          <div className="relative z-10 mx-auto flex min-h-screen w-full max-w-6xl flex-col items-center justify-center px-4 pb-24 pt-28 text-center sm:px-6 lg:px-12">
+            <div className="animate-section-reveal flex flex-col items-center">
+              <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#1f2119]/15 bg-white/65 px-4 py-2 font-editorial-mono text-[10px] font-bold uppercase tracking-[0.24em] text-[#2f6b45] shadow-sm backdrop-blur-sm sm:text-xs">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#2f6b45]" />
+                {t.hero.eyebrow}
               </div>
 
-              <p className="font-editorial-mono text-sm sm:text-base md:text-lg text-[#585a49] max-w-xl leading-relaxed mb-6 sm:mb-8">
-                {t.hero.bio}
+              <h1 className="max-w-5xl font-editorial-serif text-5xl font-bold leading-[0.98] tracking-tight text-[#1f2119] sm:text-7xl lg:text-8xl">
+                {t.hero.headline}
+              </h1>
+
+              <p className="mt-7 max-w-2xl font-editorial-mono text-sm leading-relaxed text-[#3f4436] sm:text-base md:text-lg">
+                {t.hero.support}
               </p>
 
-              {/* Status & Highlights Badges */}
-              <div className="flex flex-wrap items-center gap-2 sm:gap-3 text-[11px] sm:text-xs font-editorial-mono text-[#585a49]">
-                <div className="flex items-center gap-2 px-2.5 sm:px-3 py-1.5 border border-[#ddd4c0] rounded-lg bg-white text-[#1f2119] font-medium shadow-2xs">
-                  <span className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse" />
-                  <span>{t.hero.badgeContracts}</span>
-                </div>
-                <div className="px-2.5 sm:px-3 py-1.5 border border-[#ddd4c0] rounded-lg bg-white/80">
-                  <span>{t.hero.badgeStack}</span>
-                </div>
-                <div className="px-2.5 sm:px-3 py-1.5 border border-[#ddd4c0] rounded-lg bg-white/80">
-                  <span>{t.hero.badgeLocation}</span>
-                </div>
+              <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
+                <Link
+                  href="/talk"
+                  className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#1f2119] px-7 py-3.5 font-editorial-mono text-xs font-bold uppercase tracking-wider text-white transition-all hover:-translate-y-0.5 hover:bg-[#2f6b45] hover:shadow-xl"
+                >
+                  {t.hero.primaryCta}
+                  <span className="transition-transform group-hover:translate-x-1">→</span>
+                </Link>
+                <Link
+                  href="#work"
+                  className="inline-flex min-h-12 items-center justify-center rounded-full border border-[#1f2119]/20 bg-white/60 px-7 py-3.5 font-editorial-mono text-xs font-bold uppercase tracking-wider text-[#1f2119] backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:border-[#2f6b45] hover:text-[#2f6b45]"
+                >
+                  {t.hero.secondaryCta}
+                </Link>
               </div>
-            </div>
 
-            {/* Right Retro Vintage CRT Monitor Showcase (Animated) */}
-            <div className="lg:col-span-5 flex justify-center lg:justify-end mt-4 lg:mt-0">
-              <CrtMonitor />
             </div>
+          </div>
+
+          <div className="absolute bottom-6 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-2 text-[#1f2119]">
+            <span className="font-editorial-mono text-[9px] uppercase tracking-[0.3em]">
+              {isFr ? "Défiler" : "Scroll"}
+            </span>
+            <span className="h-8 w-px overflow-hidden bg-[#1f2119]/20">
+              <span className="block h-3 w-full animate-bounce bg-[#2f6b45]" />
+            </span>
           </div>
         </section>
         {/* END: HeroSection */}
 
         {/* BEGIN: WorkShowcaseSection */}
         <section
-          className="relative overflow-hidden border-b border-[#ddd4c0] bg-[#f5f1e8] py-16 sm:py-24"
+          className="relative overflow-hidden border-b border-[#ddd4c0] bg-[#f5f1e8] py-20 sm:py-28 lg:py-36"
           id="work"
         >
+          <WaveBackdrop fill="#2f6b45" opacity={0.055} />
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(47,107,69,0.10),transparent_45%),radial-gradient(ellipse_at_bottom_right,rgba(192,128,44,0.08),transparent_40%)]"
@@ -191,7 +199,8 @@ export default function Portfolio() {
             </div>
 
             {/* Modern project selector deck */}
-            <div className="mb-5 grid grid-cols-2 gap-2 sm:mb-7 sm:grid-cols-3 sm:gap-3 lg:grid-cols-5">
+            {projects.length > 1 && (
+            <div className="mb-5 grid grid-cols-1 gap-2 sm:mb-7 sm:grid-cols-3 sm:gap-3">
               {projects.map((project, idx) => {
                 const isActive = idx === activeProjectIndex;
                 return (
@@ -246,27 +255,16 @@ export default function Portfolio() {
                 );
               })}
             </div>
+            )}
 
             {/* Cinematic active project stage */}
             <div
               key={activeProject.id}
-              className="animate-section-reveal group overflow-hidden rounded-[1.75rem] border border-[#22281a] bg-[#12160e] text-white shadow-2xl"
+              className="animate-section-reveal group overflow-hidden rounded-[1.75rem] border border-[#22281a] bg-[#0e120b]/75 text-white shadow-2xl backdrop-blur-sm"
             >
               <div className="grid lg:grid-cols-12">
                 {/* Visual stage */}
-                <div className="relative min-h-[340px] overflow-hidden border-b border-white/10 sm:min-h-[430px] lg:col-span-7 lg:border-b-0 lg:border-r">
-                  {activeProject.image ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={activeProject.image}
-                      alt={activeProject.fullTitle}
-                      className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-                    />
-                  ) : (
-                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_20%,rgba(147,192,138,0.28),transparent_35%),radial-gradient(circle_at_20%_80%,rgba(192,128,44,0.22),transparent_38%),linear-gradient(135deg,#151a10,#0e120b_65%)]" />
-                  )}
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0e120b] via-[#0e120b]/35 to-transparent" />
-                  <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(14,18,11,0.72),transparent_58%)]" />
+                <div className="relative min-h-[340px] overflow-hidden border-b border-white/10 bg-[#0e120b]/45 sm:min-h-[430px] lg:col-span-7 lg:border-b-0 lg:border-r">
                   <div className="absolute inset-0 bg-[radial-gradient(#93c08a_1px,transparent_1px)] [background-size:18px_18px] opacity-15" />
                   <div
                     aria-hidden="true"
@@ -275,15 +273,7 @@ export default function Portfolio() {
                     {activeProject.id}
                   </div>
 
-                  <div className="absolute inset-x-0 top-0 z-20 flex items-start justify-between gap-3 p-4 sm:p-6">
-                    <div className="max-w-[72%] rounded-xl border border-white/10 bg-[#0e120b]/45 p-3 backdrop-blur-md sm:p-4">
-                      <span className="font-editorial-mono text-[10px] uppercase tracking-[0.24em] text-[#93c08a]">
-                        {activeProject.bannerSubtitle}
-                      </span>
-                      <p className="mt-1 line-clamp-2 font-editorial-serif text-sm italic leading-snug text-stone-100 sm:text-base">
-                        {activeProject.bannerQuote}
-                      </p>
-                    </div>
+                  <div className="absolute inset-x-0 top-0 z-20 flex items-start justify-end gap-3 p-4 sm:p-6">
                     {activeProject.link ? (
                       <a
                         href={activeProject.link}
@@ -308,30 +298,13 @@ export default function Portfolio() {
                       <h3 className="font-editorial-serif text-3xl font-bold leading-[0.98] tracking-tight text-white sm:text-5xl lg:text-6xl">
                         {activeProject.title}
                       </h3>
-                      <p className="mt-3 line-clamp-2 max-w-xl font-editorial-mono text-[11px] leading-relaxed text-stone-300 sm:text-xs">
-                        {activeProject.techHeader}
-                      </p>
                     </div>
                   </div>
                 </div>
 
                 {/* Details panel */}
-                <div className="flex min-h-full flex-col justify-between bg-[#151a10] p-5 sm:p-7 lg:col-span-5 lg:p-9">
+                <div className="flex min-h-full flex-col justify-between bg-[#151a10]/80 p-5 sm:p-7 lg:col-span-5 lg:p-9">
                   <div>
-                    <div className="mb-6 border-b border-white/10 pb-5">
-                      <div className="flex flex-wrap gap-2">
-                        <span className="rounded-full bg-[#c0802c]/15 px-2.5 py-1 font-editorial-mono text-[9px] font-bold uppercase tracking-[0.18em] text-[#d69a4e]">
-                          {activeProject.spotlight}
-                        </span>
-                        <span className="rounded-full border border-white/10 bg-white/5 px-2.5 py-1 font-editorial-mono text-[9px] uppercase tracking-[0.18em] text-stone-300">
-                          {activeProject.clientType}
-                        </span>
-                      </div>
-                      <p className="mt-3 font-editorial-mono text-[10px] uppercase tracking-[0.22em] text-stone-500">
-                        {isFr ? "Étude de cas complète" : "Full case study"}
-                      </p>
-                    </div>
-
                     <h3 className="font-editorial-serif text-xl font-bold leading-snug text-white sm:text-2xl">
                       {activeProject.fullTitle}
                     </h3>
@@ -339,36 +312,6 @@ export default function Portfolio() {
                       {activeProject.description}
                     </p>
 
-                    <div className="mt-6">
-                      <p className="mb-3 font-editorial-mono text-[10px] font-bold uppercase tracking-[0.22em] text-stone-400">
-                        {isFr ? "Stack & disciplines" : "Stack & disciplines"}
-                      </p>
-                      <div className="flex flex-wrap gap-2">
-                        {activeProject.tags.map((tag) => (
-                          <span
-                            key={tag}
-                            className="rounded-full border border-white/10 bg-white/5 px-2.5 py-1 font-editorial-mono text-[10px] text-stone-200"
-                          >
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-
-                    <div className="mt-6 rounded-2xl border border-white/10 bg-white/[0.04] p-4">
-                      <p className="mb-2 font-editorial-mono text-[10px] font-bold uppercase tracking-[0.22em] text-[#93c08a]">
-                        {isFr ? "Note de projet" : "Project note"}
-                      </p>
-                      <p className="font-editorial-serif text-base italic leading-relaxed text-stone-100 sm:text-lg">
-                        {activeProject.quotePrefix}
-                        <strong className="font-editorial-serif not-italic text-[#93c08a]">
-                          {activeProject.quoteStrong}
-                        </strong>
-                        {activeProject.quoteMiddle}
-                        <em className="text-[#d69a4e]">{activeProject.quoteEm}</em>
-                        {activeProject.quoteSuffix}
-                      </p>
-                    </div>
                   </div>
 
                   <div className="mt-7 border-t border-white/10 pt-5">
@@ -390,15 +333,27 @@ export default function Portfolio() {
                 </div>
               </div>
             </div>
+
+            {/* Become our next project CTA */}
+            <div className="mt-8 flex justify-center">
+              <Link
+                href="/talk"
+                className="btn-primary group"
+              >
+                {t.work.becomeNext}
+                <span className="transition-transform group-hover:translate-x-1">→</span>
+              </Link>
+            </div>
           </div>
         </section>
         {/* END: WorkShowcaseSection */}
 
         {/* BEGIN: CapabilitiesMatrixSection */}
         <section
-          className="relative overflow-hidden border-b border-[#363d2b] bg-[#0d110a] py-16 text-white sm:py-24"
+          className="relative overflow-hidden border-b border-[#363d2b] bg-[#0d110a] py-20 text-white sm:py-28 lg:py-36"
           id="matrix"
         >
+          <WaveBackdrop fill="#93c08a" opacity={0.07} />
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_18%_0%,rgba(147,192,138,0.16),transparent_34%),radial-gradient(circle_at_85%_100%,rgba(214,154,78,0.12),transparent_36%)]"
@@ -415,7 +370,7 @@ export default function Portfolio() {
           </div>
 
           <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-12">
-            <div className="mb-10 grid gap-6 lg:grid-cols-12 lg:items-end lg:mb-14">
+            <div className="mb-12 grid gap-8 lg:grid-cols-12 lg:items-end lg:mb-20">
               <div className="lg:col-span-8">
                 <div className="mb-4 flex items-center gap-3 font-editorial-mono text-[10px] uppercase tracking-[0.28em] text-[#93c08a] sm:text-xs">
                   <span className="h-px w-8 bg-[#93c08a]" />
@@ -444,7 +399,7 @@ export default function Portfolio() {
             </div>
 
             {/* Staggered capability matrix */}
-            <div className="grid gap-4 sm:gap-5 md:grid-cols-3">
+            <div className="grid gap-5 sm:gap-7 md:grid-cols-3">
               {capabilityColumns.map((column, idx) => (
                 <Link
                   key={column.index}
@@ -478,17 +433,6 @@ export default function Portfolio() {
                       {column.subtitle}
                     </p>
 
-                    <div className="mt-6 border-t border-white/10 pt-5">
-                      <ul className="space-y-2.5 font-editorial-mono text-[10px] leading-relaxed text-stone-200 sm:text-[11px]">
-                        {column.points.map((point) => (
-                          <li key={point} className="flex items-start gap-2.5">
-                            <span className={`mt-1 h-1.5 w-1.5 shrink-0 rounded-full ${column.accentBg}`} />
-                            <span>{point}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-
                     <div className="mt-auto flex items-center justify-between gap-3 pt-6">
                       <span className={`font-editorial-mono text-[10px] font-bold uppercase tracking-widest ${column.accentText}`}>
                         {isFr ? "Voir la discipline" : "View discipline"}
@@ -507,9 +451,10 @@ export default function Portfolio() {
 
         {/* BEGIN: ExperimentsLabSection */}
         <section
-          className="relative overflow-hidden border-b border-[#363d2b] bg-[#0b0f08] py-16 sm:py-24"
+          className="relative overflow-hidden border-b border-[#363d2b] bg-[#0b0f08] py-20 sm:py-28 lg:py-36"
           id="experiments"
         >
+          <WaveBackdrop fill="#93c08a" opacity={0.05} />
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_12%_10%,rgba(147,192,138,0.14),transparent_32%),radial-gradient(circle_at_88%_85%,rgba(47,107,69,0.16),transparent_36%)]"
@@ -527,7 +472,7 @@ export default function Portfolio() {
 
           <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-12">
             {/* Header */}
-            <div className="mb-8 grid gap-5 sm:mb-12 lg:grid-cols-12 lg:items-end">
+            <div className="mb-10 grid gap-6 sm:mb-16 lg:grid-cols-12 lg:items-end">
               <div className="lg:col-span-8">
                 <div className="mb-4 flex items-center gap-3 font-editorial-mono text-[10px] uppercase tracking-[0.28em] text-[#93c08a] sm:text-xs">
                   <span className="h-px w-8 bg-[#93c08a]" />
@@ -553,7 +498,7 @@ export default function Portfolio() {
             </div>
 
             {/* Asymmetric experiment mosaic */}
-            <div className="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2 xl:grid-cols-12">
+            <div className="grid grid-cols-1 gap-5 sm:gap-7 md:grid-cols-2 xl:grid-cols-12">
               {experimentCards.map((experiment, idx) => (
                 <Link
                   key={experiment.title}
@@ -574,18 +519,10 @@ export default function Portfolio() {
                   </div>
 
                   <div className="relative flex items-start justify-between gap-3">
-                    <div className="flex items-center gap-2.5">
-                      <span
-                        className={`flex h-8 w-8 items-center justify-center rounded-full font-editorial-mono text-[10px] font-bold text-[#0b0f08] ${experiment.accentBg}`}
-                      >
-                        {String(idx + 1).padStart(2, "0")}
-                      </span>
-                      <span className={`font-editorial-mono text-[10px] font-bold uppercase tracking-[0.18em] ${experiment.accentText}`}>
-                        {experiment.badge}
-                      </span>
-                    </div>
-                    <span className="rounded-full border border-white/10 bg-black/20 px-2.5 py-1 font-editorial-mono text-[9px] uppercase tracking-wider text-stone-300">
-                      {experiment.status}
+                    <span
+                      className={`flex h-8 w-8 items-center justify-center rounded-full font-editorial-mono text-[10px] font-bold text-[#0b0f08] ${experiment.accentBg}`}
+                    >
+                      {String(idx + 1).padStart(2, "0")}
                     </span>
                   </div>
 
@@ -597,10 +534,7 @@ export default function Portfolio() {
                       {experiment.description}
                     </p>
 
-                    <div className="mt-6 flex items-center justify-between gap-3 border-t border-white/10 pt-4">
-                      <span className="font-editorial-mono text-[10px] uppercase tracking-wider text-stone-500">
-                        {experiment.metric}
-                      </span>
+                    <div className="mt-6 flex items-center justify-end gap-3 border-t border-white/10 pt-4">
                       <span className="flex h-8 w-8 items-center justify-center rounded-full border border-white/10 text-stone-300 transition-all duration-300 group-hover:border-[#93c08a]/60 group-hover:bg-[#93c08a]/10 group-hover:text-[#93c08a]">
                         →
                       </span>
@@ -620,10 +554,11 @@ export default function Portfolio() {
 
         {/* BEGIN: CallToActionSection */}
         <section
-          className="bg-[#f5f1e8] py-16 sm:py-24 border-b border-[#ddd4c0]"
+          className="relative overflow-hidden border-b border-[#ddd4c0] bg-[#f5f1e8] py-20 sm:py-28 lg:py-36"
           id="contact"
         >
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-12 text-center">
+          <WaveBackdrop fill="#2f6b45" opacity={0.055} />
+          <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-12 text-center">
             <h2 className="font-editorial-serif text-4xl sm:text-6xl lg:text-8xl text-[#1f2119] tracking-tight mb-3 sm:mb-4 font-normal">
               {t.contact.title}
             </h2>
@@ -637,14 +572,14 @@ export default function Portfolio() {
             {/* CTA Buttons Group */}
             <div className="flex flex-col sm:flex-row justify-center items-center gap-3 sm:gap-4 max-w-md sm:max-w-none mx-auto">
               <Link
-                className="w-full sm:w-auto bg-[#2f6b45] hover:bg-[#27573a] text-white font-editorial-mono uppercase text-xs tracking-wider px-6 sm:px-8 py-3.5 sm:py-4 rounded-xl font-bold transition-all shadow-sm active:scale-95 flex items-center justify-center gap-2"
+                className="btn-primary w-full sm:w-auto"
                 href="/talk"
               >
                 <span>{t.contact.introBtn}</span>
                 <span>→</span>
               </Link>
               <Link
-                className="w-full sm:w-auto border-2 border-[#1f2119] hover:bg-[#1f2119] hover:text-white text-[#1f2119] font-editorial-mono uppercase text-xs tracking-wider px-6 sm:px-8 py-3.5 sm:py-4 rounded-xl font-bold transition-all active:scale-95 text-center"
+                className="btn-secondary w-full sm:w-auto"
                 href="/capabilities"
               >
                 {t.contact.cvBtn}
@@ -652,7 +587,7 @@ export default function Portfolio() {
             </div>
 
             <div className="mt-8 sm:mt-10 flex items-center justify-center gap-2 text-xs font-editorial-mono text-[#716d5e]">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+              <span className="w-2 h-2 rounded-full bg-[#93c08a] animate-pulse" />
               <span>{t.contact.responseTime}</span>
             </div>
           </div>
