@@ -28,15 +28,15 @@ export default function Footer() {
   }, []);
 
   return (
-    <footer className="bg-[#f6f3eb] py-12 sm:py-14 text-black border-t border-black/10">
+    <footer className="bg-[#f5f1e8] py-12 sm:py-14 text-[#1f2119] border-t border-[#ddd4c0]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-12 gap-8 items-start mb-10 sm:mb-12">
           {/* Col 1: Wordmark & Bio */}
           <div className="sm:col-span-2 md:col-span-5 space-y-3">
-            <Link href="/" className="inline-block font-editorial-serif italic text-2xl font-bold hover:text-[#d94726] transition-colors">
+            <Link href="/" className="inline-block font-editorial-serif italic text-2xl font-bold text-[#1f2119] hover:text-[#2f6b45] transition-colors">
               xavier boudreault.
             </Link>
-            <p className="font-editorial-mono text-xs text-black/70 max-w-sm leading-relaxed">
+            <p className="font-editorial-mono text-xs text-[#585a49] max-w-sm leading-relaxed">
               {t.footer.bio}
             </p>
             <div className="pt-2">
@@ -46,12 +46,12 @@ export default function Footer() {
 
           {/* Col 2: Social / Network */}
           <div className="md:col-span-4 space-y-2">
-            <h4 className="font-editorial-mono text-xs uppercase tracking-widest text-black font-bold">
+            <h4 className="font-editorial-mono text-xs uppercase tracking-widest text-[#1f2119] font-bold">
               {t.footer.networkTitle}
             </h4>
-            <div className="flex flex-wrap gap-x-4 gap-y-2 text-xs font-editorial-mono text-black/70">
+            <div className="flex flex-wrap gap-x-4 gap-y-2 text-xs font-editorial-mono text-[#585a49]">
               <a
-                className="hover:text-black hover:underline underline-offset-4 py-1"
+                className="hover:text-[#1f2119] hover:underline underline-offset-4 py-1"
                 href="https://github.com/xavierrrrrrrrrrr"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -59,7 +59,7 @@ export default function Footer() {
                 GitHub
               </a>
               <a
-                className="hover:text-black hover:underline underline-offset-4 py-1"
+                className="hover:text-[#1f2119] hover:underline underline-offset-4 py-1"
                 href="https://x.com"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -67,7 +67,7 @@ export default function Footer() {
                 X / Twitter
               </a>
               <a
-                className="hover:text-black hover:underline underline-offset-4 py-1"
+                className="hover:text-[#1f2119] hover:underline underline-offset-4 py-1"
                 href="https://linkedin.com"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -75,7 +75,7 @@ export default function Footer() {
                 LinkedIn
               </a>
               <a
-                className="hover:text-black hover:underline underline-offset-4 py-1"
+                className="hover:text-[#1f2119] hover:underline underline-offset-4 py-1"
                 href="https://bsky.app"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -83,7 +83,7 @@ export default function Footer() {
                 Bluesky
               </a>
               <a
-                className="hover:text-[#0052ff] font-bold hover:underline underline-offset-4 py-1"
+                className="text-[#2f6b45] hover:text-[#27573a] font-bold hover:underline underline-offset-4 py-1"
                 href="https://rocky-pouliot.vercel.app"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -95,13 +95,13 @@ export default function Footer() {
 
           {/* Col 3: Live Time & Origin */}
           <div className="md:col-span-3 space-y-2 text-left md:text-right">
-            <h4 className="font-editorial-mono text-xs uppercase tracking-widest text-black font-bold">
+            <h4 className="font-editorial-mono text-xs uppercase tracking-widest text-[#1f2119] font-bold">
               {t.footer.clockTitle}
             </h4>
-            <p className="font-editorial-mono text-xs text-black/70">
+            <p className="font-editorial-mono text-xs text-[#585a49]">
               {t.footer.location}
               <br />
-              <span className="font-bold text-black" suppressHydrationWarning>
+              <span className="font-bold text-[#1f2119]" suppressHydrationWarning>
                 {localTime}
               </span>{" "}
               · UTC-5
@@ -110,7 +110,7 @@ export default function Footer() {
         </div>
 
         {/* Bottom Credits & Legal */}
-        <div className="border-t border-black/10 pt-6 sm:pt-8 flex flex-col sm:flex-row justify-between items-center gap-3 text-[11px] font-editorial-mono text-black/50 text-center sm:text-left">
+        <div className="border-t border-[#ddd4c0] pt-6 sm:pt-8 flex flex-col sm:flex-row justify-between items-center gap-3 text-[11px] font-editorial-mono text-[#716d5e] text-center sm:text-left">
           <p>{t.footer.copyright}</p>
           <p className="text-center sm:text-right">{t.footer.colophon}</p>
         </div>

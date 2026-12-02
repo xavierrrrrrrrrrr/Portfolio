@@ -299,7 +299,7 @@ export default function CrtMonitor() {
 
       // CH-02: Audio Oscilloscope
       if (channel === 2) {
-        ctx.fillStyle = "rgba(15, 23, 20, 0.28)";
+        ctx.fillStyle = "rgba(17, 23, 14, 0.28)";
         ctx.fillRect(0, 0, width, height);
 
         // Center line
@@ -336,7 +336,7 @@ export default function CrtMonitor() {
 
       // CH-03: Aménagement R.P. Radar & Survey Telemetry
       else if (channel === 3) {
-        ctx.fillStyle = "rgba(10, 20, 15, 0.25)";
+        ctx.fillStyle = "rgba(11, 18, 9, 0.25)";
         ctx.fillRect(0, 0, width, height);
 
         const cx = width / 2;
@@ -390,7 +390,7 @@ export default function CrtMonitor() {
 
       // CH-04: 3D Wireframe Cube
       else if (channel === 4) {
-        ctx.fillStyle = "rgba(12, 16, 20, 0.25)";
+        ctx.fillStyle = "rgba(13, 18, 11, 0.25)";
         ctx.fillRect(0, 0, width, height);
 
         const cx = width / 2;

@@ -14,14 +14,14 @@ export default function Header() {
   const isHome = pathname === "/";
 
   return (
-    <header className="sticky top-0 z-50 border-b border-black/10 bg-[#f6f3eb]/95 backdrop-blur-md transition-all">
+    <header className="sticky top-0 z-50 border-b border-[#ddd4c0] bg-[#f5f1e8]/90 backdrop-blur-md transition-all">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 h-16 sm:h-20 flex items-center justify-between gap-2">
         {/* Brand Logo */}
         <Link className="flex items-center gap-1.5 sm:gap-2.5 group shrink min-w-0" href="/">
-          <span className="font-editorial-serif italic text-base sm:text-2xl lg:text-3xl font-bold tracking-tight group-hover:text-[#d94726] transition-colors truncate">
+          <span className="font-editorial-serif italic text-base sm:text-2xl lg:text-3xl font-bold tracking-tight text-[#1f2119] group-hover:text-[#2f6b45] transition-colors truncate">
             xavier boudreault
           </span>
-          <span className="text-[10px] sm:text-xs bg-black text-white px-1.5 py-0.5 rounded font-editorial-mono font-medium tracking-wide shrink-0">
+          <span className="text-[10px] sm:text-xs bg-[#1f2119] group-hover:bg-[#2f6b45] text-white px-1.5 py-0.5 rounded font-editorial-mono font-medium tracking-wide shrink-0 transition-colors">
             .dev
           </span>
         </Link>
@@ -29,36 +29,38 @@ export default function Header() {
         {/* Desktop Navigation Links (Large Screens) */}
         <nav className="hidden lg:flex items-center space-x-7 text-xs font-editorial-mono tracking-wider uppercase shrink-0">
           <Link
-            className={`transition-colors hover:text-black hover:underline underline-offset-8 decoration-1 decoration-[#d94726] ${
-              pathname === "/work" ? "text-[#d94726] font-bold" : "text-black/80"
+            className={`transition-colors hover:text-[#1f2119] hover:underline underline-offset-8 decoration-2 decoration-[#2f6b45] ${
+              pathname === "/work" ? "text-[#2f6b45] font-bold" : "text-[#585a49]"
             }`}
             href={isHome ? "#work" : "/work"}
           >
             {t.nav.work}
           </Link>
           <Link
-            className={`transition-colors hover:text-black hover:underline underline-offset-8 decoration-1 decoration-[#d94726] ${
+            className={`transition-colors hover:text-[#1f2119] hover:underline underline-offset-8 decoration-2 decoration-[#2f6b45] ${
               pathname === "/capabilities"
-                ? "text-[#d94726] font-bold"
-                : "text-black/80"
+                ? "text-[#2f6b45] font-bold"
+                : "text-[#585a49]"
             }`}
             href={isHome ? "#matrix" : "/capabilities"}
           >
             {t.nav.capabilities}
           </Link>
           <Link
-            className={`transition-colors hover:text-black hover:underline underline-offset-8 decoration-1 decoration-[#d94726] ${
+            className={`transition-colors hover:text-[#1f2119] hover:underline underline-offset-8 decoration-2 decoration-[#2f6b45] ${
               pathname === "/experiments"
-                ? "text-[#d94726] font-bold"
-                : "text-black/80"
+                ? "text-[#2f6b45] font-bold"
+                : "text-[#585a49]"
             }`}
             href={isHome ? "#experiments" : "/experiments"}
           >
             {t.nav.experiments}
           </Link>
           <Link
-            className={`transition-colors hover:text-black hover:underline underline-offset-8 decoration-1 decoration-[#d94726] ${
-              pathname === "/talk" ? "text-[#d94726] font-bold" : "text-black/80"
+            className={`transition-colors hover:text-[#1f2119] hover:underline underline-offset-8 decoration-2 decoration-[#2f6b45] ${
+              pathname === "/talk" || pathname === "/contact"
+                ? "text-[#2f6b45] font-bold"
+                : "text-[#585a49]"
             }`}
             href="/talk"
           >
@@ -71,16 +73,16 @@ export default function Header() {
           <LanguageWidget />
 
           <Link
-            className="hidden sm:inline-flex bg-[#0052ff] hover:bg-blue-600 text-white font-editorial-mono uppercase text-xs tracking-wider px-3.5 sm:px-5 py-2 sm:py-2.5 rounded font-medium shadow-xs transition-all transform active:scale-95 items-center gap-2"
+            className="hidden sm:inline-flex bg-[#2f6b45] hover:bg-[#27573a] text-white font-editorial-mono uppercase text-xs tracking-wider px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-lg font-bold shadow-xs transition-all transform active:scale-95 items-center gap-2"
             href="/talk"
           >
             <span>{t.nav.talk}</span>
-            <span className="inline-block w-2 h-2 rounded-full bg-green-400 animate-pulse" />
+            <span className="inline-block w-2 h-2 rounded-full bg-emerald-300 animate-pulse" />
           </Link>
 
           <a
             aria-label="GitHub Profile"
-            className="w-8 h-8 sm:w-9 sm:h-9 border border-black/15 hover:border-black rounded flex items-center justify-center transition-colors text-black"
+            className="w-8 h-8 sm:w-9 sm:h-9 border border-[#ddd4c0] bg-white hover:border-[#1f2119] hover:text-[#1f2119] rounded-lg flex items-center justify-center transition-colors text-[#585a49]"
             href="https://github.com/xavierrrrrrrrrrr"
             target="_blank"
             rel="noopener noreferrer"
@@ -94,7 +96,7 @@ export default function Header() {
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden w-8 h-8 sm:w-9 sm:h-9 border border-black/15 hover:border-black rounded flex items-center justify-center transition-colors text-black cursor-pointer"
+            className="lg:hidden w-8 h-8 sm:w-9 sm:h-9 border border-[#ddd4c0] bg-white hover:border-[#1f2119] rounded-lg flex items-center justify-center transition-colors text-[#1f2119] cursor-pointer"
             aria-label="Toggle Navigation Menu"
             aria-expanded={mobileMenuOpen}
           >
@@ -126,10 +128,10 @@ export default function Header() {
 
       {/* Mobile & Tablet dropdown menu */}
       {mobileMenuOpen && (
-        <div className="lg:hidden border-b border-black/10 bg-[#f6f3eb] px-4 sm:px-6 py-4 space-y-2 font-editorial-mono text-xs uppercase tracking-wider animate-fadeIn">
+        <div className="lg:hidden border-b border-[#ddd4c0] bg-[#f5f1e8] px-4 sm:px-6 py-4 space-y-2 font-editorial-mono text-xs uppercase tracking-wider animate-fadeIn">
           <Link
             className={`block py-3 px-3.5 rounded-lg transition-colors ${
-              pathname === "/work" ? "bg-black/5 text-[#d94726] font-bold" : "text-black/80 hover:bg-black/5"
+              pathname === "/work" ? "bg-[#e7edda] text-[#2f6b45] font-bold" : "text-[#585a49] hover:bg-white"
             }`}
             href="/work"
             onClick={() => setMobileMenuOpen(false)}
@@ -138,7 +140,7 @@ export default function Header() {
           </Link>
           <Link
             className={`block py-3 px-3.5 rounded-lg transition-colors ${
-              pathname === "/capabilities" ? "bg-black/5 text-[#d94726] font-bold" : "text-black/80 hover:bg-black/5"
+              pathname === "/capabilities" ? "bg-[#e7edda] text-[#2f6b45] font-bold" : "text-[#585a49] hover:bg-white"
             }`}
             href="/capabilities"
             onClick={() => setMobileMenuOpen(false)}
@@ -147,7 +149,7 @@ export default function Header() {
           </Link>
           <Link
             className={`block py-3 px-3.5 rounded-lg transition-colors ${
-              pathname === "/experiments" ? "bg-black/5 text-[#d94726] font-bold" : "text-black/80 hover:bg-black/5"
+              pathname === "/experiments" ? "bg-[#e7edda] text-[#2f6b45] font-bold" : "text-[#585a49] hover:bg-white"
             }`}
             href="/experiments"
             onClick={() => setMobileMenuOpen(false)}
@@ -155,7 +157,7 @@ export default function Header() {
             {t.nav.experiments}
           </Link>
           <Link
-            className="block py-3.5 px-3.5 rounded-lg bg-[#0052ff] text-white font-bold text-center mt-3 shadow-xs"
+            className="block py-3.5 px-3.5 rounded-lg bg-[#2f6b45] text-white font-bold text-center mt-3 shadow-xs"
             href="/talk"
             onClick={() => setMobileMenuOpen(false)}
           >

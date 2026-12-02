@@ -14,43 +14,123 @@ export default function Portfolio() {
 
   const projects = getProjects(language);
   const activeProject = projects[activeProjectIndex] || projects[0];
+  const isFr = language === "fr";
+
+  const capabilityColumns = [
+    {
+      index: "01",
+      label: isFr ? "01 / Ingénierie" : "01 / Engineering",
+      title: t.matrix.col1Title,
+      subtitle: t.matrix.col1Sub,
+      points: t.matrix.col1Points,
+      accentText: "text-[#93c08a]",
+      accentBg: "bg-[#93c08a]",
+      hoverBorder: "hover:border-[#93c08a]/70",
+      cardSurface: "bg-[#151a10]",
+    },
+    {
+      index: "02",
+      label: isFr ? "02 / Design" : "02 / Design",
+      title: t.matrix.col2Title,
+      subtitle: t.matrix.col2Sub,
+      points: t.matrix.col2Points,
+      accentText: "text-[#d69a4e]",
+      accentBg: "bg-[#d69a4e]",
+      hoverBorder: "hover:border-[#d69a4e]/70",
+      cardSurface: "bg-[#181510]",
+    },
+    {
+      index: "03",
+      label: isFr ? "03 / Synthèse" : "03 / Synthesis",
+      title: t.matrix.col3Title,
+      subtitle: t.matrix.col3Sub,
+      points: t.matrix.col3Points,
+      accentText: "text-emerald-300",
+      accentBg: "bg-emerald-300",
+      hoverBorder: "hover:border-emerald-300/70",
+      cardSurface: "bg-[#111810]",
+    },
+  ];
+
+  const experimentCards = [
+    {
+      badge: t.experiments.exp1Badge,
+      title: t.experiments.exp1Title,
+      description: t.experiments.exp1Desc,
+      status: t.experiments.exp1Status,
+      metric: "★ 428 stars",
+      span: "xl:col-span-7",
+      accentText: "text-emerald-300",
+      accentBg: "bg-emerald-300",
+    },
+    {
+      badge: t.experiments.exp2Badge,
+      title: t.experiments.exp2Title,
+      description: t.experiments.exp2Desc,
+      status: t.experiments.exp2Status,
+      metric: "★ 890 stars",
+      span: "xl:col-span-5",
+      accentText: "text-[#d69a4e]",
+      accentBg: "bg-[#d69a4e]",
+    },
+    {
+      badge: t.experiments.exp3Badge,
+      title: t.experiments.exp3Title,
+      description: t.experiments.exp3Desc,
+      status: t.experiments.exp3Status,
+      metric: "★ 1.2k stars",
+      span: "xl:col-span-5",
+      accentText: "text-[#93c08a]",
+      accentBg: "bg-[#93c08a]",
+    },
+    {
+      badge: t.experiments.exp4Badge,
+      title: t.experiments.exp4Title,
+      description: t.experiments.exp4Desc,
+      status: t.experiments.exp4Status,
+      metric: isFr ? "8 min de lecture" : "8 min read",
+      span: "xl:col-span-7",
+      accentText: "text-stone-200",
+      accentBg: "bg-stone-200",
+    },
+  ];
 
   return (
-    <div className="bg-[#f6f3eb] text-[#0f1115] font-editorial-mono antialiased selection:bg-[#0052ff] selection:text-white relative min-h-screen scroll-smooth flex flex-col justify-between">
+    <div className="bg-[#f5f1e8] text-[#1f2119] font-editorial-mono antialiased selection:bg-[#2f6b45] selection:text-white relative min-h-screen scroll-smooth flex flex-col justify-between">
       <Header />
 
       <main className="flex-1">
         {/* BEGIN: HeroSection */}
-        <section className="relative pt-8 sm:pt-12 pb-16 sm:pb-24 border-b border-black/10 overflow-hidden">
+        <section className="relative pt-8 sm:pt-12 pb-16 sm:pb-24 border-b border-[#ddd4c0] overflow-hidden bg-[radial-gradient(ellipse_at_top_right,rgba(47,107,69,0.06),transparent_55%)]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center">
             {/* Left Hero Text Column */}
             <div className="lg:col-span-7 flex flex-col justify-center">
               <div className="space-y-2 sm:space-y-3 mb-4 sm:mb-6">
-                <h1 className="font-editorial-pixel pixel-text text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-black select-none">
+                <h1 className="font-editorial-pixel pixel-text text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-[#1f2119] select-none">
                   {t.hero.title}
                 </h1>
-                <p className="font-editorial-serif italic text-3xl sm:text-5xl md:text-6xl lg:text-7xl leading-tight tracking-normal text-black">
-                  <span className="text-[#d94726] font-normal">
+                <p className="font-editorial-serif italic text-3xl sm:text-5xl md:text-6xl lg:text-7xl leading-tight tracking-normal text-[#1f2119]">
+                  <span className="text-[#c0802c] font-normal">
                     {t.hero.reimagining}
                   </span>
                   {t.hero.theWeb}
                 </p>
               </div>
 
-              <p className="font-editorial-mono text-sm sm:text-base md:text-lg text-black/85 max-w-xl leading-relaxed mb-6 sm:mb-8">
+              <p className="font-editorial-mono text-sm sm:text-base md:text-lg text-[#585a49] max-w-xl leading-relaxed mb-6 sm:mb-8">
                 {t.hero.bio}
               </p>
 
               {/* Status & Highlights Badges */}
-              <div className="flex flex-wrap items-center gap-2 sm:gap-3 text-[11px] sm:text-xs font-editorial-mono text-black/70">
-                <div className="flex items-center gap-2 px-2.5 sm:px-3 py-1.5 border border-black/20 rounded bg-black/5">
-                  <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
+              <div className="flex flex-wrap items-center gap-2 sm:gap-3 text-[11px] sm:text-xs font-editorial-mono text-[#585a49]">
+                <div className="flex items-center gap-2 px-2.5 sm:px-3 py-1.5 border border-[#ddd4c0] rounded-lg bg-white text-[#1f2119] font-medium shadow-2xs">
+                  <span className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse" />
                   <span>{t.hero.badgeContracts}</span>
                 </div>
-                <div className="px-2.5 sm:px-3 py-1.5 border border-black/20 rounded bg-black/5">
+                <div className="px-2.5 sm:px-3 py-1.5 border border-[#ddd4c0] rounded-lg bg-white/80">
                   <span>{t.hero.badgeStack}</span>
                 </div>
-                <div className="px-2.5 sm:px-3 py-1.5 border border-black/20 rounded bg-black/5">
+                <div className="px-2.5 sm:px-3 py-1.5 border border-[#ddd4c0] rounded-lg bg-white/80">
                   <span>{t.hero.badgeLocation}</span>
                 </div>
               </div>
@@ -65,179 +145,247 @@ export default function Portfolio() {
         {/* END: HeroSection */}
 
         {/* BEGIN: WorkShowcaseSection */}
-        <section className="py-16 sm:py-24 border-b border-black/10" id="work">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
+        <section
+          className="relative overflow-hidden border-b border-[#ddd4c0] bg-[#f5f1e8] py-16 sm:py-24"
+          id="work"
+        >
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(47,107,69,0.10),transparent_45%),radial-gradient(ellipse_at_bottom_right,rgba(192,128,44,0.08),transparent_40%)]"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-10 top-8 hidden select-none font-editorial-serif text-[11rem] font-bold leading-none text-[#1f2119]/[0.035] lg:block"
+          >
+            01
+          </div>
+
+          <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
             {/* Section Header */}
-            <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-14 gap-4">
-              <div>
-                <h2 className="font-editorial-serif text-3xl sm:text-5xl md:text-6xl tracking-tight text-black">
+            <div className="mb-8 flex flex-col gap-5 sm:mb-12 md:flex-row md:items-end md:justify-between">
+              <div className="max-w-3xl">
+                <div className="mb-4 flex items-center gap-3 font-editorial-mono text-[10px] uppercase tracking-[0.28em] text-[#2f6b45] sm:text-xs">
+                  <span className="h-px w-8 bg-[#2f6b45]" />
+                  <span>{isFr ? "Index / Réalisations" : "Index / Selected Work"}</span>
+                </div>
+                <h2 className="font-editorial-serif text-3xl tracking-tight text-[#1f2119] sm:text-5xl md:text-6xl">
                   {t.work.titlePrefix}
                 </h2>
-                <p className="font-editorial-serif italic text-2xl sm:text-4xl text-black/80 font-normal mt-1">
+                <p className="mt-2 font-editorial-serif text-2xl font-normal italic text-[#585a49] sm:text-4xl">
                   {t.work.titleSuffix}
                 </p>
               </div>
-              <Link
-                href="/work"
-                className="font-editorial-mono text-xs uppercase tracking-wider text-[#0052ff] hover:underline font-bold"
-              >
-                {t.work.viewArchive}
-              </Link>
+
+              <div className="flex flex-wrap items-center gap-3">
+                <span className="rounded-full border border-[#ddd4c0] bg-white/80 px-3 py-1.5 font-editorial-mono text-[10px] uppercase tracking-widest text-[#716d5e]">
+                  {String(projects.length).padStart(2, "0")} {isFr ? "projets" : "projects"}
+                </span>
+                <Link
+                  href="/work"
+                  className="group inline-flex items-center gap-2 rounded-full bg-[#1f2119] px-4 py-2.5 font-editorial-mono text-[11px] font-bold uppercase tracking-wider text-white transition-all hover:-translate-y-0.5 hover:bg-[#2f6b45] hover:shadow-lg"
+                >
+                  {t.work.viewArchive}
+                  <span className="transition-transform group-hover:translate-x-1">→</span>
+                </Link>
+              </div>
             </div>
 
-            {/* Interactive Split Case Study Container */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
-              {/* Left Column: Project Switcher Tabs (Responsive carousel on mobile/tablet) */}
-              <div className="lg:col-span-3 flex lg:flex-col gap-2.5 sm:gap-3 overflow-x-auto pb-3 lg:pb-0 snap-x snap-mandatory">
-                {projects.map((project, idx) => {
-                  const isActive = idx === activeProjectIndex;
-                  return (
-                    <button
-                      key={project.id}
-                      onClick={() => setActiveProjectIndex(idx)}
-                      type="button"
-                      className={`flex items-center gap-3 p-2.5 sm:p-3 rounded-xl text-left transition-all group shrink-0 w-60 sm:w-64 lg:w-full snap-start cursor-pointer ${
-                        isActive
-                          ? "bg-[#ebdcd0] border-2 border-[#d94726] shadow-xs"
-                          : "bg-black/5 hover:bg-black/10 border border-black/10"
+            {/* Modern project selector deck */}
+            <div className="mb-5 grid grid-cols-2 gap-2 sm:mb-7 sm:grid-cols-3 sm:gap-3 lg:grid-cols-5">
+              {projects.map((project, idx) => {
+                const isActive = idx === activeProjectIndex;
+                return (
+                  <button
+                    key={project.id}
+                    type="button"
+                    aria-pressed={isActive}
+                    onClick={() => setActiveProjectIndex(idx)}
+                    className={`group relative overflow-hidden rounded-2xl border p-3 text-left transition-all duration-300 hover:-translate-y-1 sm:p-4 ${
+                      isActive
+                        ? "border-[#1f2119] bg-[#1f2119] text-white shadow-xl"
+                        : "border-[#ddd4c0] bg-white/75 text-[#1f2119] hover:border-[#2f6b45]/60 hover:bg-white hover:shadow-lg"
+                    }`}
+                  >
+                    <span
+                      className={`absolute inset-x-0 top-0 h-1 transition-all duration-300 ${
+                        isActive ? "bg-[#93c08a]" : "bg-transparent group-hover:bg-[#93c08a]/50"
                       }`}
-                    >
-                      <div
-                        className={`w-10 sm:w-12 h-10 sm:h-12 rounded-lg overflow-hidden flex items-center justify-center text-white text-xs font-editorial-mono font-bold shrink-0 ${
-                          isActive ? "bg-stone-800" : "bg-stone-700"
+                    />
+                    <div className="mb-3 flex items-center justify-between gap-2">
+                      <span
+                        className={`rounded-md px-2 py-1 font-editorial-mono text-[10px] font-bold tracking-widest ${
+                          isActive ? "bg-[#93c08a]/15 text-[#93c08a]" : "bg-[#ece7da] text-[#c0802c]"
                         }`}
                       >
                         {project.id}
-                      </div>
-                      <div className="min-w-0">
-                        <p
-                          className={`text-[9px] sm:text-[10px] font-editorial-mono uppercase tracking-widest truncate ${
-                            isActive
-                              ? "text-[#d94726] font-bold"
-                              : "text-black/50"
-                          }`}
-                        >
-                          {project.category}
-                        </p>
-                        <h4 className="font-editorial-serif text-sm sm:text-base font-bold text-black group-hover:text-[#d94726] leading-tight truncate">
-                          {project.title}
-                        </h4>
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
+                      </span>
+                      <span
+                        className={`font-editorial-mono text-[9px] uppercase tracking-wider ${
+                          isActive ? "text-stone-300" : "text-[#716d5e]"
+                        }`}
+                      >
+                        {project.year}
+                      </span>
+                    </div>
+                    <p
+                      className={`mb-1 line-clamp-2 font-editorial-mono text-[9px] uppercase leading-snug tracking-wider ${
+                        isActive ? "text-stone-300" : "text-[#716d5e]"
+                      }`}
+                    >
+                      {project.category}
+                    </p>
+                    <h3 className="line-clamp-2 min-h-[2.5rem] font-editorial-serif text-base font-bold leading-tight sm:text-lg">
+                      {project.title}
+                    </h3>
+                    <span
+                      className={`mt-3 block h-1 rounded-full transition-all duration-300 ${
+                        isActive ? "w-12 bg-[#93c08a]" : "w-7 bg-current opacity-25 group-hover:w-10 group-hover:opacity-60"
+                      }`}
+                    />
+                  </button>
+                );
+              })}
+            </div>
 
-              {/* Right Column: Warm Peach Feature Card */}
-              <div className="lg:col-span-9 bg-[#ebdcd0]/80 border border-black/10 rounded-2xl p-4 sm:p-8 lg:p-10 shadow-sm">
-                {/* Top Hero Cinematic Card Banner */}
-                <div className="relative rounded-xl overflow-hidden bg-slate-900 border border-black/20 mb-6 sm:mb-8 aspect-[16/10] sm:aspect-video max-h-[380px] w-full flex items-end">
-                  {activeProject.image && (
+            {/* Cinematic active project stage */}
+            <div
+              key={activeProject.id}
+              className="animate-section-reveal group overflow-hidden rounded-[1.75rem] border border-[#22281a] bg-[#12160e] text-white shadow-2xl"
+            >
+              <div className="grid lg:grid-cols-12">
+                {/* Visual stage */}
+                <div className="relative min-h-[340px] overflow-hidden border-b border-white/10 sm:min-h-[430px] lg:col-span-7 lg:border-b-0 lg:border-r">
+                  {activeProject.image ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
                       src={activeProject.image}
                       alt={activeProject.fullTitle}
-                      className="absolute inset-0 w-full h-full object-cover blur-md scale-105"
+                      className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                     />
+                  ) : (
+                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_20%,rgba(147,192,138,0.28),transparent_35%),radial-gradient(circle_at_20%_80%,rgba(192,128,44,0.22),transparent_38%),linear-gradient(135deg,#151a10,#0e120b_65%)]" />
                   )}
-                  <div className={`absolute inset-0 z-10 ${activeProject.image ? "bg-gradient-to-t from-black/80 via-black/30 to-black/10" : "bg-gradient-to-t from-black via-slate-900/60 to-transparent"}`} />
-                  <div className="absolute inset-0 bg-[radial-gradient(#d94726_1px,transparent_1px)] [background-size:16px_16px] opacity-20" />
-
-                  <div className="absolute inset-0 flex flex-col justify-center items-center text-center p-4 sm:p-6 z-20">
-                    <span className="font-editorial-mono text-[10px] sm:text-xs text-white/70 tracking-widest uppercase mb-1 sm:mb-2">
-                      {activeProject.bannerSubtitle}
-                    </span>
-                    <h3 className="font-editorial-serif text-2xl sm:text-4xl lg:text-5xl xl:text-6xl font-bold tracking-tight text-white uppercase drop-shadow-md">
-                      {activeProject.title}
-                    </h3>
-                    <p className="font-editorial-serif italic text-xs sm:text-base lg:text-lg text-[#ebdcd0] mt-1 max-w-xl px-2">
-                      {activeProject.bannerQuote}
-                    </p>
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0e120b] via-[#0e120b]/35 to-transparent" />
+                  <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(14,18,11,0.72),transparent_58%)]" />
+                  <div className="absolute inset-0 bg-[radial-gradient(#93c08a_1px,transparent_1px)] [background-size:18px_18px] opacity-15" />
+                  <div
+                    aria-hidden="true"
+                    className="absolute -bottom-10 -right-6 select-none font-editorial-serif text-[11rem] font-bold leading-none text-white/[0.06]"
+                  >
+                    {activeProject.id}
                   </div>
 
-                  <div className="relative z-20 p-3 sm:p-4 w-full flex justify-between items-center text-xs font-editorial-mono text-white/80 border-t border-white/10 gap-2">
-                    <span className="text-[10px] sm:text-xs truncate">
-                      {activeProject.techHeader}
-                    </span>
+                  <div className="absolute inset-x-0 top-0 z-20 flex items-start justify-between gap-3 p-4 sm:p-6">
+                    <div className="max-w-[72%] rounded-xl border border-white/10 bg-[#0e120b]/45 p-3 backdrop-blur-md sm:p-4">
+                      <span className="font-editorial-mono text-[10px] uppercase tracking-[0.24em] text-[#93c08a]">
+                        {activeProject.bannerSubtitle}
+                      </span>
+                      <p className="mt-1 line-clamp-2 font-editorial-serif text-sm italic leading-snug text-stone-100 sm:text-base">
+                        {activeProject.bannerQuote}
+                      </p>
+                    </div>
                     {activeProject.link ? (
                       <a
                         href={activeProject.link}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="bg-[#0052ff] hover:bg-blue-600 transition-colors text-white px-2 sm:px-2.5 py-1 rounded text-[9px] sm:text-[10px] uppercase font-bold flex items-center gap-1 group/btn shrink-0"
+                        className="shrink-0 rounded-full bg-[#2f6b45] px-3 py-1.5 font-editorial-mono text-[10px] font-bold uppercase tracking-wider text-white transition-colors hover:bg-[#93c08a] hover:text-[#0e120b]"
                       >
-                        <span>{activeProject.status}</span>
-                        <span className="text-[10px] group-hover/btn:translate-x-0.5 transition-transform">
-                          ↗
-                        </span>
+                        {activeProject.status} ↗
                       </a>
                     ) : (
-                      <span className="bg-[#0052ff] text-white px-2 py-0.5 rounded text-[9px] sm:text-[10px] uppercase font-bold shrink-0">
+                      <span className="shrink-0 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 font-editorial-mono text-[10px] font-bold uppercase tracking-wider text-white backdrop-blur-sm">
                         {activeProject.status}
                       </span>
                     )}
                   </div>
+
+                  <div className="absolute inset-x-0 bottom-0 z-20 p-4 sm:p-6">
+                    <div className="max-w-3xl rounded-2xl border border-white/10 bg-[#0e120b]/60 p-4 backdrop-blur-md sm:p-5">
+                      <p className="mb-2 font-editorial-mono text-[10px] uppercase tracking-[0.24em] text-stone-300">
+                        {activeProject.category} · {activeProject.year}
+                      </p>
+                      <h3 className="font-editorial-serif text-3xl font-bold leading-[0.98] tracking-tight text-white sm:text-5xl lg:text-6xl">
+                        {activeProject.title}
+                      </h3>
+                      <p className="mt-3 line-clamp-2 max-w-xl font-editorial-mono text-[11px] leading-relaxed text-stone-300 sm:text-xs">
+                        {activeProject.techHeader}
+                      </p>
+                    </div>
+                  </div>
                 </div>
 
-                {/* Project Details Grid */}
-                <div className="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 items-start">
-                  {/* Left Details */}
-                  <div className="md:col-span-7 space-y-3 sm:space-y-4">
-                    <span className="text-[10px] sm:text-xs font-editorial-mono uppercase tracking-widest text-[#d94726] font-bold">
-                      {activeProject.spotlight}
-                    </span>
-                    <h3 className="font-editorial-serif text-xl sm:text-3xl lg:text-4xl text-black font-bold">
+                {/* Details panel */}
+                <div className="flex min-h-full flex-col justify-between bg-[#151a10] p-5 sm:p-7 lg:col-span-5 lg:p-9">
+                  <div>
+                    <div className="mb-6 border-b border-white/10 pb-5">
+                      <div className="flex flex-wrap gap-2">
+                        <span className="rounded-full bg-[#c0802c]/15 px-2.5 py-1 font-editorial-mono text-[9px] font-bold uppercase tracking-[0.18em] text-[#d69a4e]">
+                          {activeProject.spotlight}
+                        </span>
+                        <span className="rounded-full border border-white/10 bg-white/5 px-2.5 py-1 font-editorial-mono text-[9px] uppercase tracking-[0.18em] text-stone-300">
+                          {activeProject.clientType}
+                        </span>
+                      </div>
+                      <p className="mt-3 font-editorial-mono text-[10px] uppercase tracking-[0.22em] text-stone-500">
+                        {isFr ? "Étude de cas complète" : "Full case study"}
+                      </p>
+                    </div>
+
+                    <h3 className="font-editorial-serif text-xl font-bold leading-snug text-white sm:text-2xl">
                       {activeProject.fullTitle}
                     </h3>
-                    <p className="font-editorial-mono text-xs sm:text-sm text-black/85 leading-relaxed">
+                    <p className="mt-4 font-editorial-serif text-base leading-8 text-stone-200 sm:text-lg">
                       {activeProject.description}
                     </p>
 
-                    <div className="pt-2 flex flex-wrap gap-1.5 sm:gap-2 text-[11px] sm:text-xs font-editorial-mono">
-                      {activeProject.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="bg-white/80 border border-black/15 px-2.5 sm:px-3 py-1 rounded"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Right Quote / Callout Block */}
-                  <div className="md:col-span-5 bg-white/70 border border-black/10 rounded-xl p-4 sm:p-5 space-y-3 sm:space-y-4">
-                    <div className="flex items-start gap-2.5 sm:gap-3">
-                      <div className="w-7 sm:w-8 h-7 sm:h-8 rounded-full bg-[#d94726] flex items-center justify-center text-white shrink-0 font-editorial-serif font-bold text-base sm:text-lg">
-                        “
+                    <div className="mt-6">
+                      <p className="mb-3 font-editorial-mono text-[10px] font-bold uppercase tracking-[0.22em] text-stone-400">
+                        {isFr ? "Stack & disciplines" : "Stack & disciplines"}
+                      </p>
+                      <div className="flex flex-wrap gap-2">
+                        {activeProject.tags.map((tag) => (
+                          <span
+                            key={tag}
+                            className="rounded-full border border-white/10 bg-white/5 px-2.5 py-1 font-editorial-mono text-[10px] text-stone-200"
+                          >
+                            {tag}
+                          </span>
+                        ))}
                       </div>
-                      <p className="font-editorial-serif italic text-sm sm:text-base lg:text-lg text-black/90 leading-snug">
+                    </div>
+
+                    <div className="mt-6 rounded-2xl border border-white/10 bg-white/[0.04] p-4">
+                      <p className="mb-2 font-editorial-mono text-[10px] font-bold uppercase tracking-[0.22em] text-[#93c08a]">
+                        {isFr ? "Note de projet" : "Project note"}
+                      </p>
+                      <p className="font-editorial-serif text-base italic leading-relaxed text-stone-100 sm:text-lg">
                         {activeProject.quotePrefix}
-                        <strong className="text-[#d94726] font-editorial-serif not-italic">
+                        <strong className="font-editorial-serif not-italic text-[#93c08a]">
                           {activeProject.quoteStrong}
                         </strong>
                         {activeProject.quoteMiddle}
-                        <em className="text-[#d94726]">{activeProject.quoteEm}</em>
+                        <em className="text-[#d69a4e]">{activeProject.quoteEm}</em>
                         {activeProject.quoteSuffix}
                       </p>
                     </div>
-                    <div className="pt-3 border-t border-black/10 flex justify-between items-center text-xs">
-                      <span className="font-editorial-mono text-[11px] sm:text-xs text-black/60 truncate max-w-[130px] sm:max-w-[150px]">
-                        {activeProject.deployLabel}
-                      </span>
-                      <a
-                        className="font-editorial-mono text-[11px] sm:text-xs font-bold text-[#0052ff] hover:underline flex items-center gap-1 shrink-0"
-                        href={activeProject.link || "/talk"}
-                        target={activeProject.link ? "_blank" : undefined}
-                        rel={
-                          activeProject.link
-                            ? "noopener noreferrer"
-                            : undefined
-                        }
-                      >
-                        {activeProject.ctaLabel}
-                      </a>
-                    </div>
+                  </div>
+
+                  <div className="mt-7 border-t border-white/10 pt-5">
+                    <p className="mb-2 font-editorial-mono text-[10px] font-bold uppercase tracking-[0.22em] text-stone-400">
+                      {isFr ? "Déploiement" : "Deployment"}
+                    </p>
+                    <p className="break-words font-editorial-mono text-xs leading-relaxed text-stone-300">
+                      {activeProject.deployLabel}
+                    </p>
+                    <a
+                      href={activeProject.link || "/talk"}
+                      target={activeProject.link ? "_blank" : undefined}
+                      rel={activeProject.link ? "noopener noreferrer" : undefined}
+                      className="group/cta mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#2f6b45] px-4 py-3 text-center font-editorial-mono text-[10px] font-bold uppercase tracking-wider text-white transition-all hover:-translate-y-0.5 hover:bg-[#93c08a] hover:text-[#0e120b]"
+                    >
+                      {activeProject.ctaLabel}
+                    </a>
                   </div>
                 </div>
               </div>
@@ -248,107 +396,110 @@ export default function Portfolio() {
 
         {/* BEGIN: CapabilitiesMatrixSection */}
         <section
-          className="bg-[#0f1115] text-white py-16 sm:py-24 relative overflow-hidden border-b border-black"
+          className="relative overflow-hidden border-b border-[#363d2b] bg-[#0d110a] py-16 text-white sm:py-24"
           id="matrix"
         >
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 relative z-10">
-            <div className="flex flex-col items-center text-center mb-10 sm:mb-16">
-              <div className="w-12 sm:w-14 h-12 sm:h-14 rounded-full bg-white text-black flex items-center justify-center font-editorial-serif italic text-2xl sm:text-3xl font-bold mb-4 sm:mb-6 shadow-xl ring-4 ring-white/10">
-                X
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_18%_0%,rgba(147,192,138,0.16),transparent_34%),radial-gradient(circle_at_85%_100%,rgba(214,154,78,0.12),transparent_36%)]"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.035)_1px,transparent_1px)] bg-[size:76px_76px] opacity-50 [mask-image:linear-gradient(to_bottom,black,transparent_78%)]"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-8 top-10 hidden select-none font-editorial-serif text-[12rem] font-bold leading-none text-white/[0.035] lg:block"
+          >
+            X
+          </div>
+
+          <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-12">
+            <div className="mb-10 grid gap-6 lg:grid-cols-12 lg:items-end lg:mb-14">
+              <div className="lg:col-span-8">
+                <div className="mb-4 flex items-center gap-3 font-editorial-mono text-[10px] uppercase tracking-[0.28em] text-[#93c08a] sm:text-xs">
+                  <span className="h-px w-8 bg-[#93c08a]" />
+                  <span>{t.matrix.badge}</span>
+                </div>
+                <h2 className="max-w-4xl font-editorial-serif text-3xl leading-[1.02] tracking-tight text-white sm:text-5xl md:text-6xl">
+                  {t.matrix.title}
+                </h2>
+                <p className="mt-4 max-w-2xl font-editorial-mono text-xs leading-relaxed text-stone-400 sm:text-sm">
+                  {t.matrix.subtitle}
+                </p>
               </div>
-              <h2 className="font-editorial-serif text-3xl sm:text-5xl md:text-6xl tracking-tight text-white mb-3 sm:mb-4">
-                {t.matrix.title}
-              </h2>
-              <p className="font-editorial-mono text-xs sm:text-sm text-neutral-400 max-w-xl uppercase tracking-wider">
-                {t.matrix.subtitle}
-              </p>
+
+              <div className="flex flex-col gap-4 lg:col-span-4 lg:items-end">
+                <span className="w-fit rounded-full border border-white/10 bg-white/5 px-3 py-1.5 font-editorial-mono text-[10px] uppercase tracking-widest text-stone-300">
+                  {isFr ? "03 disciplines synchronisées" : "03 synchronized disciplines"}
+                </span>
+                <Link
+                  href="/capabilities"
+                  className="group inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2.5 font-editorial-mono text-[11px] font-bold uppercase tracking-wider text-white transition-all hover:-translate-y-0.5 hover:border-[#93c08a]/60 hover:bg-[#93c08a]/10"
+                >
+                  {isFr ? "Explorer la matrice" : "Explore capabilities"}
+                  <span className="transition-transform group-hover:translate-x-1">→</span>
+                </Link>
+              </div>
             </div>
 
-            {/* 3-Column Capability Breakdown Cards (Responsive on mobile/tablet) */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {/* Column 01 */}
-              <div className="bg-[#181b21]/90 border border-[#2a2e39] rounded-xl p-6 sm:p-8 flex flex-col justify-between hover:border-[#0052ff]/60 transition-all group">
-                <div>
-                  <div className="flex justify-between items-start mb-4 sm:mb-6">
-                    <span className="font-editorial-mono text-xs text-[#0052ff] font-bold tracking-widest uppercase">
-                      01 / Code
-                    </span>
-                    <span className="w-2 h-2 rounded-full bg-[#0052ff]" />
+            {/* Staggered capability matrix */}
+            <div className="grid gap-4 sm:gap-5 md:grid-cols-3">
+              {capabilityColumns.map((column, idx) => (
+                <Link
+                  key={column.index}
+                  href="/capabilities"
+                  className={`group relative flex min-h-[24rem] flex-col overflow-hidden rounded-[1.5rem] border border-white/10 p-5 transition-all duration-300 hover:-translate-y-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#93c08a] sm:p-7 ${column.cardSurface} ${column.hoverBorder} ${
+                    idx === 1 ? "md:-mt-5" : idx === 2 ? "md:mt-7" : ""
+                  }`}
+                >
+                  <div
+                    aria-hidden="true"
+                    className={`absolute -right-5 -top-7 select-none font-editorial-serif text-[7rem] font-bold leading-none text-white/[0.045] transition-transform duration-500 group-hover:-translate-y-2 group-hover:scale-105 ${
+                      idx === 1 ? "sm:text-[8rem]" : ""
+                    }`}
+                  >
+                    {column.index}
                   </div>
-                  <h3 className="font-editorial-serif text-2xl sm:text-3xl font-bold mb-3 sm:mb-4 group-hover:text-[#0052ff] transition-colors">
-                    {t.matrix.col1Title}
-                  </h3>
-                  <p className="font-editorial-mono text-xs text-neutral-400 leading-relaxed mb-6">
-                    {t.matrix.col1Sub}
-                  </p>
-                </div>
-                <div className="pt-5 sm:pt-6 border-t border-white/10">
-                  <ul className="text-[11px] font-editorial-mono text-white/80 space-y-1.5">
-                    {t.matrix.col1Points.map((point) => (
-                      <li key={point} className="flex items-center gap-2">
-                        <span className="text-[#0052ff]">-</span>
-                        <span>{point}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
+                  <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-transparent via-current to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
 
-              {/* Column 02 */}
-              <div className="bg-[#181b21]/90 border border-[#2a2e39] rounded-xl p-6 sm:p-8 flex flex-col justify-between hover:border-[#d94726]/60 transition-all group">
-                <div>
-                  <div className="flex justify-between items-start mb-4 sm:mb-6">
-                    <span className="font-editorial-mono text-xs text-[#d94726] font-bold tracking-widest uppercase">
-                      02 / Design
-                    </span>
-                    <span className="w-2 h-2 rounded-full bg-[#d94726]" />
-                  </div>
-                  <h3 className="font-editorial-serif text-2xl sm:text-3xl font-bold mb-3 sm:mb-4 group-hover:text-[#d94726] transition-colors">
-                    {t.matrix.col2Title}
-                  </h3>
-                  <p className="font-editorial-mono text-xs text-neutral-400 leading-relaxed mb-6">
-                    {t.matrix.col2Sub}
-                  </p>
-                </div>
-                <div className="pt-5 sm:pt-6 border-t border-white/10">
-                  <ul className="text-[11px] font-editorial-mono text-white/80 space-y-1.5">
-                    {t.matrix.col2Points.map((point) => (
-                      <li key={point} className="flex items-center gap-2">
-                        <span className="text-[#d94726]">-</span>
-                        <span>{point}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
+                  <div className="relative flex flex-1 flex-col">
+                    <div className="flex items-start justify-between gap-3">
+                      <span className={`font-editorial-mono text-[10px] font-bold uppercase tracking-[0.22em] ${column.accentText}`}>
+                        {column.label}
+                      </span>
+                      <span className={`mt-1 h-2 w-2 rounded-full ${column.accentBg} animate-pulse`} />
+                    </div>
 
-              {/* Column 03 */}
-              <div className="bg-[#181b21]/90 border border-[#2a2e39] rounded-xl p-6 sm:p-8 flex flex-col justify-between hover:border-emerald-500/60 transition-all group">
-                <div>
-                  <div className="flex justify-between items-start mb-4 sm:mb-6">
-                    <span className="font-editorial-mono text-xs text-emerald-400 font-bold tracking-widest uppercase">
-                      03 / Synthesis
-                    </span>
-                    <span className="w-2 h-2 rounded-full bg-emerald-400" />
+                    <h3 className="mt-7 font-editorial-serif text-2xl font-bold leading-tight text-white transition-colors sm:text-3xl">
+                      {column.title}
+                    </h3>
+                    <p className="mt-3 font-editorial-mono text-[11px] leading-relaxed text-stone-400 sm:text-xs">
+                      {column.subtitle}
+                    </p>
+
+                    <div className="mt-6 border-t border-white/10 pt-5">
+                      <ul className="space-y-2.5 font-editorial-mono text-[10px] leading-relaxed text-stone-200 sm:text-[11px]">
+                        {column.points.map((point) => (
+                          <li key={point} className="flex items-start gap-2.5">
+                            <span className={`mt-1 h-1.5 w-1.5 shrink-0 rounded-full ${column.accentBg}`} />
+                            <span>{point}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div className="mt-auto flex items-center justify-between gap-3 pt-6">
+                      <span className={`font-editorial-mono text-[10px] font-bold uppercase tracking-widest ${column.accentText}`}>
+                        {isFr ? "Voir la discipline" : "View discipline"}
+                      </span>
+                      <span className="flex h-8 w-8 items-center justify-center rounded-full border border-white/10 text-stone-300 transition-all duration-300 group-hover:border-[#93c08a]/60 group-hover:bg-[#93c08a]/10 group-hover:text-[#93c08a]">
+                        →
+                      </span>
+                    </div>
                   </div>
-                  <h3 className="font-editorial-serif text-2xl sm:text-3xl font-bold mb-3 sm:mb-4 group-hover:text-emerald-400 transition-colors">
-                    {t.matrix.col3Title}
-                  </h3>
-                  <p className="font-editorial-mono text-xs text-neutral-400 leading-relaxed mb-6">
-                    {t.matrix.col3Sub}
-                  </p>
-                </div>
-                <div className="pt-5 sm:pt-6 border-t border-white/10">
-                  <ul className="text-[11px] font-editorial-mono text-white/80 space-y-1.5">
-                    {t.matrix.col3Points.map((point) => (
-                      <li key={point} className="flex items-center gap-2">
-                        <span className="text-emerald-400">-</span>
-                        <span>{point}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
+                </Link>
+              ))}
             </div>
           </div>
         </section>
@@ -356,136 +507,112 @@ export default function Portfolio() {
 
         {/* BEGIN: ExperimentsLabSection */}
         <section
-          className="bg-[#090a0d] py-16 sm:py-24 border-b border-white/10 overflow-hidden"
+          className="relative overflow-hidden border-b border-[#363d2b] bg-[#0b0f08] py-16 sm:py-24"
           id="experiments"
         >
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_12%_10%,rgba(147,192,138,0.14),transparent_32%),radial-gradient(circle_at_88%_85%,rgba(47,107,69,0.16),transparent_36%)]"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:64px_64px] opacity-40 [mask-image:linear-gradient(to_bottom,black,transparent_72%)]"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -left-8 bottom-0 hidden select-none font-editorial-mono text-[10rem] font-bold leading-none tracking-tighter text-white/[0.035] lg:block"
+          >
+            LAB
+          </div>
+
+          <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-12">
             {/* Header */}
-            <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-8 sm:mb-12">
-              <div>
-                <span className="font-editorial-mono text-xs text-[#0052ff] uppercase tracking-widest font-bold">
-                  {t.experiments.badge}
-                </span>
-                <h2 className="font-editorial-serif text-3xl sm:text-5xl text-white tracking-tight mt-1">
+            <div className="mb-8 grid gap-5 sm:mb-12 lg:grid-cols-12 lg:items-end">
+              <div className="lg:col-span-8">
+                <div className="mb-4 flex items-center gap-3 font-editorial-mono text-[10px] uppercase tracking-[0.28em] text-[#93c08a] sm:text-xs">
+                  <span className="h-px w-8 bg-[#93c08a]" />
+                  <span>{t.experiments.badge}</span>
+                </div>
+                <h2 className="max-w-3xl font-editorial-serif text-3xl leading-[1.02] tracking-tight text-white sm:text-5xl">
                   {t.experiments.title}
                 </h2>
               </div>
-              <Link
-                className="mt-3 md:mt-0 font-editorial-mono text-xs text-white/70 hover:text-white uppercase tracking-wider underline underline-offset-4"
-                href="/experiments"
-              >
-                {t.experiments.viewAll}
-              </Link>
+
+              <div className="flex flex-wrap items-center gap-3 lg:col-span-4 lg:justify-end">
+                <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 font-editorial-mono text-[10px] uppercase tracking-widest text-stone-300">
+                  {String(experimentCards.length).padStart(2, "0")} {isFr ? "expériences" : "experiments"}
+                </span>
+                <Link
+                  href="/experiments"
+                  className="group inline-flex items-center gap-2 rounded-full bg-[#93c08a] px-4 py-2.5 font-editorial-mono text-[11px] font-bold uppercase tracking-wider text-[#0b0f08] transition-all hover:-translate-y-0.5 hover:bg-white"
+                >
+                  {t.experiments.viewAll}
+                  <span className="transition-transform group-hover:translate-x-1">→</span>
+                </Link>
+              </div>
             </div>
 
-            {/* Responsive Card Grid (1 on mobile, 2 on tablet, 4 on desktop) */}
-            <div className="relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 items-stretch">
-              {/* Experiment Card 1 */}
-              <div className="bg-white rounded-xl p-5 shadow-xl lg:-rotate-2 hover:rotate-0 transition-transform duration-300 border-2 border-emerald-500 flex flex-col justify-between">
-                <div>
-                  <div className="flex items-center gap-2 mb-3">
-                    <span className="w-6 h-6 rounded-full bg-emerald-500 text-white flex items-center justify-center text-[10px] font-editorial-mono font-bold">
-                      01
-                    </span>
-                    <span className="font-editorial-mono text-[10px] text-zinc-600 font-bold uppercase tracking-wider">
-                      {t.experiments.exp1Badge}
-                    </span>
-                  </div>
-                  <h4 className="font-editorial-serif text-base sm:text-lg font-bold text-zinc-900 leading-tight mb-2">
-                    {t.experiments.exp1Title}
-                  </h4>
-                  <p className="font-editorial-mono text-[11px] text-zinc-600 mb-4">
-                    {t.experiments.exp1Desc}
-                  </p>
-                </div>
-                <div className="flex justify-between items-center text-[10px] font-editorial-mono text-zinc-400 border-t border-zinc-100 pt-3">
-                  <span>★ 428 stars</span>
-                  <span className="text-emerald-600 font-bold">
-                    {t.experiments.exp1Status}
-                  </span>
-                </div>
-              </div>
-
-              {/* Experiment Card 2 */}
-              <div className="bg-white rounded-xl p-5 shadow-xl lg:rotate-1 hover:rotate-0 transition-transform duration-300 border-2 border-[#d94726] flex flex-col justify-between">
-                <div>
-                  <div className="flex items-center gap-2 mb-3">
-                    <span className="w-6 h-6 rounded-full bg-[#d94726] text-white flex items-center justify-center text-[10px] font-editorial-mono font-bold">
-                      02
-                    </span>
-                    <span className="font-editorial-mono text-[10px] text-zinc-600 font-bold uppercase tracking-wider">
-                      {t.experiments.exp2Badge}
-                    </span>
-                  </div>
-                  <h4 className="font-editorial-serif text-base sm:text-lg font-bold text-zinc-900 leading-tight mb-2">
-                    {t.experiments.exp2Title}
-                  </h4>
-                  <p className="font-editorial-mono text-[11px] text-zinc-600 mb-4">
-                    {t.experiments.exp2Desc}
-                  </p>
-                </div>
-                <div className="flex justify-between items-center text-[10px] font-editorial-mono text-zinc-400 border-t border-zinc-100 pt-3">
-                  <span>★ 890 stars</span>
-                  <span className="text-[#d94726] font-bold">
-                    {t.experiments.exp2Status}
-                  </span>
-                </div>
-              </div>
-
-              {/* Experiment Card 3 */}
-              <div className="bg-white rounded-xl p-5 shadow-xl lg:-rotate-1 hover:rotate-0 transition-transform duration-300 border-2 border-[#0052ff] flex flex-col justify-between">
-                <div>
-                  <div className="flex items-center gap-2 mb-3">
-                    <span className="w-6 h-6 rounded-full bg-[#0052ff] text-white flex items-center justify-center text-[10px] font-editorial-mono font-bold">
-                      03
-                    </span>
-                    <span className="font-editorial-mono text-[10px] text-zinc-600 font-bold uppercase tracking-wider">
-                      {t.experiments.exp3Badge}
-                    </span>
-                  </div>
-                  <h4 className="font-editorial-serif text-base sm:text-lg font-bold text-zinc-900 leading-tight mb-2">
-                    {t.experiments.exp3Title}
-                  </h4>
-                  <p className="font-editorial-mono text-[11px] text-zinc-600 mb-4">
-                    {t.experiments.exp3Desc}
-                  </p>
-                </div>
-                <div className="flex justify-between items-center text-[10px] font-editorial-mono text-zinc-400 border-t border-zinc-100 pt-3">
-                  <span>★ 1.2k stars</span>
-                  <span className="text-[#0052ff] font-bold">
-                    {t.experiments.exp3Status}
-                  </span>
-                </div>
-              </div>
-
-              {/* Experiment Card 4 */}
-              <div className="bg-white rounded-xl p-5 shadow-xl lg:rotate-3 hover:rotate-0 transition-transform duration-300 border-2 border-stone-800 flex flex-col justify-between">
-                <div>
-                  <div className="flex items-center gap-2 mb-3">
-                    <span className="w-6 h-6 rounded-full bg-stone-900 text-white flex items-center justify-center text-[10px] font-editorial-mono font-bold">
-                      04
-                    </span>
-                    <span className="font-editorial-mono text-[10px] text-zinc-600 font-bold uppercase tracking-wider">
-                      {t.experiments.exp4Badge}
-                    </span>
-                  </div>
-                  <h4 className="font-editorial-serif text-base sm:text-lg font-bold text-zinc-900 leading-tight mb-2">
-                    {t.experiments.exp4Title}
-                  </h4>
-                  <p className="font-editorial-mono text-[11px] text-zinc-600 mb-4">
-                    {t.experiments.exp4Desc}
-                  </p>
-                </div>
-                <div className="flex justify-between items-center text-[10px] font-editorial-mono text-zinc-400 border-t border-zinc-100 pt-3">
-                  <span>8 min read</span>
-                  <Link
-                    href="/experiments"
-                    className="text-black font-bold hover:underline"
+            {/* Asymmetric experiment mosaic */}
+            <div className="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2 xl:grid-cols-12">
+              {experimentCards.map((experiment, idx) => (
+                <Link
+                  key={experiment.title}
+                  href="/experiments"
+                  className={`group relative flex min-h-[20rem] flex-col overflow-hidden rounded-[1.5rem] border border-white/10 bg-white/[0.045] p-5 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-white/20 hover:bg-white/[0.075] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#93c08a] sm:p-7 ${experiment.span} ${
+                    idx % 2 === 1 ? "md:translate-y-4 xl:translate-y-0" : ""
+                  }`}
+                >
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-transparent via-white/30 to-transparent opacity-70"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="absolute -bottom-8 -right-5 select-none font-editorial-serif text-[8rem] font-bold leading-none text-white/[0.045] transition-transform duration-500 group-hover:-translate-y-2 group-hover:scale-105"
                   >
-                    {t.experiments.exp4Status}
-                  </Link>
-                </div>
-              </div>
+                    {String(idx + 1).padStart(2, "0")}
+                  </div>
+
+                  <div className="relative flex items-start justify-between gap-3">
+                    <div className="flex items-center gap-2.5">
+                      <span
+                        className={`flex h-8 w-8 items-center justify-center rounded-full font-editorial-mono text-[10px] font-bold text-[#0b0f08] ${experiment.accentBg}`}
+                      >
+                        {String(idx + 1).padStart(2, "0")}
+                      </span>
+                      <span className={`font-editorial-mono text-[10px] font-bold uppercase tracking-[0.18em] ${experiment.accentText}`}>
+                        {experiment.badge}
+                      </span>
+                    </div>
+                    <span className="rounded-full border border-white/10 bg-black/20 px-2.5 py-1 font-editorial-mono text-[9px] uppercase tracking-wider text-stone-300">
+                      {experiment.status}
+                    </span>
+                  </div>
+
+                  <div className="relative mt-auto pt-10">
+                    <h3 className="max-w-md font-editorial-serif text-2xl font-bold leading-tight text-white transition-colors group-hover:text-[#93c08a] sm:text-3xl">
+                      {experiment.title}
+                    </h3>
+                    <p className="mt-3 max-w-lg font-editorial-mono text-[11px] leading-relaxed text-stone-400 sm:text-xs">
+                      {experiment.description}
+                    </p>
+
+                    <div className="mt-6 flex items-center justify-between gap-3 border-t border-white/10 pt-4">
+                      <span className="font-editorial-mono text-[10px] uppercase tracking-wider text-stone-500">
+                        {experiment.metric}
+                      </span>
+                      <span className="flex h-8 w-8 items-center justify-center rounded-full border border-white/10 text-stone-300 transition-all duration-300 group-hover:border-[#93c08a]/60 group-hover:bg-[#93c08a]/10 group-hover:text-[#93c08a]">
+                        →
+                      </span>
+                    </div>
+                  </div>
+                </Link>
+              ))}
+            </div>
+
+            <div className="mt-6 flex flex-col gap-2 border-t border-white/10 pt-5 font-editorial-mono text-[10px] uppercase tracking-[0.22em] text-stone-500 sm:flex-row sm:items-center sm:justify-between">
+              <span>{isFr ? "Laboratoire interactif · composants testés en production" : "Interactive lab · components tested in production"}</span>
+              <span className="text-[#93c08a]">{isFr ? "● système en ligne" : "● system online"}</span>
             </div>
           </div>
         </section>
@@ -493,38 +620,38 @@ export default function Portfolio() {
 
         {/* BEGIN: CallToActionSection */}
         <section
-          className="bg-[#f6f3eb] py-16 sm:py-24 border-b border-black/10"
+          className="bg-[#f5f1e8] py-16 sm:py-24 border-b border-[#ddd4c0]"
           id="contact"
         >
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-12 text-center">
-            <h2 className="font-editorial-serif text-4xl sm:text-6xl lg:text-8xl text-[#0052ff] tracking-tight mb-3 sm:mb-4 font-normal">
+            <h2 className="font-editorial-serif text-4xl sm:text-6xl lg:text-8xl text-[#1f2119] tracking-tight mb-3 sm:mb-4 font-normal">
               {t.contact.title}
             </h2>
-            <p className="font-editorial-mono text-xs sm:text-sm uppercase tracking-widest text-black/70 mb-6 sm:mb-8 max-w-xl mx-auto">
+            <p className="font-editorial-mono text-xs sm:text-sm uppercase tracking-widest text-[#716d5e] mb-6 sm:mb-8 max-w-xl mx-auto">
               {t.contact.badge}
             </p>
-            <p className="font-editorial-serif italic text-xl sm:text-3xl text-black/90 max-w-2xl mx-auto mb-8 sm:mb-10 leading-relaxed">
+            <p className="font-editorial-serif italic text-xl sm:text-3xl text-[#585a49] max-w-2xl mx-auto mb-8 sm:mb-10 leading-relaxed">
               {t.contact.lead}
             </p>
 
-            {/* CTA Buttons Group (Full-width on mobile, side-by-side on sm+) */}
+            {/* CTA Buttons Group */}
             <div className="flex flex-col sm:flex-row justify-center items-center gap-3 sm:gap-4 max-w-md sm:max-w-none mx-auto">
               <Link
-                className="w-full sm:w-auto bg-[#0052ff] hover:bg-blue-600 text-white font-editorial-mono uppercase text-xs tracking-wider px-6 sm:px-8 py-3.5 sm:py-4 rounded font-bold transition-all shadow-md active:scale-95 flex items-center justify-center gap-2"
+                className="w-full sm:w-auto bg-[#2f6b45] hover:bg-[#27573a] text-white font-editorial-mono uppercase text-xs tracking-wider px-6 sm:px-8 py-3.5 sm:py-4 rounded-xl font-bold transition-all shadow-sm active:scale-95 flex items-center justify-center gap-2"
                 href="/talk"
               >
                 <span>{t.contact.introBtn}</span>
                 <span>→</span>
               </Link>
               <Link
-                className="w-full sm:w-auto border-2 border-black hover:bg-black hover:text-white text-black font-editorial-mono uppercase text-xs tracking-wider px-6 sm:px-8 py-3.5 sm:py-4 rounded font-bold transition-all active:scale-95 text-center"
+                className="w-full sm:w-auto border-2 border-[#1f2119] hover:bg-[#1f2119] hover:text-white text-[#1f2119] font-editorial-mono uppercase text-xs tracking-wider px-6 sm:px-8 py-3.5 sm:py-4 rounded-xl font-bold transition-all active:scale-95 text-center"
                 href="/capabilities"
               >
                 {t.contact.cvBtn}
               </Link>
             </div>
 
-            <div className="mt-8 sm:mt-10 flex items-center justify-center gap-2 text-xs font-editorial-mono text-black/60">
+            <div className="mt-8 sm:mt-10 flex items-center justify-center gap-2 text-xs font-editorial-mono text-[#716d5e]">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
               <span>{t.contact.responseTime}</span>
             </div>

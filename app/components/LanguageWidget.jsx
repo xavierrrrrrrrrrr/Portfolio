@@ -8,7 +8,7 @@ export default function LanguageWidget({ className = "" }) {
 
   return (
     <div
-      className={`inline-flex items-center rounded-md border border-black/15 bg-black/5 p-0.5 text-xs font-editorial-mono select-none ${className}`}
+      className={`inline-flex items-center rounded-lg border border-[#ddd4c0] bg-white p-0.5 text-xs font-editorial-mono select-none ${className}`}
       role="group"
       aria-label="Language Selector"
     >
@@ -16,23 +16,23 @@ export default function LanguageWidget({ className = "" }) {
         type="button"
         onClick={() => setLanguage("en")}
         aria-pressed={language === "en"}
-        className={`px-2.5 py-1 rounded transition-all font-bold tracking-wider cursor-pointer ${
+        className={`px-2.5 py-1 rounded-md transition-all font-bold tracking-wider cursor-pointer ${
           language === "en"
-            ? "bg-black text-white shadow-xs"
-            : "text-black/60 hover:text-black"
+            ? "bg-[#1f2119] text-white shadow-xs"
+            : "text-[#716d5e] hover:text-[#1f2119]"
         }`}
       >
         EN
       </button>
-      <span className="text-black/25 px-0.5">/</span>
+      <span className="text-[#d2c9b4] px-0.5">/</span>
       <button
         type="button"
         onClick={() => setLanguage("fr")}
         aria-pressed={language === "fr"}
-        className={`px-2.5 py-1 rounded transition-all font-bold tracking-wider cursor-pointer ${
+        className={`px-2.5 py-1 rounded-md transition-all font-bold tracking-wider cursor-pointer ${
           language === "fr"
-            ? "bg-black text-white shadow-xs"
-            : "text-black/60 hover:text-black"
+            ? "bg-[#1f2119] text-white shadow-xs"
+            : "text-[#716d5e] hover:text-[#1f2119]"
         }`}
       >
         FR

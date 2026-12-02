@@ -12,7 +12,7 @@ const TRANSLATIONS = {
       talk: "Let's Talk",
     },
     hero: {
-      title: "xboudreault",
+      title: "",
       reimagining: "Reimagining",
       theWeb: " the web.",
       bio: "Full-stack software engineering meets editorial art direction. Building resilient digital products, interactive media, and tactile web interfaces from scratch.",

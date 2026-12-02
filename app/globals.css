@@ -1,6 +1,23 @@
 @import url("https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Silkscreen&display=swap");
 @import "tailwindcss";
 
+@theme {
+  --color-canvas: #f5f1e8;
+  --color-surface: #fffdf8;
+  --color-subtle: #ece7da;
+  --color-border: #ddd4c0;
+  --color-ink: #1f2119;
+  --color-ink-muted: #585a49;
+  --color-obsidian: #12160e;
+  --color-obsidian-card: #1b2014;
+  --color-obsidian-border: #363d2b;
+  --color-teal: #2f6b45;
+  --color-teal-dark: #27573a;
+  --color-teal-bright: #93c08a;
+  --color-teal-soft: #e7edda;
+  --color-terracotta: #c0802c;
+}
+
 @layer utilities {
   .font-editorial-serif {
     font-family: "Newsreader", Georgia, serif;
@@ -26,5 +43,26 @@
     background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%),
                 linear-gradient(90deg, rgba(255, 0, 0, 0.04), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.04));
     background-size: 100% 3px, 4px 100%;
+  }
+
+  @keyframes section-reveal {
+    from {
+      opacity: 0;
+      transform: translateY(18px) scale(0.99);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  .animate-section-reveal {
+    animation: section-reveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-section-reveal {
+      animation: none;
+    }
   }
 }
