@@ -30,99 +30,264 @@ function ridge(ctx, width, height, base, amplitude, seed, color) {
   ctx.fill();
 }
 
-function drawBroadcastMonitor(ctx, x, y, width, height, time) {
-  const casing = ctx.createLinearGradient(x, y, x, y + height);
-  casing.addColorStop(0, "#ded5c2");
-  casing.addColorStop(0.55, "#b8ae97");
-  casing.addColorStop(1, "#7f7867");
-
-  roundedRect(ctx, x, y, width, height, Math.min(14, height * 0.14));
-  ctx.fillStyle = casing;
+function drawFish(ctx, x, y, size, angle = 0, color = "#527d8c") {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(angle);
+  ctx.scale(size, size);
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.ellipse(0, 0, 11, 4.8, 0, 0, Math.PI * 2);
   ctx.fill();
-  ctx.strokeStyle = "#39342b";
-  ctx.lineWidth = 2;
-  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(-7, -1);
+  ctx.lineTo(-15, -5);
+  ctx.lineTo(-13, 0);
+  ctx.lineTo(-15, 5);
+  ctx.closePath();
+  ctx.fill();
+  ctx.fillStyle = "rgba(255,255,255,0.28)";
+  ctx.beginPath();
+  ctx.ellipse(2, -1, 5, 1.5, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = "#1f2119";
+  ctx.beginPath();
+  ctx.arc(7, -1, 1, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+}
 
-  const screenX = x + width * 0.1;
-  const screenY = y + height * 0.16;
-  const screenW = width * 0.72;
-  const screenH = height * 0.56;
+function drawFishingScene(ctx, width, height, time, fishermanImage) {
+  const boatX = width * (width < 620 ? 0.23 : 0.2);
+  const waterY = height * 0.82;
+  const scale = Math.min(Math.max(Math.min(width, height) / 680, 0.58), 1.08);
+  const rock = Math.sin(time / 1500) * 0.035 + Math.sin(time / 640) * 0.012;
+  const bob = Math.sin(time / 1700) * 1.5 * scale;
+  const cycleTime = time % 30000;
+  const completedCatchCount = Math.floor(time / 30000);
+  const landingIndex = completedCatchCount % 3;
+  const landingX = -22 + landingIndex * 16;
+  const landingY = -10 - (landingIndex % 2) * 2;
+  const landingAngle = -0.12 + landingIndex * 0.1;
+  const landedColors = ["#7fa6b5", "#d18b52", "#77915b"];
+  const catchStart = 27000;
+  const catchT = Math.min(1, Math.max(0, (cycleTime - catchStart) / 3000));
+  const striking = cycleTime >= 23000 && cycleTime < catchStart;
+  const recoveryDuration = 2400;
+  const recovering = completedCatchCount > 0 && cycleTime < recoveryDuration;
+  const recoveryT = recovering ? Math.min(1, cycleTime / recoveryDuration) : 1;
+  const recoveryEase = recoveryT * recoveryT * (3 - 2 * recoveryT);
+  const previousCatchIndex = Math.max(0, completedCatchCount - 1);
+  const previousSlot = previousCatchIndex % 3;
+  const previousLandingX = -22 + previousSlot * 16;
+  const previousLandingY = -10 - (previousSlot % 2) * 2;
+  const relaxedRodBend = Math.sin(time / 2300) * 0.05;
+  const rodBend = catchT > 0
+    ? 0.65 + catchT * 0.55
+    : recovering
+      ? 1.2 * (1 - recoveryEase) + relaxedRodBend * recoveryEase
+      : striking
+        ? 0.5
+        : relaxedRodBend;
+  const floatX = 86;
+  const floatDip = striking ? Math.min(1, (cycleTime - 23000) / 1200) : 0;
+  const bobberY = -2 + Math.sin(time / 750) * 1.3 + floatDip * 7;
+  const rodTipX = 58;
+  const rodTipY = -80 + rodBend * 18;
+
+  let fishX = floatX;
+  let fishY = bobberY;
+  let fishAngle = 0;
+  if (catchT > 0) {
+    const t = catchT * catchT * (3 - 2 * catchT);
+    fishX = floatX + (landingX - floatX) * t;
+    fishY = 5 + (landingY - 5) * t - Math.sin(Math.PI * t) * 22;
+    fishAngle = Math.PI * (1 - t) + landingAngle * t + Math.sin(Math.PI * t) * 0.45;
+  }
 
   ctx.save();
-  ctx.translate(screenX, screenY);
-  roundedRect(ctx, 0, 0, screenW, screenH, 7);
-  ctx.clip();
+  ctx.translate(boatX, waterY + bob);
+  ctx.rotate(rock);
+  ctx.scale(scale, scale);
 
-  const screenSky = ctx.createLinearGradient(0, 0, 0, screenH);
-  screenSky.addColorStop(0, "#07120e");
-  screenSky.addColorStop(0.58, "#123326");
-  screenSky.addColorStop(1, "#1d4a35");
-  ctx.fillStyle = screenSky;
-  ctx.fillRect(0, 0, screenW, screenH);
-
-  ctx.fillStyle = "rgba(226,255,238,0.7)";
-  for (let i = 0; i < 16; i++) {
-    ctx.globalAlpha = 0.25 + 0.4 * Math.sin(time / 650 + i);
-    ctx.fillRect((i * 43) % screenW, (i * 21) % (screenH * 0.36), 1.3, 1.3);
-  }
-  ctx.globalAlpha = 1;
-
-  ridge(ctx, screenW, screenH, screenH * 0.64, screenH * 0.3, 2.1, "#0b211a");
-  ridge(ctx, screenW, screenH, screenH * 0.76, screenH * 0.22, 6.8, "#06120e");
-
-  ctx.strokeStyle = "#93c08a";
-  ctx.lineWidth = 1.6;
-  ctx.shadowColor = "#93c08a";
-  ctx.shadowBlur = 5;
+  ctx.fillStyle = "rgba(255,255,255,0.12)";
   ctx.beginPath();
-  const waveBase = screenH * 0.72;
-  for (let px = 0; px <= screenW; px += 4) {
-    const py =
-      waveBase +
-      Math.sin(px * 0.14 + time / 170) * screenH * 0.08 +
-      Math.sin(px * 0.29 - time / 240) * screenH * 0.04;
-    if (px === 0) ctx.moveTo(px, py);
-    else ctx.lineTo(px, py);
-  }
-  ctx.stroke();
-  ctx.shadowBlur = 0;
-
-  ctx.fillStyle = "rgba(190,255,222,0.88)";
-  ctx.font = `700 ${Math.max(8, screenH * 0.18)}px "DM Mono", monospace`;
-  ctx.textAlign = "left";
-  ctx.fillText("XB-01", screenW * 0.1, screenH * 0.28);
-  ctx.font = `600 ${Math.max(6, screenH * 0.1)}px "DM Mono", monospace`;
-  ctx.fillStyle = "rgba(147,192,138,0.9)";
-  ctx.fillText("PORTFOLIO LIVE", screenW * 0.1, screenH * 0.42);
-
-  ctx.fillStyle = "rgba(0,0,0,0.2)";
-  for (let sy = 0; sy < screenH; sy += 3) {
-    ctx.fillRect(0, sy, screenW, 1);
-  }
-  ctx.restore();
-
-  const bezel = ctx.createLinearGradient(screenX, screenY, screenX, screenY + screenH);
-  bezel.addColorStop(0, "rgba(255,255,255,0.18)");
-  bezel.addColorStop(0.5, "rgba(255,255,255,0)");
-  bezel.addColorStop(1, "rgba(0,0,0,0.16)");
-  roundedRect(ctx, screenX, screenY, screenW, screenH, 7);
-  ctx.fillStyle = bezel;
+  ctx.ellipse(0, 15, 58, 8, 0, 0, Math.PI * 2);
   ctx.fill();
 
-  const controlX = x + width * 0.83;
-  for (let i = 0; i < 2; i++) {
-    ctx.fillStyle = "#29241d";
+  const hull = ctx.createLinearGradient(0, -26, 0, 14);
+  hull.addColorStop(0, "#d9a066");
+  hull.addColorStop(0.55, "#a96b3f");
+  hull.addColorStop(1, "#5f3823");
+  ctx.beginPath();
+  ctx.moveTo(-70, -20);
+  ctx.quadraticCurveTo(-54, 8, -28, 12);
+  ctx.quadraticCurveTo(0, 15, 28, 12);
+  ctx.quadraticCurveTo(54, 8, 70, -22);
+  ctx.quadraticCurveTo(24, -15, -70, -20);
+  ctx.closePath();
+  ctx.fillStyle = hull;
+  ctx.fill();
+  ctx.strokeStyle = "rgba(61,42,28,0.8)";
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+
+  ctx.strokeStyle = "rgba(74,45,28,0.28)";
+  ctx.lineWidth = 1;
+  for (const offset of [-5, 1]) {
     ctx.beginPath();
-    ctx.arc(controlX, y + height * (0.32 + i * 0.18), Math.max(3, width * 0.018), 0, Math.PI * 2);
+    ctx.moveTo(-56, -16 + offset);
+    ctx.quadraticCurveTo(0, -11 + offset, 56, -18 + offset);
+    ctx.stroke();
+  }
+
+  ctx.beginPath();
+  ctx.moveTo(-56, -14);
+  ctx.quadraticCurveTo(-40, 2, -18, 6);
+  ctx.quadraticCurveTo(0, 8, 18, 6);
+  ctx.quadraticCurveTo(40, 2, 56, -16);
+  ctx.quadraticCurveTo(0, -11, -56, -14);
+  ctx.closePath();
+  ctx.fillStyle = "#f0dfb8";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(122,84,48,0.45)";
+  ctx.lineWidth = 1;
+  ctx.stroke();
+
+  ctx.strokeStyle = "rgba(122,84,48,0.5)";
+  ctx.beginPath();
+  ctx.moveTo(-44, 7);
+  ctx.quadraticCurveTo(0, 10, 44, 7);
+  ctx.stroke();
+
+  ctx.strokeStyle = "#6b4226";
+  ctx.lineWidth = 3;
+  ctx.lineCap = "round";
+  ctx.beginPath();
+  ctx.moveTo(-70, -20);
+  ctx.quadraticCurveTo(24, -15, 70, -22);
+  ctx.stroke();
+
+  ctx.fillStyle = "#8a5a35";
+  roundedRect(ctx, -48, -17, 22, 5, 2);
+  ctx.fill();
+  roundedRect(ctx, -4, -16, 24, 5, 2);
+  ctx.fill();
+
+  const visibleCatchCount = Math.min(3, completedCatchCount);
+  const firstVisibleCatch = completedCatchCount - visibleCatchCount;
+  for (let i = 0; i < visibleCatchCount; i++) {
+    const catchIndex = firstVisibleCatch + i;
+    const slot = catchIndex % 3;
+    drawFish(
+      ctx,
+      -22 + slot * 16,
+      -10 - (slot % 2) * 2,
+      0.72,
+      -0.12 + slot * 0.1,
+      landedColors[catchIndex % landedColors.length]
+    );
+  }
+
+  const fishermanReady = fishermanImage?.complete && fishermanImage.naturalWidth > 0;
+  if (fishermanReady) {
+    ctx.drawImage(fishermanImage, 100, 70, 340, 360, -58, -90, 76, 80);
+  } else {
+    ctx.fillStyle = "#d17a35";
+    ctx.beginPath();
+    ctx.moveTo(-50, -20);
+    ctx.lineTo(-33, -20);
+    ctx.quadraticCurveTo(-28, -35, -34, -43);
+    ctx.quadraticCurveTo(-44, -48, -51, -40);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.fillStyle = "#e7b98f";
+    ctx.beginPath();
+    ctx.arc(-41, -57, 7.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#1f2119";
+    ctx.beginPath();
+    ctx.arc(-38, -58, 1, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = "#e9c85c";
+    ctx.beginPath();
+    ctx.arc(-41, -61, 7, Math.PI, 0);
+    ctx.lineTo(-34, -57);
+    ctx.lineTo(-48, -57);
+    ctx.closePath();
+    ctx.fill();
+    ctx.fillRect(-49, -58, 16, 3);
+    ctx.fillStyle = "#f8f0dd";
+    ctx.beginPath();
+    ctx.arc(-41, -70, 2.6, 0, Math.PI * 2);
     ctx.fill();
   }
-  ctx.fillStyle = "#ff5d49";
-  ctx.shadowColor = "#ff5d49";
-  ctx.shadowBlur = 6;
+
+  ctx.strokeStyle = "#5f4128";
+  ctx.lineWidth = 3.2;
+  ctx.lineCap = "round";
   ctx.beginPath();
-  ctx.arc(x + width * 0.91, y + height * 0.74, Math.max(2, width * 0.012), 0, Math.PI * 2);
+  ctx.moveTo(-14, -37);
+  ctx.quadraticCurveTo(15, -56 + rodBend * 9, rodTipX, rodTipY);
+  ctx.stroke();
+
+  ctx.fillStyle = "#26302a";
+  ctx.beginPath();
+  ctx.arc(-8, -34, 4, 0, Math.PI * 2);
   ctx.fill();
-  ctx.shadowBlur = 0;
+
+  ctx.strokeStyle = "#c96f2f";
+  ctx.lineWidth = 5;
+  ctx.beginPath();
+  ctx.moveTo(-32, -43);
+  ctx.quadraticCurveTo(-22, -40, -12, -36);
+  ctx.stroke();
+  ctx.fillStyle = "#e7b98f";
+  ctx.beginPath();
+  ctx.arc(-11, -35, 3, 0, Math.PI * 2);
+  ctx.fill();
+
+  const lineEndX = catchT > 0
+    ? fishX
+    : recovering
+      ? previousLandingX + (floatX - previousLandingX) * recoveryEase
+      : floatX;
+  const lineEndY = catchT > 0
+    ? fishY
+    : recovering
+      ? previousLandingY + (bobberY - previousLandingY) * recoveryEase
+      : bobberY;
+  ctx.strokeStyle = "rgba(31,33,25,0.62)";
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(rodTipX, rodTipY);
+  ctx.quadraticCurveTo(
+    (rodTipX + lineEndX) / 2,
+    (rodTipY + lineEndY) / 2 + 5,
+    lineEndX,
+    lineEndY
+  );
+  ctx.stroke();
+
+  if (catchT > 0) {
+    drawFish(ctx, fishX, fishY, 1.05 - catchT * 0.33, fishAngle, landedColors[landingIndex]);
+  } else if (!recovering || recoveryT > 0.72) {
+    ctx.fillStyle = "#e35d4f";
+    ctx.beginPath();
+    ctx.arc(floatX, bobberY, 4, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#f8f0dd";
+    ctx.fillRect(floatX - 4, bobberY - 4, 8, 2);
+    ctx.strokeStyle = "rgba(255,255,255,0.35)";
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.ellipse(floatX, 2, 10 + Math.sin(time / 500) * 2, 3, 0, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+
+  ctx.restore();
 }
 
 export default function HeroScene() {
@@ -147,6 +312,9 @@ export default function HeroScene() {
       size: 0.8 + ((i * 11) % 12) / 10,
       phase: i * 0.61,
     }));
+
+    const fishermanImage = new Image();
+    fishermanImage.src = "/projects/fisherman-cc0.png";
 
     let viewWidth = 0;
     let viewHeight = 0;
@@ -211,13 +379,18 @@ export default function HeroScene() {
         ctx.fill();
       }
 
+      const isCompact = width < 620;
+      const compactCardPositions = [0.13, 0.315, 0.5, 0.685, 0.87];
+
       cards.forEach(([label, baseX, baseY], index) => {
-        const driftX = Math.sin(time / 3600 + index * 1.4) * 18;
-        const driftY = Math.cos(time / 4200 + index) * 10;
-        const cardX = width * baseX + driftX;
+        const driftX = Math.sin(time / 3600 + index * 1.4) * (isCompact ? 8 : 18);
+        const driftY = Math.cos(time / 4200 + index) * (isCompact ? 6 : 10);
+        const cardX = width * (isCompact ? compactCardPositions[index] ?? baseX : baseX) + driftX;
         const cardY = height * baseY + driftY;
-        const cardW = Math.min(112, width * 0.11);
-        const cardH = cardW * 0.56;
+        const cardW = isCompact
+          ? Math.min(72, Math.max(56, width * 0.18))
+          : Math.min(112, width * 0.11);
+        const cardH = cardW * (isCompact ? 0.62 : 0.56);
         ctx.save();
         ctx.globalAlpha = 0.58;
         roundedRect(ctx, cardX - cardW / 2, cardY - cardH / 2, cardW, cardH, 12);
@@ -227,7 +400,15 @@ export default function HeroScene() {
         ctx.lineWidth = 1;
         ctx.stroke();
         ctx.fillStyle = "#1f2119";
-        ctx.font = `700 ${Math.max(8, cardH * 0.18)}px "DM Mono", monospace`;
+        let fontSize = isCompact
+          ? Math.max(11.5, cardH * 0.3)
+          : Math.max(8, cardH * 0.18);
+        const maxLabelWidth = cardW * 0.82;
+        ctx.font = `700 ${fontSize}px "DM Mono", monospace`;
+        while (fontSize > 8 && ctx.measureText(label).width > maxLabelWidth) {
+          fontSize -= 0.5;
+          ctx.font = `700 ${fontSize}px "DM Mono", monospace`;
+        }
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
         ctx.fillText(label, cardX, cardY);
@@ -263,6 +444,8 @@ export default function HeroScene() {
         ctx.lineTo(start + width * 0.14, y);
         ctx.stroke();
       }
+
+      drawFishingScene(ctx, width, height, time, fishermanImage);
 
       ridge(ctx, width, height, height * 0.93, height * 0.16, 20.2, "#234b3a");
 
@@ -300,20 +483,9 @@ export default function HeroScene() {
         ctx.quadraticCurveTo(bx + 2, by - 5 - flap, bx + 8, by);
         ctx.stroke();
       }
-
-      if (width > 620) {
-        const monitorWidth = Math.min(width * 0.15, 190);
-        const monitorHeight = monitorWidth * 0.62;
-        drawBroadcastMonitor(
-          ctx,
-          width * 0.76 - monitorWidth / 2,
-          height * 0.76 - monitorHeight / 2,
-          monitorWidth,
-          monitorHeight,
-          time
-        );
-      }
     };
+
+    fishermanImage.onload = () => draw(performance.now());
 
     const handleResize = () => {
       resize();

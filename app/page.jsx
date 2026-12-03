@@ -15,6 +15,7 @@ export default function Portfolio() {
 
   const projects = getProjects(language);
   const activeProject = projects[activeProjectIndex] || projects[0];
+  const ProjectStage = activeProject.link ? "a" : "div";
   const isFr = language === "fr";
 
   const capabilityColumns = [
@@ -117,7 +118,7 @@ export default function Portfolio() {
                 {t.hero.headline}
               </h1>
 
-              <p className="mt-7 max-w-2xl font-editorial-mono text-sm leading-relaxed text-[#3f4436] sm:text-base md:text-lg">
+              <p className="mt-7 max-w-2xl font-editorial-mono text-base font-medium leading-7 text-[#1f2119] sm:text-lg md:text-xl md:leading-8">
                 {t.hero.support}
               </p>
 
@@ -258,9 +259,12 @@ export default function Portfolio() {
             )}
 
             {/* Cinematic active project stage */}
-            <div
+            <ProjectStage
               key={activeProject.id}
-              className="animate-section-reveal group overflow-hidden rounded-[1.75rem] border border-[#22281a] bg-[#0e120b]/75 text-white shadow-2xl backdrop-blur-sm"
+              {...(activeProject.link
+                ? { href: activeProject.link, target: "_blank", rel: "noopener noreferrer" }
+                : {})}
+              className="animate-section-reveal group block overflow-hidden rounded-[1.75rem] border border-[#22281a] bg-[#0e120b]/75 text-white shadow-2xl backdrop-blur-sm transition-transform duration-300 hover:-translate-y-1"
             >
               <div className="grid lg:grid-cols-12">
                 {/* Visual stage */}
@@ -273,21 +277,21 @@ export default function Portfolio() {
                     {activeProject.id}
                   </div>
 
+                  {activeProject.logo && (
+                    <div className="absolute left-4 top-4 z-20 rounded-xl bg-white/90 p-2 shadow-lg sm:left-6 sm:top-6">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={activeProject.logo}
+                        alt={activeProject.title}
+                        className="h-9 w-auto sm:h-11"
+                      />
+                    </div>
+                  )}
+
                   <div className="absolute inset-x-0 top-0 z-20 flex items-start justify-end gap-3 p-4 sm:p-6">
-                    {activeProject.link ? (
-                      <a
-                        href={activeProject.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="shrink-0 rounded-full bg-[#2f6b45] px-3 py-1.5 font-editorial-mono text-[10px] font-bold uppercase tracking-wider text-white transition-colors hover:bg-[#93c08a] hover:text-[#0e120b]"
-                      >
-                        {activeProject.status} ↗
-                      </a>
-                    ) : (
-                      <span className="shrink-0 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 font-editorial-mono text-[10px] font-bold uppercase tracking-wider text-white backdrop-blur-sm">
-                        {activeProject.status}
-                      </span>
-                    )}
+                    <span className="shrink-0 rounded-full bg-[#2f6b45] px-3 py-1.5 font-editorial-mono text-[10px] font-bold uppercase tracking-wider text-white transition-colors group-hover:bg-[#93c08a] group-hover:text-[#0e120b]">
+                      {activeProject.status} ↗
+                    </span>
                   </div>
 
                   <div className="absolute inset-x-0 bottom-0 z-20 p-4 sm:p-6">
@@ -321,18 +325,22 @@ export default function Portfolio() {
                     <p className="break-words font-editorial-mono text-xs leading-relaxed text-stone-300">
                       {activeProject.deployLabel}
                     </p>
-                    <a
-                      href={activeProject.link || "/talk"}
-                      target={activeProject.link ? "_blank" : undefined}
-                      rel={activeProject.link ? "noopener noreferrer" : undefined}
-                      className="group/cta mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#2f6b45] px-4 py-3 text-center font-editorial-mono text-[10px] font-bold uppercase tracking-wider text-white transition-all hover:-translate-y-0.5 hover:bg-[#93c08a] hover:text-[#0e120b]"
-                    >
-                      {activeProject.ctaLabel}
-                    </a>
+                    {activeProject.link ? (
+                      <span className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#2f6b45] px-4 py-3 text-center font-editorial-mono text-[10px] font-bold uppercase tracking-wider text-white transition-all group-hover:-translate-y-0.5 group-hover:bg-[#93c08a] group-hover:text-[#0e120b]">
+                        {activeProject.ctaLabel}
+                      </span>
+                    ) : (
+                      <Link
+                        href="/talk"
+                        className="group/cta mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#2f6b45] px-4 py-3 text-center font-editorial-mono text-[10px] font-bold uppercase tracking-wider text-white transition-all hover:-translate-y-0.5 hover:bg-[#93c08a] hover:text-[#0e120b]"
+                      >
+                        {activeProject.ctaLabel}
+                      </Link>
+                    )}
                   </div>
                 </div>
               </div>
-            </div>
+            </ProjectStage>
 
             {/* Become our next project CTA */}
             <div className="mt-8 flex justify-center">
