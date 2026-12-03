@@ -270,23 +270,19 @@ export default function Portfolio() {
                 {/* Visual stage */}
                 <div className="relative min-h-[340px] overflow-hidden border-b border-white/10 bg-[#0e120b]/45 sm:min-h-[430px] lg:col-span-7 lg:border-b-0 lg:border-r">
                   <div className="absolute inset-0 bg-[radial-gradient(#93c08a_1px,transparent_1px)] [background-size:18px_18px] opacity-15" />
+                  {activeProject.logo && (
+                    <div
+                      aria-hidden="true"
+                      className="absolute inset-0 bg-contain bg-center bg-no-repeat opacity-80"
+                      style={{ backgroundImage: `url(${activeProject.logo})` }}
+                    />
+                  )}
                   <div
                     aria-hidden="true"
                     className="absolute -bottom-10 -right-6 select-none font-editorial-serif text-[11rem] font-bold leading-none text-white/[0.06]"
                   >
                     {activeProject.id}
                   </div>
-
-                  {activeProject.logo && (
-                    <div className="absolute left-4 top-4 z-20 rounded-xl bg-white/90 p-2 shadow-lg sm:left-6 sm:top-6">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={activeProject.logo}
-                        alt={activeProject.title}
-                        className="h-9 w-auto sm:h-11"
-                      />
-                    </div>
-                  )}
 
                   <div className="absolute inset-x-0 top-0 z-20 flex items-start justify-end gap-3 p-4 sm:p-6">
                     <span className="shrink-0 rounded-full bg-[#2f6b45] px-3 py-1.5 font-editorial-mono text-[10px] font-bold uppercase tracking-wider text-white transition-colors group-hover:bg-[#93c08a] group-hover:text-[#0e120b]">

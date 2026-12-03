@@ -191,7 +191,7 @@ function drawFishingScene(ctx, width, height, time, fishermanImage) {
 
   const fishermanReady = fishermanImage?.complete && fishermanImage.naturalWidth > 0;
   if (fishermanReady) {
-    ctx.drawImage(fishermanImage, 100, 70, 340, 360, -58, -90, 76, 80);
+    ctx.drawImage(fishermanImage, 100, 70, 340, 360, -52, -90, 58, 80);
   } else {
     ctx.fillStyle = "#d17a35";
     ctx.beginPath();
@@ -225,29 +225,49 @@ function drawFishingScene(ctx, width, height, time, fishermanImage) {
     ctx.fill();
   }
 
+  const rodStartX = fishermanReady ? -7 : -14;
+  const rodStartY = fishermanReady ? -25 : -37;
   ctx.strokeStyle = "#5f4128";
   ctx.lineWidth = 3.2;
   ctx.lineCap = "round";
   ctx.beginPath();
-  ctx.moveTo(-14, -37);
+  ctx.moveTo(rodStartX, rodStartY);
   ctx.quadraticCurveTo(15, -56 + rodBend * 9, rodTipX, rodTipY);
   ctx.stroke();
 
-  ctx.fillStyle = "#26302a";
-  ctx.beginPath();
-  ctx.arc(-8, -34, 4, 0, Math.PI * 2);
-  ctx.fill();
+  if (fishermanReady) {
+    ctx.fillStyle = "#26302a";
+    ctx.beginPath();
+    ctx.arc(-4, -29, 3.2, 0, Math.PI * 2);
+    ctx.fill();
 
-  ctx.strokeStyle = "#c96f2f";
-  ctx.lineWidth = 5;
-  ctx.beginPath();
-  ctx.moveTo(-32, -43);
-  ctx.quadraticCurveTo(-22, -40, -12, -36);
-  ctx.stroke();
-  ctx.fillStyle = "#e7b98f";
-  ctx.beginPath();
-  ctx.arc(-11, -35, 3, 0, Math.PI * 2);
-  ctx.fill();
+    ctx.strokeStyle = "#e7b98f";
+    ctx.lineWidth = 3.2;
+    ctx.beginPath();
+    ctx.moveTo(-25, -38);
+    ctx.quadraticCurveTo(-16, -30, -9, -22);
+    ctx.stroke();
+    ctx.fillStyle = "#e7b98f";
+    ctx.beginPath();
+    ctx.arc(-8, -21, 2.4, 0, Math.PI * 2);
+    ctx.fill();
+  } else {
+    ctx.fillStyle = "#26302a";
+    ctx.beginPath();
+    ctx.arc(-8, -34, 4, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.strokeStyle = "#c96f2f";
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.moveTo(-32, -43);
+    ctx.quadraticCurveTo(-22, -40, -12, -36);
+    ctx.stroke();
+    ctx.fillStyle = "#e7b98f";
+    ctx.beginPath();
+    ctx.arc(-11, -35, 3, 0, Math.PI * 2);
+    ctx.fill();
+  }
 
   const lineEndX = catchT > 0
     ? fishX
