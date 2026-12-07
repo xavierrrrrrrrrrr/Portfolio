@@ -81,6 +81,7 @@ export default function HeroScene() {
       particle: "47,107,69",
       sunGlow: ["246,184,92", 0.5, 0.18],
       sun: "#f4b45f",
+      moon: "#e9e2c9",
       cloud: "rgba(255,252,244,0.58)",
       cardFill: "rgba(255,252,244,0.72)",
       cardStroke: "rgba(47,107,69,0.32)",
@@ -101,6 +102,7 @@ export default function HeroScene() {
       particle: "147,192,138",
       sunGlow: ["224,170,94", 0.32, 0.1],
       sun: "#dfa75e",
+      moon: "#e9e2c9",
       cloud: "rgba(14,20,12,0.5)",
       cardFill: "rgba(18,24,15,0.66)",
       cardStroke: "rgba(147,192,138,0.28)",
@@ -149,10 +151,18 @@ export default function HeroScene() {
       ctx.beginPath();
       ctx.arc(sunX, sunY, sunR * 2.4, 0, Math.PI * 2);
       ctx.fill();
-      ctx.fillStyle = P.sun;
-      ctx.beginPath();
-      ctx.arc(sunX, sunY, sunR, 0, Math.PI * 2);
-      ctx.fill();
+      if (dark) {
+        // Full moon
+        ctx.fillStyle = P.moon;
+        ctx.beginPath();
+        ctx.arc(sunX, sunY, sunR, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        ctx.fillStyle = P.sun;
+        ctx.beginPath();
+        ctx.arc(sunX, sunY, sunR, 0, Math.PI * 2);
+        ctx.fill();
+      }
 
       ctx.fillStyle = P.cloud;
       for (let i = 0; i < 7; i++) {

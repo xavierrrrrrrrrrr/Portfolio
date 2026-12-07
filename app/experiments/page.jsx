@@ -6,6 +6,7 @@ import { useLanguage } from "../context/LanguageContext";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import PageIntro from "../components/PageIntro";
+import ScrollReveal from "../components/ScrollReveal";
 
 export default function ExperimentsPage() {
   const { language } = useLanguage();
@@ -142,6 +143,7 @@ export default function ExperimentsPage() {
         {/* 4 Interactive Stations */}
         <div className="space-y-10 sm:space-y-16">
           {/* Station 01: Bespoke CRT Shader Pass */}
+          <ScrollReveal>
           <section className="surface-card p-5 sm:p-8 lg:p-10">
             <div className="flex flex-wrap justify-between items-center pb-3 sm:pb-4 mb-4 sm:mb-6 border-b border-[var(--color-border)] gap-3">
               <div className="flex items-center gap-2 sm:gap-3">
@@ -242,8 +244,10 @@ export default function ExperimentsPage() {
               </div>
             </div>
           </section>
+          </ScrollReveal>
 
           {/* Station 02: Fluid Type Scale Calculator */}
+          <ScrollReveal>
           <section className="surface-card p-5 sm:p-8 lg:p-10">
             <div className="flex flex-wrap justify-between items-center pb-3 sm:pb-4 mb-4 sm:mb-6 border-b border-[var(--color-border)] gap-3">
               <div className="flex items-center gap-2 sm:gap-3">
@@ -361,8 +365,10 @@ export default function ExperimentsPage() {
               </div>
             </div>
           </section>
+          </ScrollReveal>
 
           {/* Station 03: Zero-Bundle State Store */}
+          <ScrollReveal>
           <section className="surface-card p-5 sm:p-8 lg:p-10">
             <div className="flex flex-wrap justify-between items-center pb-3 sm:pb-4 mb-4 sm:mb-6 border-b border-[var(--color-border)] gap-3">
               <div className="flex items-center gap-2 sm:gap-3">
@@ -419,8 +425,10 @@ export default function ExperimentsPage() {
               </div>
             </div>
           </section>
+          </ScrollReveal>
 
           {/* Station 04: Editorial Essay */}
+          <ScrollReveal>
           <section className="surface-card p-5 sm:p-8 lg:p-12">
             <div className="flex flex-wrap justify-between items-center pb-3 sm:pb-4 mb-6 sm:mb-8 border-b border-[var(--color-border)] gap-3">
               <div className="flex items-center gap-2 sm:gap-3">
@@ -483,6 +491,7 @@ export default function ExperimentsPage() {
               </div>
             </article>
           </section>
+          </ScrollReveal>
         </div>
       </main>
 

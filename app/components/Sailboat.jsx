@@ -2,7 +2,7 @@ export default function Sailboat() {
   return (
     <svg
       viewBox="0 0 220 160"
-      className="pointer-events-none absolute bottom-[16%] right-[10%] z-[6] h-[16vh] w-auto sm:h-[18vh] md:h-[20vh]"
+      className="pointer-events-none absolute bottom-[24%] right-[0%] z-[6] h-[18vh] w-auto sm:bottom-[20%] sm:right-[6%] sm:h-[20vh] md:bottom-[16%] md:right-[10%] md:h-[20vh]"
       aria-hidden="true"
       preserveAspectRatio="xMaxYMax meet"
     >

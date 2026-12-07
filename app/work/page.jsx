@@ -8,6 +8,7 @@ import { getProjects } from "../../data/projects";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import { WaveLine } from "../components/WaveShape";
+import ScrollReveal from "../components/ScrollReveal";
 
 export default function WorkPage() {
   const { language, t } = useLanguage();
@@ -88,9 +89,10 @@ export default function WorkPage() {
 
         {/* Project Grid */}
         <div className="space-y-8 sm:space-y-12">
-          {filteredProjects.map((project) => (
-            <div
+          {filteredProjects.map((project, idx) => (
+            <ScrollReveal
               key={project.id}
+              delay={idx * 90}
               className="surface-card surface-card-hover p-5 sm:p-8 lg:p-10"
             >
               {/* Card Top Metadata */}
@@ -204,7 +206,7 @@ export default function WorkPage() {
                   </div>
                 </div>
               </div>
-            </div>
+            </ScrollReveal>
           ))}
         </div>
 

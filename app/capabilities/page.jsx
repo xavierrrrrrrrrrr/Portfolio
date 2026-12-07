@@ -6,6 +6,7 @@ import { useLanguage } from "../context/LanguageContext";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import PageIntro from "../components/PageIntro";
+import ScrollReveal from "../components/ScrollReveal";
 
 export default function CapabilitiesPage() {
   const { language } = useLanguage();
@@ -107,6 +108,7 @@ Full-Stack MVP 0-to-1 Buildout, Technical Architecture Lead, Creative Prototypin
         </div>
 
         {/* Page Header */}
+        <ScrollReveal>
         <PageIntro
           eyebrow={isFr ? "Matrice des compétences & Architecture" : "Capabilities & Engineering Philosophy"}
           title={isFr ? "L'avantage du profil polyvalent." : "The Generalist Advantage."}
@@ -129,8 +131,10 @@ Full-Stack MVP 0-to-1 Buildout, Technical Architecture Lead, Creative Prototypin
             <span>→</span>
           </Link>
         </PageIntro>
+        </ScrollReveal>
 
         {/* 3 Main Pillars Deep Dive */}
+        <ScrollReveal>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 mb-16 sm:mb-20">
           {/* Pillar 01 */}
           <div className="surface-card surface-card-hover p-6 sm:p-8 space-y-4 sm:space-y-6">
@@ -201,8 +205,10 @@ Full-Stack MVP 0-to-1 Buildout, Technical Architecture Lead, Creative Prototypin
             </div>
           </div>
         </div>
+        </ScrollReveal>
 
         {/* Technical Stack Breakdown Matrix */}
+        <ScrollReveal>
         <div className="rounded-[1.5rem] border border-[#363d2b] bg-[#12160e] p-6 text-white sm:p-10 lg:p-12 mb-16 sm:mb-20">
           <div className="mb-8 sm:mb-10 text-center sm:text-left">
             <span className="text-xs font-editorial-mono uppercase tracking-widest text-[var(--color-teal-bright)] font-bold block mb-2">
@@ -231,8 +237,10 @@ Full-Stack MVP 0-to-1 Buildout, Technical Architecture Lead, Creative Prototypin
             ))}
           </div>
         </div>
+        </ScrollReveal>
 
         {/* Engagement Modes */}
+        <ScrollReveal>
         <div className="mb-12 sm:mb-16">
           <h2 className="font-editorial-serif text-3xl sm:text-5xl font-bold text-[var(--color-ink)] mb-6 sm:mb-8">
             {isFr ? "Modalités de collaboration" : "Engagement Models"}
@@ -287,8 +295,10 @@ Full-Stack MVP 0-to-1 Buildout, Technical Architecture Lead, Creative Prototypin
             </div>
           </div>
         </div>
+        </ScrollReveal>
 
         {/* CTA Bridge */}
+        <ScrollReveal>
         <div className="rounded-[1.5rem] border border-[var(--color-border)] bg-[var(--color-subtle)] p-6 text-center space-y-4 sm:p-12">
           <h3 className="font-editorial-serif text-2xl sm:text-4xl font-bold text-[var(--color-ink)]">
             {isFr ? "Un projet ambitieux en vue ?" : "Planning an ambitious digital build?"}
@@ -308,6 +318,7 @@ Full-Stack MVP 0-to-1 Buildout, Technical Architecture Lead, Creative Prototypin
             </Link>
           </div>
         </div>
+        </ScrollReveal>
       </main>
 
       <Footer />

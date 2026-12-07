@@ -6,6 +6,7 @@ import { useLanguage } from "../context/LanguageContext";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import PageIntro from "../components/PageIntro";
+import ScrollReveal from "../components/ScrollReveal";
 
 const TIME_SLOTS = ["10:30 EST", "14:00 EST", "16:30 EST"];
 
@@ -430,6 +431,7 @@ export default function LetsTalkPage() {
         )}
 
         {/* Page Header */}
+        <ScrollReveal>
         <PageIntro
           eyebrow={isFr ? "Disponible pour mandats Q2/Q3" : "Open for Q2/Q3 Engineering Contracts"}
           title={
@@ -449,8 +451,10 @@ export default function LetsTalkPage() {
               : "From distributed system architecture to world-class tactile editorial interfaces."
           }
         />
+        </ScrollReveal>
 
         {/* Main Two-Column Grid: Secondary B2B Sidebar (Left) + Primary Form Card (Right) */}
+        <ScrollReveal>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           {/* Left Column: Direct Dispatch & B2B Engagement Process */}
           <aside className="lg:col-span-4 space-y-5 order-2 lg:order-1">
@@ -1137,6 +1141,7 @@ export default function LetsTalkPage() {
             )}
           </div>
         </div>
+        </ScrollReveal>
       </main>
 
       <Footer />
