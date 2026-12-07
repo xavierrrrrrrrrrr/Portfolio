@@ -107,6 +107,7 @@ export default function Portfolio() {
         <section className="relative min-h-screen overflow-hidden bg-[var(--color-canvas)]">
           <HeroScene />
           <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_bottom,rgba(248,240,221,0.42),transparent_24%,transparent_72%,rgba(245,241,232,0.72))] dark:bg-[linear-gradient(to_bottom,rgba(12,17,11,0.5),transparent_24%,transparent_72%,rgba(20,24,16,0.7))]" />
+          <div className="pointer-events-none absolute inset-0 hidden bg-[radial-gradient(ellipse_75%_55%_at_50%_45%,rgba(10,14,9,0.6),transparent_70%)] dark:block" />
 
           <div className="relative z-10 mx-auto flex min-h-screen w-full max-w-6xl flex-col items-center justify-center px-4 pb-24 pt-28 text-center sm:px-6 lg:px-12">
             <div className="flex flex-col items-center">
@@ -119,14 +120,14 @@ export default function Portfolio() {
               </div>
 
               <h1
-                className="animate-section-reveal max-w-5xl font-editorial-serif text-5xl font-bold leading-[0.98] tracking-[0.015em] text-[var(--color-ink)] sm:text-7xl lg:text-8xl"
+                className="animate-section-reveal hero-ink max-w-5xl font-editorial-serif text-5xl font-bold leading-[0.98] tracking-[0.015em] text-[var(--color-ink)] sm:text-7xl lg:text-8xl"
                 style={{ animationDelay: "180ms" }}
               >
                 {t.hero.headline}
               </h1>
 
               <p
-                className="animate-section-reveal mt-7 max-w-2xl font-editorial-mono text-base font-medium leading-7 text-[var(--color-ink)] sm:text-lg md:text-xl md:leading-8"
+                className="animate-section-reveal hero-ink mt-7 max-w-2xl font-editorial-mono text-base font-medium leading-7 text-[var(--color-ink)] sm:text-lg md:text-xl md:leading-8"
                 style={{ animationDelay: "300ms" }}
               >
                 {t.hero.support}
