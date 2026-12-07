@@ -8,7 +8,7 @@ export default function LanguageWidget({ className = "" }) {
 
   return (
     <div
-      className={`inline-flex items-center rounded-full border border-[#1f2119]/10 bg-white/70 p-1 text-xs font-editorial-mono text-[#1f2119] shadow-sm backdrop-blur-md select-none ${className}`}
+      className={`inline-flex items-center rounded-full border border-[var(--color-border)] bg-[var(--color-surface)]/70 p-1 text-xs font-editorial-mono text-[var(--color-ink)] shadow-sm backdrop-blur-md select-none ${className}`}
       role="group"
       aria-label="Language Selector"
     >
@@ -18,8 +18,8 @@ export default function LanguageWidget({ className = "" }) {
         aria-pressed={language === "en"}
         className={`px-2.5 py-1 rounded-full transition-all font-bold tracking-wider cursor-pointer ${
           language === "en"
-            ? "bg-[#1f2119] text-white shadow-xs"
-            : "text-[#716d5e] hover:text-[#1f2119]"
+            ? "bg-[#1f2119] text-white shadow-xs dark:bg-[var(--color-ink)] dark:text-[var(--color-canvas)]"
+            : "text-[var(--color-ink-muted)] hover:text-[var(--color-ink)]"
         }`}
       >
         EN
@@ -31,8 +31,8 @@ export default function LanguageWidget({ className = "" }) {
         aria-pressed={language === "fr"}
         className={`px-2.5 py-1 rounded-full transition-all font-bold tracking-wider cursor-pointer ${
           language === "fr"
-            ? "bg-[#1f2119] text-white shadow-xs"
-            : "text-[#716d5e] hover:text-[#1f2119]"
+            ? "bg-[#1f2119] text-white shadow-xs dark:bg-[var(--color-ink)] dark:text-[var(--color-canvas)]"
+            : "text-[var(--color-ink-muted)] hover:text-[var(--color-ink)]"
         }`}
       >
         FR

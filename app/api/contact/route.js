@@ -1,21 +1,6 @@
 import { NextResponse } from "next/server";
 import { tryInsertInquiry, getAllInquiries } from "@/lib/db";
-
-const MAX_LENGTHS = {
-  name: 100,
-  email: 200,
-  company: 200,
-  service: 100,
-  budget: 100,
-  timeline: 100,
-  message: 2000,
-  selected_day: 20,
-  selected_slot: 20,
-};
-
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
-const SLOT_RE = /^\d{1,2}:\d{2}\s?(EST|EDT)$/;
+import { validateInquiry } from "@/lib/inquiry";
 
 // Simple in-memory rate limit: 5 submissions per IP per hour.
 const RATE_LIMIT = 5;
@@ -39,11 +24,6 @@ function clientIp(req) {
   return (forwarded ? forwarded.split(",")[0].trim() : null) || "unknown";
 }
 
-function cleanString(value, max) {
-  if (typeof value !== "string") return "";
-  return value.trim().slice(0, max);
-}
-
 export async function POST(req) {
   try {
     const body = await req.json();
@@ -64,43 +44,12 @@ export async function POST(req) {
       );
     }
 
-    const name = cleanString(body.name, MAX_LENGTHS.name);
-    const email = cleanString(body.email, MAX_LENGTHS.email);
-    const selectedDay = cleanString(body.selected_day, MAX_LENGTHS.selected_day);
-    const selectedSlot = cleanString(body.selected_slot, MAX_LENGTHS.selected_slot);
-
-    if (!name || !email || !EMAIL_RE.test(email)) {
-      return NextResponse.json(
-        { error: "A valid name and email are required." },
-        { status: 400 }
-      );
+    const { data, error, status } = validateInquiry(body);
+    if (error) {
+      return NextResponse.json({ error }, { status });
     }
 
-    if (selectedDay && !DAY_RE.test(selectedDay)) {
-      return NextResponse.json(
-        { error: "Invalid selected day." },
-        { status: 400 }
-      );
-    }
-
-    if (selectedSlot && !SLOT_RE.test(selectedSlot)) {
-      return NextResponse.json(
-        { error: "Invalid selected time slot." },
-        { status: 400 }
-      );
-    }
-
-    const insertedId = await tryInsertInquiry({
-      name,
-      email,
-      company: cleanString(body.company, MAX_LENGTHS.company),
-      service: cleanString(body.service, MAX_LENGTHS.service),
-      budget: cleanString(body.budget, MAX_LENGTHS.budget),
-      timeline: cleanString(body.timeline, MAX_LENGTHS.timeline),
-      message: cleanString(body.message, MAX_LENGTHS.message),
-      selected_day: selectedDay,
-      selected_slot: selectedSlot,
-    });
+    const insertedId = await tryInsertInquiry(data);
 
     if (insertedId === null) {
       return NextResponse.json(

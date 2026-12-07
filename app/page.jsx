@@ -8,6 +8,7 @@ import Header from "./components/Header";
 import Footer from "./components/Footer";
 import HeroScene from "./components/HeroScene";
 import { WaveBackdrop } from "./components/WaveShape";
+import ScrollReveal from "./components/ScrollReveal";
 
 export default function Portfolio() {
   const { language, t } = useLanguage();
@@ -25,7 +26,7 @@ export default function Portfolio() {
       title: t.matrix.col1Title,
       subtitle: t.matrix.col1Sub,
       points: t.matrix.col1Points,
-      accentText: "text-[#93c08a]",
+      accentText: "text-[var(--color-teal-bright)]",
       accentBg: "bg-[#93c08a]",
       hoverBorder: "hover:border-[#93c08a]/70",
       cardSurface: "bg-[#151a10]",
@@ -47,7 +48,7 @@ export default function Portfolio() {
       title: t.matrix.col3Title,
       subtitle: t.matrix.col3Sub,
       points: t.matrix.col3Points,
-      accentText: "text-[#93c08a]",
+      accentText: "text-[var(--color-teal-bright)]",
       accentBg: "bg-[#93c08a]",
       hoverBorder: "hover:border-[#93c08a]/70",
       cardSurface: "bg-[#111810]",
@@ -62,7 +63,7 @@ export default function Portfolio() {
       status: t.experiments.exp1Status,
       metric: "★ 428 stars",
       span: "xl:col-span-7",
-      accentText: "text-[#93c08a]",
+      accentText: "text-[var(--color-teal-bright)]",
       accentBg: "bg-[#93c08a]",
     },
     {
@@ -82,7 +83,7 @@ export default function Portfolio() {
       status: t.experiments.exp3Status,
       metric: "★ 1.2k stars",
       span: "xl:col-span-5",
-      accentText: "text-[#93c08a]",
+      accentText: "text-[var(--color-teal-bright)]",
       accentBg: "bg-[#93c08a]",
     },
     {
@@ -103,36 +104,48 @@ export default function Portfolio() {
 
       <main className="flex-1">
         {/* BEGIN: HeroSection */}
-        <section className="relative min-h-screen overflow-hidden bg-[#f5f1e8]">
+        <section className="relative min-h-screen overflow-hidden bg-[var(--color-canvas)]">
           <HeroScene />
-          <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_bottom,rgba(248,240,221,0.42),transparent_24%,transparent_72%,rgba(245,241,232,0.72))]" />
+          <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_bottom,rgba(248,240,221,0.42),transparent_24%,transparent_72%,rgba(245,241,232,0.72))] dark:bg-[linear-gradient(to_bottom,rgba(12,17,11,0.5),transparent_24%,transparent_72%,rgba(20,24,16,0.7))]" />
 
           <div className="relative z-10 mx-auto flex min-h-screen w-full max-w-6xl flex-col items-center justify-center px-4 pb-24 pt-28 text-center sm:px-6 lg:px-12">
-            <div className="animate-section-reveal flex flex-col items-center">
-              <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#1f2119]/15 bg-white/65 px-4 py-2 font-editorial-mono text-[10px] font-bold uppercase tracking-[0.24em] text-[#2f6b45] shadow-sm backdrop-blur-sm sm:text-xs">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#2f6b45]" />
+            <div className="flex flex-col items-center">
+              <div
+                className="animate-section-reveal mb-6 inline-flex items-center gap-2 rounded-full border border-[var(--color-border)] bg-[var(--color-surface)]/65 px-4 py-2 font-editorial-mono text-[10px] font-bold uppercase tracking-[0.24em] text-[var(--color-teal-text)] shadow-sm backdrop-blur-sm sm:text-xs"
+                style={{ animationDelay: "80ms" }}
+              >
+                <span className="h-1.5 w-1.5 rounded-full bg-[var(--color-teal-text)]" />
                 {t.hero.eyebrow}
               </div>
 
-              <h1 className="max-w-5xl font-editorial-serif text-5xl font-bold leading-[0.98] tracking-tight text-[#1f2119] sm:text-7xl lg:text-8xl">
+              <h1
+                className="animate-section-reveal max-w-5xl font-editorial-serif text-5xl font-bold leading-[0.98] tracking-[0.015em] text-[var(--color-ink)] sm:text-7xl lg:text-8xl"
+                style={{ animationDelay: "180ms" }}
+              >
                 {t.hero.headline}
               </h1>
 
-              <p className="mt-7 max-w-2xl font-editorial-mono text-base font-medium leading-7 text-[#1f2119] sm:text-lg md:text-xl md:leading-8">
+              <p
+                className="animate-section-reveal mt-7 max-w-2xl font-editorial-mono text-base font-medium leading-7 text-[var(--color-ink)] sm:text-lg md:text-xl md:leading-8"
+                style={{ animationDelay: "300ms" }}
+              >
                 {t.hero.support}
               </p>
 
-              <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
+              <div
+                className="animate-section-reveal mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row"
+                style={{ animationDelay: "420ms" }}
+              >
                 <Link
                   href="/talk"
-                  className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#1f2119] px-7 py-3.5 font-editorial-mono text-xs font-bold uppercase tracking-wider text-white transition-all hover:-translate-y-0.5 hover:bg-[#2f6b45] hover:shadow-xl"
+                  className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#1f2119] px-7 py-3.5 font-editorial-mono text-xs font-bold uppercase tracking-wider text-white transition-all hover:-translate-y-0.5 hover:bg-[#2f6b45] hover:shadow-xl dark:bg-[var(--color-ink)] dark:text-[var(--color-canvas)]"
                 >
                   {t.hero.primaryCta}
                   <span className="transition-transform group-hover:translate-x-1">→</span>
                 </Link>
                 <Link
                   href="#work"
-                  className="inline-flex min-h-12 items-center justify-center rounded-full border border-[#1f2119]/20 bg-white/60 px-7 py-3.5 font-editorial-mono text-xs font-bold uppercase tracking-wider text-[#1f2119] backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:border-[#2f6b45] hover:text-[#2f6b45]"
+                  className="inline-flex min-h-12 items-center justify-center rounded-full border border-[#1f2119]/20 bg-white/60 px-7 py-3.5 font-editorial-mono text-xs font-bold uppercase tracking-wider text-[var(--color-ink)] backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:border-[#2f6b45] hover:text-[var(--color-teal-text)] dark:border-[var(--color-border)] dark:bg-[var(--color-surface)]/60"
                 >
                   {t.hero.secondaryCta}
                 </Link>
@@ -141,7 +154,7 @@ export default function Portfolio() {
             </div>
           </div>
 
-          <div className="absolute bottom-6 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-2 text-[#1f2119]">
+          <div className="absolute bottom-6 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-2 text-[var(--color-ink)]">
             <span className="font-editorial-mono text-[9px] uppercase tracking-[0.3em]">
               {isFr ? "Défiler" : "Scroll"}
             </span>
@@ -153,8 +166,9 @@ export default function Portfolio() {
         {/* END: HeroSection */}
 
         {/* BEGIN: WorkShowcaseSection */}
+        <ScrollReveal>
         <section
-          className="relative overflow-hidden border-b border-[#ddd4c0] bg-[#f5f1e8] py-20 sm:py-28 lg:py-36"
+          className="relative overflow-hidden border-b border-[var(--color-border)] bg-[var(--color-canvas)] py-20 sm:py-28 lg:py-36"
           id="work"
         >
           <WaveBackdrop fill="#2f6b45" opacity={0.055} />
@@ -164,7 +178,7 @@ export default function Portfolio() {
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -right-10 top-8 hidden select-none font-editorial-serif text-[11rem] font-bold leading-none text-[#1f2119]/[0.035] lg:block"
+            className="pointer-events-none absolute -right-10 top-8 hidden select-none font-editorial-serif text-[11rem] font-bold leading-none text-[var(--color-ink)]/[0.035] lg:block"
           >
             01
           </div>
@@ -173,25 +187,25 @@ export default function Portfolio() {
             {/* Section Header */}
             <div className="mb-8 flex flex-col gap-5 sm:mb-12 md:flex-row md:items-end md:justify-between">
               <div className="max-w-3xl">
-                <div className="mb-4 flex items-center gap-3 font-editorial-mono text-[10px] uppercase tracking-[0.28em] text-[#2f6b45] sm:text-xs">
+                <div className="mb-4 flex items-center gap-3 font-editorial-mono text-[10px] uppercase tracking-[0.28em] text-[var(--color-teal-text)] sm:text-xs">
                   <span className="h-px w-8 bg-[#2f6b45]" />
                   <span>{isFr ? "Index / Réalisations" : "Index / Selected Work"}</span>
                 </div>
-                <h2 className="font-editorial-serif text-3xl tracking-tight text-[#1f2119] sm:text-5xl md:text-6xl">
+                <h2 className="font-editorial-serif text-3xl tracking-tight text-[var(--color-ink)] sm:text-5xl md:text-6xl">
                   {t.work.titlePrefix}
                 </h2>
-                <p className="mt-2 font-editorial-serif text-2xl font-normal italic text-[#585a49] sm:text-4xl">
+                <p className="mt-2 font-editorial-serif text-2xl font-normal italic text-[var(--color-ink-muted)] sm:text-4xl">
                   {t.work.titleSuffix}
                 </p>
               </div>
 
               <div className="flex flex-wrap items-center gap-3">
-                <span className="rounded-full border border-[#ddd4c0] bg-white/80 px-3 py-1.5 font-editorial-mono text-[10px] uppercase tracking-widest text-[#716d5e]">
+                <span className="rounded-full border border-[var(--color-border)] bg-[var(--color-surface)]/80 px-3 py-1.5 font-editorial-mono text-[10px] uppercase tracking-widest text-[var(--color-ink-muted)]">
                   {String(projects.length).padStart(2, "0")} {isFr ? "projets" : "projects"}
                 </span>
                 <Link
                   href="/work"
-                  className="group inline-flex items-center gap-2 rounded-full bg-[#1f2119] px-4 py-2.5 font-editorial-mono text-[11px] font-bold uppercase tracking-wider text-white transition-all hover:-translate-y-0.5 hover:bg-[#2f6b45] hover:shadow-lg"
+                  className="group inline-flex items-center gap-2 rounded-full bg-[#1f2119] px-4 py-2.5 font-editorial-mono text-[11px] font-bold uppercase tracking-wider text-white transition-all hover:-translate-y-0.5 hover:bg-[#2f6b45] hover:shadow-lg dark:bg-[var(--color-ink)] dark:text-[var(--color-canvas)]"
                 >
                   {t.work.viewArchive}
                   <span className="transition-transform group-hover:translate-x-1">→</span>
@@ -212,8 +226,8 @@ export default function Portfolio() {
                     onClick={() => setActiveProjectIndex(idx)}
                     className={`group relative overflow-hidden rounded-2xl border p-3 text-left transition-all duration-300 hover:-translate-y-1 sm:p-4 ${
                       isActive
-                        ? "border-[#1f2119] bg-[#1f2119] text-white shadow-xl"
-                        : "border-[#ddd4c0] bg-white/75 text-[#1f2119] hover:border-[#2f6b45]/60 hover:bg-white hover:shadow-lg"
+                        ? "border-[#1f2119] bg-[#1f2119] text-white shadow-xl dark:border-[var(--color-ink)] dark:bg-[var(--color-ink)] dark:text-[var(--color-canvas)]"
+                        : "border-[var(--color-border)] bg-white/75 text-[var(--color-ink)] hover:border-[#2f6b45]/60 hover:bg-[var(--color-subtle)] hover:shadow-lg dark:bg-[var(--color-surface)]/75"
                     }`}
                   >
                     <span
@@ -224,14 +238,14 @@ export default function Portfolio() {
                     <div className="mb-3 flex items-center justify-between gap-2">
                       <span
                         className={`rounded-md px-2 py-1 font-editorial-mono text-[10px] font-bold tracking-widest ${
-                          isActive ? "bg-[#93c08a]/15 text-[#93c08a]" : "bg-[#ece7da] text-[#c0802c]"
+                          isActive ? "bg-[#93c08a]/15 text-[var(--color-teal-bright)]" : "bg-[var(--color-subtle)] text-[#c0802c]"
                         }`}
                       >
                         {project.id}
                       </span>
                       <span
                         className={`font-editorial-mono text-[9px] uppercase tracking-wider ${
-                          isActive ? "text-stone-300" : "text-[#716d5e]"
+                          isActive ? "text-stone-300" : "text-[var(--color-ink-muted)]"
                         }`}
                       >
                         {project.year}
@@ -239,7 +253,7 @@ export default function Portfolio() {
                     </div>
                     <p
                       className={`mb-1 line-clamp-2 font-editorial-mono text-[9px] uppercase leading-snug tracking-wider ${
-                        isActive ? "text-stone-300" : "text-[#716d5e]"
+                        isActive ? "text-stone-300" : "text-[var(--color-ink-muted)]"
                       }`}
                     >
                       {project.category}
@@ -350,9 +364,11 @@ export default function Portfolio() {
             </div>
           </div>
         </section>
+        </ScrollReveal>
         {/* END: WorkShowcaseSection */}
 
         {/* BEGIN: CapabilitiesMatrixSection */}
+        <ScrollReveal>
         <section
           className="relative overflow-hidden border-b border-[#363d2b] bg-[#0d110a] py-20 text-white sm:py-28 lg:py-36"
           id="matrix"
@@ -376,7 +392,7 @@ export default function Portfolio() {
           <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-12">
             <div className="mb-12 grid gap-8 lg:grid-cols-12 lg:items-end lg:mb-20">
               <div className="lg:col-span-8">
-                <div className="mb-4 flex items-center gap-3 font-editorial-mono text-[10px] uppercase tracking-[0.28em] text-[#93c08a] sm:text-xs">
+                <div className="mb-4 flex items-center gap-3 font-editorial-mono text-[10px] uppercase tracking-[0.28em] text-[var(--color-teal-bright)] sm:text-xs">
                   <span className="h-px w-8 bg-[#93c08a]" />
                   <span>{t.matrix.badge}</span>
                 </div>
@@ -441,7 +457,7 @@ export default function Portfolio() {
                       <span className={`font-editorial-mono text-[10px] font-bold uppercase tracking-widest ${column.accentText}`}>
                         {isFr ? "Voir la discipline" : "View discipline"}
                       </span>
-                      <span className="flex h-8 w-8 items-center justify-center rounded-full border border-white/10 text-stone-300 transition-all duration-300 group-hover:border-[#93c08a]/60 group-hover:bg-[#93c08a]/10 group-hover:text-[#93c08a]">
+                      <span className="flex h-8 w-8 items-center justify-center rounded-full border border-white/10 text-stone-300 transition-all duration-300 group-hover:border-[#93c08a]/60 group-hover:bg-[#93c08a]/10 group-hover:text-[var(--color-teal-bright)]">
                         →
                       </span>
                     </div>
@@ -451,9 +467,11 @@ export default function Portfolio() {
             </div>
           </div>
         </section>
+        </ScrollReveal>
         {/* END: CapabilitiesMatrixSection */}
 
         {/* BEGIN: ExperimentsLabSection */}
+        <ScrollReveal>
         <section
           className="relative overflow-hidden border-b border-[#363d2b] bg-[#0b0f08] py-20 sm:py-28 lg:py-36"
           id="experiments"
@@ -478,7 +496,7 @@ export default function Portfolio() {
             {/* Header */}
             <div className="mb-10 grid gap-6 sm:mb-16 lg:grid-cols-12 lg:items-end">
               <div className="lg:col-span-8">
-                <div className="mb-4 flex items-center gap-3 font-editorial-mono text-[10px] uppercase tracking-[0.28em] text-[#93c08a] sm:text-xs">
+                <div className="mb-4 flex items-center gap-3 font-editorial-mono text-[10px] uppercase tracking-[0.28em] text-[var(--color-teal-bright)] sm:text-xs">
                   <span className="h-px w-8 bg-[#93c08a]" />
                   <span>{t.experiments.badge}</span>
                 </div>
@@ -493,7 +511,7 @@ export default function Portfolio() {
                 </span>
                 <Link
                   href="/experiments"
-                  className="group inline-flex items-center gap-2 rounded-full bg-[#93c08a] px-4 py-2.5 font-editorial-mono text-[11px] font-bold uppercase tracking-wider text-[#0b0f08] transition-all hover:-translate-y-0.5 hover:bg-white"
+                  className="group inline-flex items-center gap-2 rounded-full bg-[#93c08a] px-4 py-2.5 font-editorial-mono text-[11px] font-bold uppercase tracking-wider text-[#0b0f08] transition-all hover:-translate-y-0.5 hover:bg-[var(--color-subtle)]"
                 >
                   {t.experiments.viewAll}
                   <span className="transition-transform group-hover:translate-x-1">→</span>
@@ -507,7 +525,7 @@ export default function Portfolio() {
                 <Link
                   key={experiment.title}
                   href="/experiments"
-                  className={`group relative flex min-h-[20rem] flex-col overflow-hidden rounded-[1.5rem] border border-white/10 bg-white/[0.045] p-5 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-white/20 hover:bg-white/[0.075] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#93c08a] sm:p-7 ${experiment.span} ${
+                  className={`group relative flex min-h-[20rem] flex-col overflow-hidden rounded-[1.5rem] border border-white/10 bg-white/[0.045] p-5 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-white/20 hover:bg-[var(--color-subtle)]/[0.075] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#93c08a] sm:p-7 ${experiment.span} ${
                     idx % 2 === 1 ? "md:translate-y-4 xl:translate-y-0" : ""
                   }`}
                 >
@@ -531,7 +549,7 @@ export default function Portfolio() {
                   </div>
 
                   <div className="relative mt-auto pt-10">
-                    <h3 className="max-w-md font-editorial-serif text-2xl font-bold leading-tight text-white transition-colors group-hover:text-[#93c08a] sm:text-3xl">
+                    <h3 className="max-w-md font-editorial-serif text-2xl font-bold leading-tight text-white transition-colors group-hover:text-[var(--color-teal-bright)] sm:text-3xl">
                       {experiment.title}
                     </h3>
                     <p className="mt-3 max-w-lg font-editorial-mono text-[11px] leading-relaxed text-stone-400 sm:text-xs">
@@ -539,7 +557,7 @@ export default function Portfolio() {
                     </p>
 
                     <div className="mt-6 flex items-center justify-end gap-3 border-t border-white/10 pt-4">
-                      <span className="flex h-8 w-8 items-center justify-center rounded-full border border-white/10 text-stone-300 transition-all duration-300 group-hover:border-[#93c08a]/60 group-hover:bg-[#93c08a]/10 group-hover:text-[#93c08a]">
+                      <span className="flex h-8 w-8 items-center justify-center rounded-full border border-white/10 text-stone-300 transition-all duration-300 group-hover:border-[#93c08a]/60 group-hover:bg-[#93c08a]/10 group-hover:text-[var(--color-teal-bright)]">
                         →
                       </span>
                     </div>
@@ -550,26 +568,28 @@ export default function Portfolio() {
 
             <div className="mt-6 flex flex-col gap-2 border-t border-white/10 pt-5 font-editorial-mono text-[10px] uppercase tracking-[0.22em] text-stone-500 sm:flex-row sm:items-center sm:justify-between">
               <span>{isFr ? "Laboratoire interactif · composants testés en production" : "Interactive lab · components tested in production"}</span>
-              <span className="text-[#93c08a]">{isFr ? "● système en ligne" : "● system online"}</span>
+              <span className="text-[var(--color-teal-bright)]">{isFr ? "● système en ligne" : "● system online"}</span>
             </div>
           </div>
         </section>
+        </ScrollReveal>
         {/* END: ExperimentsLabSection */}
 
         {/* BEGIN: CallToActionSection */}
+        <ScrollReveal>
         <section
-          className="relative overflow-hidden border-b border-[#ddd4c0] bg-[#f5f1e8] py-20 sm:py-28 lg:py-36"
+          className="relative overflow-hidden border-b border-[var(--color-border)] bg-[var(--color-canvas)] py-20 sm:py-28 lg:py-36"
           id="contact"
         >
           <WaveBackdrop fill="#2f6b45" opacity={0.055} />
           <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-12 text-center">
-            <h2 className="font-editorial-serif text-4xl sm:text-6xl lg:text-8xl text-[#1f2119] tracking-tight mb-3 sm:mb-4 font-normal">
+            <h2 className="font-editorial-serif text-4xl sm:text-6xl lg:text-8xl text-[var(--color-ink)] tracking-tight mb-3 sm:mb-4 font-normal">
               {t.contact.title}
             </h2>
-            <p className="font-editorial-mono text-xs sm:text-sm uppercase tracking-widest text-[#716d5e] mb-6 sm:mb-8 max-w-xl mx-auto">
+            <p className="font-editorial-mono text-xs sm:text-sm uppercase tracking-widest text-[var(--color-ink-muted)] mb-6 sm:mb-8 max-w-xl mx-auto">
               {t.contact.badge}
             </p>
-            <p className="font-editorial-serif italic text-xl sm:text-3xl text-[#585a49] max-w-2xl mx-auto mb-8 sm:mb-10 leading-relaxed">
+            <p className="font-editorial-serif italic text-xl sm:text-3xl text-[var(--color-ink-muted)] max-w-2xl mx-auto mb-8 sm:mb-10 leading-relaxed">
               {t.contact.lead}
             </p>
 
@@ -590,12 +610,13 @@ export default function Portfolio() {
               </Link>
             </div>
 
-            <div className="mt-8 sm:mt-10 flex items-center justify-center gap-2 text-xs font-editorial-mono text-[#716d5e]">
+            <div className="mt-8 sm:mt-10 flex items-center justify-center gap-2 text-xs font-editorial-mono text-[var(--color-ink-muted)]">
               <span className="w-2 h-2 rounded-full bg-[#93c08a] animate-pulse" />
               <span>{t.contact.responseTime}</span>
             </div>
           </div>
         </section>
+        </ScrollReveal>
         {/* END: CallToActionSection */}
       </main>
 

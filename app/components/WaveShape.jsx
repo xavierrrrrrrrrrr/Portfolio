@@ -57,7 +57,7 @@ export function WaveBackdrop({ className = "", fill = "currentColor", opacity = 
       aria-hidden="true"
       className={`pointer-events-none absolute inset-0 h-full w-full ${className}`}
       viewBox="0 0 1600 600"
-      preserveAspectRatio="xMidYMid slice"
+      preserveAspectRatio="none"
     >
       <path
         d="M0 330 C180 270 360 430 540 360 C720 290 900 450 1080 380 C1260 310 1380 390 1600 350 V600 H0 Z"

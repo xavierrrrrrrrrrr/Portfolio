@@ -505,13 +505,13 @@ export default function CrtMonitor() {
           {!isPowerOn ? (
             <div className="z-10 flex flex-col items-center justify-center text-center p-3">
               <div className="w-2 h-0.5 bg-white shadow-[0_0_8px_white] animate-pulse" />
-              <span className="mt-2 text-[8px] sm:text-[10px] font-editorial-mono text-[#8b8774] tracking-widest uppercase">
+              <span className="mt-2 text-[8px] sm:text-[10px] font-editorial-mono text-[var(--color-ink-muted)] tracking-widest uppercase">
                 {language === "fr" ? "[ TÉLÉVISEUR ÉTEINT ]" : "[ CRT POWER OFF ]"}
               </span>
             </div>
           ) : isSwitching ? (
             <div className="z-10 absolute inset-0 bg-[#1b2014] flex items-center justify-center">
-              <div className="text-[8px] sm:text-[10px] font-editorial-mono text-[#93c08a] tracking-widest animate-pulse">
+              <div className="text-[8px] sm:text-[10px] font-editorial-mono text-[var(--color-teal-bright)] tracking-widest animate-pulse">
                 &gt;&gt; TUNING CH-0{channel} &lt;&lt;
               </div>
             </div>
@@ -520,10 +520,10 @@ export default function CrtMonitor() {
               {/* Channel 1: Terminal text */}
               {channel === 1 && (
                 <div className="z-10 text-center p-2 sm:p-4">
-                  <span className="font-editorial-serif italic text-lg sm:text-2xl md:text-3xl text-[#93c08a] font-bold tracking-wider drop-shadow-[0_0_8px_rgba(147,192,138,0.8)]">
+                  <span className="font-editorial-serif italic text-lg sm:text-2xl md:text-3xl text-[var(--color-teal-bright)] font-bold tracking-wider drop-shadow-[0_0_8px_rgba(147,192,138,0.8)]">
                     {t.tv.ch1Title}
                   </span>
-                  <p className="font-editorial-mono text-[8px] sm:text-[11px] text-[#93c08a]/90 mt-1 sm:mt-2 leading-relaxed">
+                  <p className="font-editorial-mono text-[8px] sm:text-[11px] text-[var(--color-teal-bright)]/90 mt-1 sm:mt-2 leading-relaxed">
                     {t.tv.ch1Sub1}
                     <br />
                     &gt; mtl: {clock || "--:--:--"} ET · latency: {latency}ms · {fps}fps
@@ -531,7 +531,7 @@ export default function CrtMonitor() {
                     &gt; reserved slots:{" "}
                     {reservedSlots === null ? "…" : reservedSlots}
                   </p>
-                  <div className="mt-1 sm:mt-2 text-[7px] sm:text-[9px] font-editorial-mono text-[#93c08a]/80">
+                  <div className="mt-1 sm:mt-2 text-[7px] sm:text-[9px] font-editorial-mono text-[var(--color-teal-bright)]/80">
                     &gt; node: mtl-edge-01 [ACTIVE]
                   </div>
                 </div>
@@ -540,7 +540,7 @@ export default function CrtMonitor() {
               {/* Channels 2, 3, 4: Canvas rendering with HUD info */}
               {(channel === 2 || channel === 3 || channel === 4) && (
                 <div className="absolute inset-0 flex flex-col justify-between p-1.5 sm:p-3 z-10 pointer-events-none">
-                  <div className="flex justify-between items-center text-[7px] sm:text-[9px] font-editorial-mono text-[#93c08a]/90 drop-shadow-[0_0_4px_rgba(147,192,138,0.6)]">
+                  <div className="flex justify-between items-center text-[7px] sm:text-[9px] font-editorial-mono text-[var(--color-teal-bright)]/90 drop-shadow-[0_0_4px_rgba(147,192,138,0.6)]">
                     <span className="font-bold tracking-widest uppercase truncate max-w-[100px] sm:max-w-[130px]">
                       {channel === 2 && t.tv.ch2Title}
                       {channel === 3 && t.tv.ch3Title}
@@ -558,7 +558,7 @@ export default function CrtMonitor() {
                     className="w-full h-full object-contain my-auto"
                   />
 
-                  <div className="flex justify-between items-center text-[7px] sm:text-[9px] font-editorial-mono text-[#93c08a]/80">
+                  <div className="flex justify-between items-center text-[7px] sm:text-[9px] font-editorial-mono text-[var(--color-teal-bright)]/80">
                     <span className="truncate max-w-[100px] sm:max-w-[130px]">
                       {channel === 2 && "440.0Hz · STEREO"}
                       {channel === 3 && "Petite-Nation · 200 OK"}
@@ -570,7 +570,7 @@ export default function CrtMonitor() {
               )}
 
               {/* Bottom Power / Channel Bar */}
-              <div className="absolute bottom-1 text-[7px] sm:text-[9px] font-editorial-mono text-[#716d5e] tracking-tighter z-10 px-1 text-center truncate max-w-full">
+              <div className="absolute bottom-1 text-[7px] sm:text-[9px] font-editorial-mono text-[var(--color-ink-muted)] tracking-tighter z-10 px-1 text-center truncate max-w-full">
                 {audioError
                   ? "♪ AUDIO STREAM UNAVAILABLE"
                   : isPlaying
@@ -690,7 +690,7 @@ export default function CrtMonitor() {
       {/* Model & Instruction footer label */}
       <div className="mt-2.5 sm:mt-3 pt-2 border-t border-stone-400/60 flex justify-between items-center text-[7px] sm:text-[8px] font-editorial-mono text-stone-600">
         <span className="font-bold tracking-wider">{t.tv.model}</span>
-        <span className="text-[#2f6b45] font-bold">{t.tv.vsync}</span>
+        <span className="text-[var(--color-teal-text)] font-bold">{t.tv.vsync}</span>
         <span className="hidden sm:inline uppercase text-stone-500">
           {t.tv.knobHint}
         </span>

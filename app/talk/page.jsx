@@ -338,7 +338,7 @@ export default function LetsTalkPage() {
         <div className="mb-6 sm:mb-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-xs uppercase tracking-wider text-[#716d5e] transition-colors hover:text-[#2f6b45] font-medium"
+            className="inline-flex items-center gap-2 text-xs uppercase tracking-wider text-[var(--color-ink-muted)] transition-colors hover:text-[var(--color-teal-text)] font-medium"
           >
             <span>←</span>
             <span>{isFr ? "Retour à l'accueil" : "Back to Home"}</span>
@@ -347,7 +347,7 @@ export default function LetsTalkPage() {
           <button
             type="button"
             onClick={toggleDbLog}
-            className="text-xs font-bold text-[#585a49] hover:text-[#2f6b45] flex items-center gap-2 cursor-pointer bg-white px-3.5 py-1.5 rounded-full border border-[#ddd4c0] shadow-2xs transition-all hover:border-[#c5bca7]"
+            className="text-xs font-bold text-[var(--color-ink-muted)] hover:text-[var(--color-teal-text)] flex items-center gap-2 cursor-pointer bg-white px-3.5 py-1.5 rounded-full border border-[var(--color-border)] shadow-2xs transition-all hover:border-[#c5bca7]"
           >
             <span className="w-2 h-2 rounded-full bg-[#2f6b45]" />
             <span>
@@ -378,7 +378,7 @@ export default function LetsTalkPage() {
               <button
                 type="button"
                 onClick={fetchInquiries}
-                className="shrink-0 cursor-pointer rounded-full bg-[#93c08a] px-3 py-1.5 text-xs font-bold text-[#0e120b] transition-colors hover:bg-white"
+                className="shrink-0 cursor-pointer rounded-full bg-[#93c08a] px-3 py-1.5 text-xs font-bold text-[#0e120b] transition-colors hover:bg-[var(--color-subtle)]"
               >
                 {loadingDb ? "..." : isFr ? "Actualiser" : "Refresh"}
               </button>
@@ -411,8 +411,8 @@ export default function LetsTalkPage() {
                   </thead>
                   <tbody className="divide-y divide-white/5">
                     {dbInquiries.map((inq) => (
-                      <tr key={inq.id} className="text-stone-200 hover:bg-white/5">
-                        <td className="py-2.5 pr-4 text-[#93c08a] font-bold whitespace-nowrap">
+                      <tr key={inq.id} className="text-stone-200 hover:bg-[var(--color-subtle)]/5">
+                        <td className="py-2.5 pr-4 text-[var(--color-teal-bright)] font-bold whitespace-nowrap">
                           #XB-{String(inq.id).padStart(4, "0")}
                         </td>
                         <td className="py-2.5 pr-4 text-stone-300 whitespace-nowrap">
@@ -435,11 +435,11 @@ export default function LetsTalkPage() {
           title={
             isFr ? (
               <>
-                Parlons de votre <span className="text-[#2f6b45] italic">projet.</span>
+                Parlons de votre <span className="text-[var(--color-teal-text)] italic">projet.</span>
               </>
             ) : (
               <>
-                Let’s build <span className="text-[#2f6b45] italic">together.</span>
+                Let’s build <span className="text-[var(--color-teal-text)] italic">together.</span>
               </>
             )
           }
@@ -459,10 +459,10 @@ export default function LetsTalkPage() {
               <span className="text-[10px] uppercase font-bold tracking-widest text-[#c0802c]">
                 {isFr ? "Courriel direct" : "Direct Dispatch"}
               </span>
-              <h3 className="font-editorial-serif text-xl sm:text-2xl font-bold text-[#1f2119] mt-1 mb-2 truncate">
+              <h3 className="font-editorial-serif text-xl sm:text-2xl font-bold text-[var(--color-ink)] mt-1 mb-2 truncate">
                 xavier@xboudreault.dev
               </h3>
-              <p className="text-xs text-[#585a49] mb-4 leading-relaxed">
+              <p className="text-xs text-[var(--color-ink-muted)] mb-4 leading-relaxed">
                 {isFr
                   ? "Idéal pour l'envoi de cahiers des charges, de spécifications techniques ou de propositions de partenariat."
                   : "Best for RFP documents, technical specs, or detailed partnership briefs."}
@@ -485,26 +485,26 @@ export default function LetsTalkPage() {
             </div>
 
             {/* B2B Process / What Happens Next Card */}
-            <div className="rounded-[1.5rem] border border-[#ddd4c0] bg-[#ece7da] p-5 sm:p-6 space-y-4">
+            <div className="rounded-[1.5rem] border border-[var(--color-border)] bg-[var(--color-subtle)] p-5 sm:p-6 space-y-4">
               <div>
-                <span className="text-[10px] uppercase font-bold tracking-widest text-[#716d5e]">
+                <span className="text-[10px] uppercase font-bold tracking-widest text-[var(--color-ink-muted)]">
                   {isFr ? "Processus B2B" : "How We Work"}
                 </span>
-                <h3 className="font-editorial-serif text-xl font-bold text-[#1f2119] mt-0.5">
+                <h3 className="font-editorial-serif text-xl font-bold text-[var(--color-ink)] mt-0.5">
                   {isFr ? "De l'idée au lancement" : "From brief to launch"}
                 </h3>
               </div>
 
-              <ol className="space-y-3.5 text-xs">
+              <ol className="space-y-4 font-editorial-serif text-[15px] leading-relaxed">
                 <li className="flex items-start gap-3">
-                  <span className="w-6 h-6 rounded-full bg-[#1f2119] text-white font-bold flex items-center justify-center text-[10px] shrink-0">
+                  <span className="w-6 h-6 rounded-full bg-[#1f2119] text-white font-bold flex items-center justify-center font-editorial-mono text-[10px] shrink-0">
                     01
                   </span>
                   <div>
-                    <p className="font-bold text-[#1f2119]">
+                    <p className="font-semibold text-[var(--color-ink)]">
                       {isFr ? "Révision sous 24h" : "Personal review within 24h"}
                     </p>
-                    <p className="text-[#585a49] mt-0.5 leading-relaxed">
+                    <p className="text-[var(--color-ink-muted)] mt-0.5 leading-relaxed">
                       {isFr
                         ? "Analyse directe de vos objectifs, contraintes et priorités d'affaires."
                         : "Direct assessment of your product goals, stack, and commercial timeline."}
@@ -512,14 +512,14 @@ export default function LetsTalkPage() {
                   </div>
                 </li>
                 <li className="flex items-start gap-3">
-                  <span className="w-6 h-6 rounded-full bg-[#fffdf8] text-[#1f2119] border border-[#d2c9b4] font-bold flex items-center justify-center text-[10px] shrink-0">
+                  <span className="w-6 h-6 rounded-full bg-[var(--color-surface)] text-[var(--color-ink)] border border-[#d2c9b4] font-bold flex items-center justify-center font-editorial-mono text-[10px] shrink-0">
                     02
                   </span>
                   <div>
-                    <p className="font-bold text-[#1f2119]">
+                    <p className="font-semibold text-[var(--color-ink)]">
                       {isFr ? "Appel de cadrage (30 min)" : "30-min architecture call"}
                     </p>
-                    <p className="text-[#585a49] mt-0.5 leading-relaxed">
+                    <p className="text-[var(--color-ink-muted)] mt-0.5 leading-relaxed">
                       {isFr
                         ? "Choisissez votre date directement dans le formulaire pour verrouiller un créneau."
                         : "Pick your preferred date & slot right inside the inquiry form."}
@@ -527,14 +527,14 @@ export default function LetsTalkPage() {
                   </div>
                 </li>
                 <li className="flex items-start gap-3">
-                  <span className="w-6 h-6 rounded-full bg-[#fffdf8] text-[#1f2119] border border-[#d2c9b4] font-bold flex items-center justify-center text-[10px] shrink-0">
+                  <span className="w-6 h-6 rounded-full bg-[var(--color-surface)] text-[var(--color-ink)] border border-[#d2c9b4] font-bold flex items-center justify-center font-editorial-mono text-[10px] shrink-0">
                     03
                   </span>
                   <div>
-                    <p className="font-bold text-[#1f2119]">
+                    <p className="font-semibold text-[var(--color-ink)]">
                       {isFr ? "Proposition claire & forfaitaire" : "Fixed-scope roadmap & quote"}
                     </p>
-                    <p className="text-[#585a49] mt-0.5 leading-relaxed">
+                    <p className="text-[var(--color-ink-muted)] mt-0.5 leading-relaxed">
                       {isFr
                         ? "Livrables précis, jalons hebdomadaires et budget sans surprise."
                         : "Clear deliverables, weekly milestones, and transparent pricing."}
@@ -550,13 +550,13 @@ export default function LetsTalkPage() {
           <div className="surface-card order-1 p-5 sm:p-8 lg:order-2 lg:col-span-8 lg:p-10">
             {isSubmitted ? (
               <div className="text-center py-8 sm:py-12 space-y-4 sm:space-y-5" aria-live="polite">
-                <div className="w-14 sm:w-16 h-14 sm:h-16 rounded-full bg-[#e7edda] text-[#2f6b45] border border-[#2f6b45]/20 flex items-center justify-center text-2xl sm:text-3xl mx-auto font-bold">
+                <div className="w-14 sm:w-16 h-14 sm:h-16 rounded-full bg-[#e7edda] text-[var(--color-teal-text)] border border-[#2f6b45]/20 flex items-center justify-center text-2xl sm:text-3xl mx-auto font-bold">
                   ✓
                 </div>
-                <h3 className="font-editorial-serif text-2xl sm:text-4xl font-bold text-[#1f2119]">
+                <h3 className="font-editorial-serif text-2xl sm:text-4xl font-bold text-[var(--color-ink)]">
                   {isFr ? "Demande enregistrée en base de données !" : "Inquiry Saved in Database!"}
                 </h3>
-                <p className="font-editorial-mono text-xs sm:text-sm text-[#585a49] max-w-md mx-auto leading-relaxed">
+                <p className="font-editorial-mono text-xs sm:text-sm text-[var(--color-ink-muted)] max-w-md mx-auto leading-relaxed">
                   {submittedSummary?.hasCall
                     ? isFr
                       ? `Merci ${formData.name}. Votre dossier (${refId}) et votre demande d'appel pour le ${submittedSummary.dayLabel} à ${submittedSummary.slot} ont été enregistrés.`
@@ -567,7 +567,7 @@ export default function LetsTalkPage() {
                 </p>
 
                 <div className="max-w-md space-y-1 rounded-2xl border border-[#363d2b] bg-[#12160e] p-3.5 text-left font-editorial-mono text-[11px] text-stone-300 shadow-inner sm:p-4 sm:text-xs">
-                  <div className="text-[#93c08a]">$ sqlite3 data/inquiries.db</div>
+                  <div className="text-[var(--color-teal-bright)]">$ sqlite3 data/inquiries.db</div>
                   <div className="text-stone-400">
                     &gt; INSERT INTO inquiries (...) VALUES (...)
                   </div>
@@ -579,7 +579,7 @@ export default function LetsTalkPage() {
                         ? " · Courriel seulement"
                         : " · Email brief only"}
                   </div>
-                  <div className="text-[#93c08a]">
+                  <div className="text-[var(--color-teal-bright)]">
                     {isFr ? "-- statut : OK, ligne insérée" : "-- status: OK, 1 row inserted"}
                     <span className="inline-block w-2 h-3 bg-[#93c08a] ml-1 animate-pulse align-middle" />
                   </div>
@@ -602,7 +602,7 @@ export default function LetsTalkPage() {
                       setIsSubmitted(false);
                       setFormData({ name: "", email: "", company: "", message: "", website: "" });
                     }}
-                    className="text-xs uppercase tracking-wider text-[#2f6b45] hover:text-[#27573a] underline font-bold px-4 py-2.5 cursor-pointer"
+                    className="text-xs uppercase tracking-wider text-[var(--color-teal-text)] hover:text-[var(--color-teal-text)] underline font-bold px-4 py-2.5 cursor-pointer"
                   >
                     {isFr ? "Envoyer un autre message" : "Send another inquiry"}
                   </button>
@@ -611,16 +611,16 @@ export default function LetsTalkPage() {
             ) : (
               <form onSubmit={handleSubmit} className="space-y-7 sm:space-y-8">
                 {/* Form Header */}
-                <div className="pb-5 border-b border-[#ddd4c0] flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                <div className="pb-5 border-b border-[var(--color-border)] flex flex-col sm:flex-row sm:items-end justify-between gap-2">
                   <div>
                     <span className="text-[10px] uppercase font-bold tracking-widest text-[#c0802c] block mb-1">
                       {isFr ? "Cadrage & Réservation" : "Project Brief & Call Booking"}
                     </span>
-                    <h2 className="font-editorial-serif text-2xl sm:text-3xl font-bold text-[#1f2119]">
+                    <h2 className="font-editorial-serif text-2xl sm:text-3xl font-bold text-[var(--color-ink)]">
                       {isFr ? "Fiche de cadrage projet" : "Project Inquiry Sheet"}
                     </h2>
                   </div>
-                  <span className="self-start rounded-full border border-[#2f6b45]/20 bg-[#e7edda] px-2.5 py-1 text-[11px] font-bold text-[#2f6b45] sm:self-auto">
+                  <span className="self-start rounded-full border border-[#2f6b45]/20 bg-[#e7edda] px-2.5 py-1 text-[11px] font-bold text-[var(--color-teal-text)] sm:self-auto">
                     ● {isFr ? "Réponse < 24h" : "Reply < 24h"}
                   </span>
                 </div>
@@ -646,17 +646,17 @@ export default function LetsTalkPage() {
                 {/* STEP 01: Contact Details */}
                 <section className="space-y-4">
                   <div className="flex items-center gap-2">
-                    <span className="w-5 h-5 rounded bg-[#ece7da] text-[#1f2119] text-[10px] font-bold flex items-center justify-center">
+                    <span className="w-5 h-5 rounded bg-[var(--color-subtle)] text-[var(--color-ink)] text-[10px] font-bold flex items-center justify-center">
                       01
                     </span>
-                    <h3 className="text-xs uppercase tracking-widest font-bold text-[#1f2119]">
+                    <h3 className="text-xs uppercase tracking-widest font-bold text-[var(--color-ink)]">
                       {isFr ? "Vos coordonnées" : "Your Details"}
                     </h3>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-[11px] uppercase tracking-wider font-bold text-[#585a49] mb-1.5">
+                      <label className="block text-[11px] uppercase tracking-wider font-bold text-[var(--color-ink-muted)] mb-1.5">
                         {isFr ? "Nom complet *" : "Your Name *"}
                       </label>
                       <input
@@ -669,7 +669,7 @@ export default function LetsTalkPage() {
                       />
                     </div>
                     <div>
-                      <label className="block text-[11px] uppercase tracking-wider font-bold text-[#585a49] mb-1.5">
+                      <label className="block text-[11px] uppercase tracking-wider font-bold text-[var(--color-ink-muted)] mb-1.5">
                         {isFr ? "Courriel professionnel *" : "Work Email *"}
                       </label>
                       <input
@@ -684,7 +684,7 @@ export default function LetsTalkPage() {
                   </div>
 
                   <div>
-                    <label className="block text-[11px] uppercase tracking-wider font-bold text-[#585a49] mb-1.5">
+                    <label className="block text-[11px] uppercase tracking-wider font-bold text-[var(--color-ink-muted)] mb-1.5">
                       {isFr
                         ? "Entreprise ou site web existant (facultatif)"
                         : "Company or Current Website (Optional)"}
@@ -700,19 +700,19 @@ export default function LetsTalkPage() {
                 </section>
 
                 {/* STEP 02: Scope, Budget & Timeline */}
-                <section className="space-y-5 pt-2 border-t border-[#ddd4c0]">
+                <section className="space-y-5 pt-2 border-t border-[var(--color-border)]">
                   <div className="flex items-center gap-2 pt-3">
-                    <span className="w-5 h-5 rounded bg-[#ece7da] text-[#1f2119] text-[10px] font-bold flex items-center justify-center">
+                    <span className="w-5 h-5 rounded bg-[var(--color-subtle)] text-[var(--color-ink)] text-[10px] font-bold flex items-center justify-center">
                       02
                     </span>
-                    <h3 className="text-xs uppercase tracking-widest font-bold text-[#1f2119]">
+                    <h3 className="text-xs uppercase tracking-widest font-bold text-[var(--color-ink)]">
                       {isFr ? "Portée, budget & échéancier" : "Scope, Budget & Timeline"}
                     </h3>
                   </div>
 
                   {/* Service pills */}
                   <div>
-                    <label className="block text-[11px] uppercase tracking-wider font-bold text-[#585a49] mb-2">
+                    <label className="block text-[11px] uppercase tracking-wider font-bold text-[var(--color-ink-muted)] mb-2">
                       {isFr ? "Domaine d'intervention" : "Primary Service Scope"}
                     </label>
                     <div className="flex flex-wrap gap-2">
@@ -724,7 +724,7 @@ export default function LetsTalkPage() {
                           className={`rounded-full border px-3.5 py-2 text-xs transition-all cursor-pointer ${
                             serviceIndex === idx
                               ? "border-[#1f2119] bg-[#1f2119] font-bold text-white shadow-2xs"
-                              : "border-[#ddd4c0] bg-[#fffdf8] text-[#585a49] hover:border-[#c5bca7] hover:text-[#1f2119]"
+                              : "border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-ink-muted)] hover:border-[#c5bca7] hover:text-[var(--color-ink)]"
                           }`}
                         >
                           {s}
@@ -736,10 +736,10 @@ export default function LetsTalkPage() {
                   {/* Budget Range */}
                   <div>
                     <div className="flex justify-between items-center mb-2">
-                      <label className="block text-[11px] uppercase tracking-wider font-bold text-[#585a49]">
+                      <label className="block text-[11px] uppercase tracking-wider font-bold text-[var(--color-ink-muted)]">
                         {isFr ? "Enveloppe budgétaire estimée" : "Estimated Budget Range"}
                       </label>
-                      <span className="text-[10px] text-[#1f2119] font-bold bg-[#ece7da] px-2.5 py-0.5 rounded-full">
+                      <span className="text-[10px] text-[var(--color-ink)] font-bold bg-[var(--color-subtle)] px-2.5 py-0.5 rounded-full">
                         {isFr ? "Accessible dès 1k" : "Starting at $1k"}
                       </span>
                     </div>
@@ -752,7 +752,7 @@ export default function LetsTalkPage() {
                           className={`rounded-2xl border px-2 py-2.5 text-center text-xs transition-all cursor-pointer font-bold sm:px-3 ${
                             budgetIndex === idx
                               ? "border-[#1f2119] bg-[#1f2119] text-white shadow-2xs"
-                              : "border-[#ddd4c0] bg-[#fffdf8] text-[#585a49] hover:border-[#2f6b45]/40 hover:text-[#1f2119]"
+                              : "border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-ink-muted)] hover:border-[#2f6b45]/40 hover:text-[var(--color-ink)]"
                           }`}
                         >
                           {b}
@@ -763,7 +763,7 @@ export default function LetsTalkPage() {
 
                   {/* Timeline */}
                   <div>
-                    <label className="block text-[11px] uppercase tracking-wider font-bold text-[#585a49] mb-2">
+                    <label className="block text-[11px] uppercase tracking-wider font-bold text-[var(--color-ink-muted)] mb-2">
                       {isFr ? "Échéancier souhaité" : "Target Launch Timeline"}
                     </label>
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -775,7 +775,7 @@ export default function LetsTalkPage() {
                           className={`rounded-2xl border px-2 py-2 text-center text-xs transition-all cursor-pointer sm:px-3 ${
                             timelineIndex === idx
                               ? "border-[#1f2119] bg-[#1f2119] font-bold text-white shadow-2xs"
-                              : "border-[#ddd4c0] bg-[#fffdf8] text-[#585a49] hover:border-[#c5bca7] hover:text-[#1f2119]"
+                              : "border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-ink-muted)] hover:border-[#c5bca7] hover:text-[var(--color-ink)]"
                           }`}
                         >
                           {opt}
@@ -786,14 +786,14 @@ export default function LetsTalkPage() {
                 </section>
 
                 {/* STEP 03: Integrated Discovery Call Date & Time Picker */}
-                <section className="space-y-4 pt-2 border-t border-[#ddd4c0]">
+                <section className="space-y-4 pt-2 border-t border-[var(--color-border)]">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3">
                     <div className="flex items-center gap-2">
                       <span className="w-5 h-5 rounded bg-[#2f6b45] text-white text-[10px] font-bold flex items-center justify-center">
                         03
                       </span>
                       <div>
-                        <h3 className="text-xs uppercase tracking-widest font-bold text-[#1f2119]">
+                        <h3 className="text-xs uppercase tracking-widest font-bold text-[var(--color-ink)]">
                           {isFr
                             ? "Planifier un appel de cadrage (30 min)"
                             : "Schedule a 30-Min Intro Call"}
@@ -803,7 +803,7 @@ export default function LetsTalkPage() {
 
                     {/* Call vs Email-only Toggle */}
                     <div
-                      className="inline-flex self-start rounded-full border border-[#ddd4c0] bg-[#ece7da] p-1 text-[11px] sm:self-auto"
+                      className="inline-flex self-start rounded-full border border-[var(--color-border)] bg-[var(--color-subtle)] p-1 text-[11px] sm:self-auto"
                       role="group"
                       aria-label={isFr ? "Mode d'échange" : "Call preference"}
                     >
@@ -814,7 +814,7 @@ export default function LetsTalkPage() {
                         className={`cursor-pointer rounded-full px-3 py-1.5 font-bold transition-all ${
                           includeCall
                             ? "bg-[#2f6b45] text-white shadow-2xs"
-                            : "text-[#716d5e] hover:text-[#1f2119]"
+                            : "text-[var(--color-ink-muted)] hover:text-[var(--color-ink)]"
                         }`}
                       >
                         {isFr ? "Réserver un créneau" : "Book a Call"}
@@ -826,7 +826,7 @@ export default function LetsTalkPage() {
                         className={`cursor-pointer rounded-full px-3 py-1.5 font-bold transition-all ${
                           !includeCall
                             ? "bg-[#1f2119] text-white shadow-2xs"
-                            : "text-[#716d5e] hover:text-[#1f2119]"
+                            : "text-[var(--color-ink-muted)] hover:text-[var(--color-ink)]"
                         }`}
                       >
                         {isFr ? "Courriel seulement" : "Email Only"}
@@ -835,16 +835,16 @@ export default function LetsTalkPage() {
                   </div>
 
                   {includeCall ? (
-                    <div className="bg-[#f8f3e8] border border-[#ddd4c0] rounded-2xl p-4 sm:p-5 space-y-4">
+                    <div className="bg-[#f8f3e8] border border-[var(--color-border)] rounded-2xl p-4 sm:p-5 space-y-4">
                       <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-start">
                         {/* Calendar Week Grid (7 cols) */}
                         <div className="md:col-span-7 space-y-3">
                           <div className="flex items-center justify-between">
                             <div>
-                              <span className="text-[10px] uppercase tracking-wider font-bold text-[#716d5e] block">
+                              <span className="text-[10px] uppercase tracking-wider font-bold text-[var(--color-ink-muted)] block">
                                 {isFr ? "1. Choisir une date" : "1. Pick a Date"}
                               </span>
-                              <span className="font-editorial-serif text-base sm:text-lg font-bold text-[#1f2119]">
+                              <span className="font-editorial-serif text-base sm:text-lg font-bold text-[var(--color-ink)]">
                                 {visibleRangeLabel}
                               </span>
                             </div>
@@ -855,11 +855,11 @@ export default function LetsTalkPage() {
                                 onClick={() => setWeekPage((p) => Math.max(0, p - 1))}
                                 disabled={weekPage === 0}
                                 aria-label={isFr ? "Semaines précédentes" : "Previous 2 weeks"}
-                                className="w-8 h-8 rounded-full bg-[#fffdf8] border border-[#d2c9b4] hover:border-[#1f2119] disabled:opacity-35 disabled:hover:border-[#d2c9b4] flex items-center justify-center text-sm font-bold text-[#1f2119] transition-colors cursor-pointer disabled:cursor-not-allowed"
+                                className="w-8 h-8 rounded-full bg-[var(--color-surface)] border border-[#d2c9b4] hover:border-[#1f2119] disabled:opacity-35 disabled:hover:border-[#d2c9b4] flex items-center justify-center text-sm font-bold text-[var(--color-ink)] transition-colors cursor-pointer disabled:cursor-not-allowed"
                               >
                                 ‹
                               </button>
-                              <span className="text-[10px] font-bold text-[#716d5e] px-1">
+                              <span className="text-[10px] font-bold text-[var(--color-ink-muted)] px-1">
                                 {weekPage + 1}/{totalWeekPages}
                               </span>
                               <button
@@ -869,7 +869,7 @@ export default function LetsTalkPage() {
                                 }
                                 disabled={weekPage >= totalWeekPages - 1}
                                 aria-label={isFr ? "Semaines suivantes" : "Next 2 weeks"}
-                                className="w-8 h-8 rounded-full bg-[#fffdf8] border border-[#d2c9b4] hover:border-[#1f2119] disabled:opacity-35 disabled:hover:border-[#d2c9b4] flex items-center justify-center text-sm font-bold text-[#1f2119] transition-colors cursor-pointer disabled:cursor-not-allowed"
+                                className="w-8 h-8 rounded-full bg-[var(--color-surface)] border border-[#d2c9b4] hover:border-[#1f2119] disabled:opacity-35 disabled:hover:border-[#d2c9b4] flex items-center justify-center text-sm font-bold text-[var(--color-ink)] transition-colors cursor-pointer disabled:cursor-not-allowed"
                               >
                                 ›
                               </button>
@@ -881,7 +881,7 @@ export default function LetsTalkPage() {
                             {weekdayHeaders.map((label) => (
                               <div
                                 key={label}
-                                className="text-[10px] uppercase tracking-wider font-bold text-[#716d5e] py-1"
+                                className="text-[10px] uppercase tracking-wider font-bold text-[var(--color-ink-muted)] py-1"
                               >
                                 {label}
                               </div>
@@ -908,12 +908,12 @@ export default function LetsTalkPage() {
                                       aria-label={`${isFr ? day.fullDateFr : day.fullDateEn}`}
                                       className={`relative rounded-2xl border p-2 sm:p-2.5 flex flex-col items-center justify-center min-h-[66px] sm:min-h-[74px] transition-all ${
                                         day.isPast
-                                          ? "bg-[#ece7da] border-[#ddd4c0] text-[#c5bca7] cursor-not-allowed"
+                                          ? "bg-[var(--color-subtle)] border-[var(--color-border)] text-[#c5bca7] cursor-not-allowed"
                                           : unavailable
-                                            ? "bg-[#ece7da] border-[#ddd4c0] text-[#9b9480] cursor-not-allowed line-through"
+                                            ? "bg-[var(--color-subtle)] border-[var(--color-border)] text-[#9b9480] cursor-not-allowed line-through"
                                             : isSelected
                                               ? "bg-[#2f6b45] border-[#2f6b45] text-white shadow-sm ring-2 ring-[#2f6b45]/20 cursor-pointer"
-                                              : "bg-white border-[#ddd4c0] text-[#1f2119] hover:border-[#2f6b45] hover:bg-[#e7edda] cursor-pointer"
+                                              : "bg-white border-[var(--color-border)] text-[var(--color-ink)] hover:border-[#2f6b45] hover:bg-[#e7edda] cursor-pointer"
                                       }`}
                                     >
                                       <span
@@ -924,7 +924,7 @@ export default function LetsTalkPage() {
                                               ? "text-[#cfe0c8]"
                                               : day.isTomorrow
                                                 ? "text-[#c0802c]"
-                                                : "text-[#716d5e]"
+                                                : "text-[var(--color-ink-muted)]"
                                         }`}
                                       >
                                         {day.isTomorrow
@@ -972,12 +972,12 @@ export default function LetsTalkPage() {
                         </div>
 
                         {/* Time Slot Picker (5 cols) */}
-                        <div className="md:col-span-5 space-y-3 md:border-l md:border-[#ddd4c0] md:pl-5">
+                        <div className="md:col-span-5 space-y-3 md:border-l md:border-[var(--color-border)] md:pl-5">
                           <div>
-                            <span className="text-[10px] uppercase tracking-wider font-bold text-[#716d5e] block">
+                            <span className="text-[10px] uppercase tracking-wider font-bold text-[var(--color-ink-muted)] block">
                               {isFr ? "2. Choisir l'heure (HNE)" : "2. Pick a Time (EST)"}
                             </span>
-                            <span className="font-editorial-serif text-base sm:text-lg font-bold text-[#1f2119] capitalize">
+                            <span className="font-editorial-serif text-base sm:text-lg font-bold text-[var(--color-ink)] capitalize">
                               {isFr ? selectedDay.fullDateFr : selectedDay.fullDateEn}
                             </span>
                           </div>
@@ -995,20 +995,20 @@ export default function LetsTalkPage() {
                                   aria-pressed={isChosen}
                                   className={`w-full px-3.5 py-2.5 rounded-2xl border text-left transition-all flex items-center justify-between gap-2 ${
                                     slotBooked
-                                      ? "bg-[#ece7da] border-[#ddd4c0] text-[#9b9480] line-through cursor-not-allowed"
+                                      ? "bg-[var(--color-subtle)] border-[var(--color-border)] text-[#9b9480] line-through cursor-not-allowed"
                                       : isChosen
                                         ? "bg-[#2f6b45] border-[#2f6b45] text-white font-bold shadow-xs cursor-pointer"
-                                        : "bg-white border-[#ddd4c0] text-[#1f2119] hover:border-[#2f6b45] hover:bg-[#e7edda] cursor-pointer"
+                                        : "bg-white border-[var(--color-border)] text-[var(--color-ink)] hover:border-[#2f6b45] hover:bg-[#e7edda] cursor-pointer"
                                   }`}
                                 >
                                   <span className="text-xs font-bold">{slot}</span>
                                   <span
                                     className={`text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full font-bold ${
                                       slotBooked
-                                        ? "bg-[#ddd4c0] text-[#716d5e] no-underline"
+                                        ? "bg-[#ddd4c0] text-[var(--color-ink-muted)] no-underline"
                                         : isChosen
                                           ? "bg-white/20 text-white"
-                                          : "bg-[#e7edda] text-[#2f6b45]"
+                                          : "bg-[#e7edda] text-[var(--color-teal-text)]"
                                     }`}
                                   >
                                     {slotBooked
@@ -1024,7 +1024,7 @@ export default function LetsTalkPage() {
                             })}
                           </div>
 
-                          <p className="text-[10px] text-[#716d5e] leading-relaxed">
+                          <p className="text-[10px] text-[var(--color-ink-muted)] leading-relaxed">
                             {isFr
                               ? "Appel vidéo de 30 min · Fuseau horaire de Montréal (UTC-5)."
                               : "30-min video discovery call · Montreal time (UTC-5)."}
@@ -1033,23 +1033,23 @@ export default function LetsTalkPage() {
                       </div>
 
                       {/* Live Selected Slot Confirmation Bar */}
-                      <div className="pt-3 border-t border-[#ddd4c0] flex flex-wrap items-center justify-between gap-2 text-xs">
+                      <div className="pt-3 border-t border-[var(--color-border)] flex flex-wrap items-center justify-between gap-2 text-xs">
                         <div className="flex items-center gap-2">
                           <span className="w-2 h-2 shrink-0 rounded-full bg-[#2f6b45] animate-pulse" />
-                          <span className="text-[#585a49]">
+                          <span className="text-[var(--color-ink-muted)]">
                             {isFr ? "Créneau inclus :" : "Call slot attached:"}
                           </span>
-                          <strong className="text-[#1f2119] capitalize">
+                          <strong className="text-[var(--color-ink)] capitalize">
                             {isFr ? selectedDay.fullDateFr : selectedDay.fullDateEn} · {activeSlot}
                           </strong>
                         </div>
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-[#2f6b45] bg-white px-2.5 py-1 rounded-full border border-[#ddd4c0]">
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--color-teal-text)] bg-white px-2.5 py-1 rounded-full border border-[var(--color-border)]">
                           {isFr ? "Réservé à l'envoi" : "Reserved on submit"}
                         </span>
                       </div>
                     </div>
                   ) : (
-                    <div className="bg-[#f8f3e8] border border-[#ddd4c0] rounded-2xl p-4 text-xs text-[#585a49] flex items-center justify-between gap-3">
+                    <div className="bg-[#f8f3e8] border border-[var(--color-border)] rounded-2xl p-4 text-xs text-[var(--color-ink-muted)] flex items-center justify-between gap-3">
                       <span>
                         {isFr
                           ? "Aucun appel planifié — nous vous répondrons directement par courriel sous 24h."
@@ -1058,7 +1058,7 @@ export default function LetsTalkPage() {
                       <button
                         type="button"
                         onClick={() => setIncludeCall(true)}
-                        className="text-[#2f6b45] font-bold underline shrink-0 cursor-pointer"
+                        className="text-[var(--color-teal-text)] font-bold underline shrink-0 cursor-pointer"
                       >
                         {isFr ? "Choisir une date" : "Pick a date"}
                       </button>
@@ -1067,18 +1067,18 @@ export default function LetsTalkPage() {
                 </section>
 
                 {/* STEP 04: Message & Submit */}
-                <section className="space-y-4 pt-2 border-t border-[#ddd4c0]">
+                <section className="space-y-4 pt-2 border-t border-[var(--color-border)]">
                   <div className="flex items-center gap-2 pt-3">
-                    <span className="w-5 h-5 rounded bg-[#ece7da] text-[#1f2119] text-[10px] font-bold flex items-center justify-center">
+                    <span className="w-5 h-5 rounded bg-[var(--color-subtle)] text-[var(--color-ink)] text-[10px] font-bold flex items-center justify-center">
                       04
                     </span>
-                    <h3 className="text-xs uppercase tracking-widest font-bold text-[#1f2119]">
+                    <h3 className="text-xs uppercase tracking-widest font-bold text-[var(--color-ink)]">
                       {isFr ? "Votre projet" : "Project Overview"}
                     </h3>
                   </div>
 
                   <div>
-                    <label className="block text-[11px] uppercase tracking-wider font-bold text-[#585a49] mb-1.5">
+                    <label className="block text-[11px] uppercase tracking-wider font-bold text-[var(--color-ink-muted)] mb-1.5">
                       {isFr
                         ? "Objectifs ou exigences techniques *"
                         : "Project Overview or Architectural Requirements *"}
@@ -1098,12 +1098,12 @@ export default function LetsTalkPage() {
                   </div>
 
                   {/* Unified Submission Recap */}
-                  <div className="bg-[#ece7da] border border-[#ddd4c0] rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#585a49]">
+                  <div className="bg-[var(--color-subtle)] border border-[var(--color-border)] rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[var(--color-ink-muted)]">
                     <span className="truncate">
-                      <strong className="text-[#1f2119]">{serviceType}</strong> · {budget} ·{" "}
+                      <strong className="text-[var(--color-ink)]">{serviceType}</strong> · {budget} ·{" "}
                       {timeline}
                     </span>
-                    <span className="font-bold text-[#2f6b45] shrink-0 capitalize">
+                    <span className="font-bold text-[var(--color-teal-text)] shrink-0 capitalize">
                       {includeCall
                         ? `${isFr ? selectedDay.fullDateFr : selectedDay.fullDateEn} · ${activeSlot}`
                         : isFr

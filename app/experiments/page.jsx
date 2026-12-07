@@ -121,7 +121,7 @@ export default function ExperimentsPage() {
         <div className="mb-6 sm:mb-8">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-xs uppercase tracking-wider text-[#716d5e] transition-colors hover:text-[#2f6b45]"
+            className="inline-flex items-center gap-2 text-xs uppercase tracking-wider text-[var(--color-ink-muted)] transition-colors hover:text-[var(--color-teal-text)]"
           >
             <span>←</span>
             <span>{isFr ? "Retour à l'accueil" : "Back to Home"}</span>
@@ -143,28 +143,28 @@ export default function ExperimentsPage() {
         <div className="space-y-10 sm:space-y-16">
           {/* Station 01: Bespoke CRT Shader Pass */}
           <section className="surface-card p-5 sm:p-8 lg:p-10">
-            <div className="flex flex-wrap justify-between items-center pb-3 sm:pb-4 mb-4 sm:mb-6 border-b border-[#ddd4c0] gap-3">
+            <div className="flex flex-wrap justify-between items-center pb-3 sm:pb-4 mb-4 sm:mb-6 border-b border-[var(--color-border)] gap-3">
               <div className="flex items-center gap-2 sm:gap-3">
                 <span className="w-6 sm:w-7 h-6 sm:h-7 rounded-full bg-[#2f6b45] text-white flex items-center justify-center text-xs font-bold font-editorial-mono">
                   01
                 </span>
-                <span className="text-xs uppercase font-bold tracking-wider text-[#2f6b45]">
+                <span className="text-xs uppercase font-bold tracking-wider text-[var(--color-teal-text)]">
                   {isFr ? "Shader Interactif WebGL" : "Interactive GLSL Shader Pass"}
                 </span>
               </div>
-              <span className="bg-[#e7edda] text-[#2f6b45] border border-[#2f6b45]/20 text-[10px] font-bold uppercase px-2.5 py-1 rounded-full">
+              <span className="bg-[#e7edda] text-[var(--color-teal-text)] border border-[#2f6b45]/20 text-[10px] font-bold uppercase px-2.5 py-1 rounded-full">
                 ★ 428 stars · WebGL
               </span>
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center">
               <div className="lg:col-span-6 space-y-3 sm:space-y-4">
-                <h3 className="font-editorial-serif text-2xl sm:text-3xl font-bold text-[#1f2119]">
+                <h3 className="font-editorial-serif text-2xl sm:text-3xl font-bold text-[var(--color-ink)]">
                   {isFr
                     ? "Passe de post-traitement CRT avec phosphore"
                     : "Bespoke CRT Post-Processing Pass"}
                 </h3>
-                <p className="text-xs text-[#585a49] leading-relaxed">
+                <p className="text-xs text-[var(--color-ink-muted)] leading-relaxed">
                   {isFr
                     ? "Shader fragment reproduisant les rémanences de phosphore vert authentiques des moniteurs Sony Trinitron vintage de 1989. Ajustez les paramètres pour constater la réactivité en temps réel."
                     : "Reproducing authentic phosphor trails, scanline rasterization, and bezel vignette from 1989 Sony Trinitron CRTs. Tweak the live shader parameters below."}
@@ -225,7 +225,7 @@ export default function ExperimentsPage() {
               {/* Canvas viewport */}
               <div className="lg:col-span-6 flex justify-center">
                 <div className="w-full max-w-md rounded-2xl border-4 border-[#363d2b] bg-[#1b2014] p-3 shadow-xl relative overflow-hidden sm:border-[6px] sm:p-4">
-                  <div className="absolute top-2 left-4 text-[9px] font-mono text-[#93c08a]/80">
+                  <div className="absolute top-2 left-4 text-[9px] font-mono text-[var(--color-teal-bright)]/80">
                     GLSL_PASS_01 :: 60FPS
                   </div>
                   <canvas
@@ -236,7 +236,7 @@ export default function ExperimentsPage() {
                   />
                   <div className="mt-2 text-[9px] font-mono text-stone-400 flex justify-between">
                     <span>CANVAS 2D / SHADER EMULATION</span>
-                    <span className="text-[#93c08a] font-bold">● ACTIVE</span>
+                    <span className="text-[var(--color-teal-bright)] font-bold">● ACTIVE</span>
                   </div>
                 </div>
               </div>
@@ -245,7 +245,7 @@ export default function ExperimentsPage() {
 
           {/* Station 02: Fluid Type Scale Calculator */}
           <section className="surface-card p-5 sm:p-8 lg:p-10">
-            <div className="flex flex-wrap justify-between items-center pb-3 sm:pb-4 mb-4 sm:mb-6 border-b border-[#ddd4c0] gap-3">
+            <div className="flex flex-wrap justify-between items-center pb-3 sm:pb-4 mb-4 sm:mb-6 border-b border-[var(--color-border)] gap-3">
               <div className="flex items-center gap-2 sm:gap-3">
                 <span className="w-6 sm:w-7 h-6 sm:h-7 rounded-full bg-[#c0802c] text-white flex items-center justify-center text-xs font-bold font-editorial-mono">
                   02
@@ -261,12 +261,12 @@ export default function ExperimentsPage() {
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
               <div className="lg:col-span-6 space-y-3 sm:space-y-4">
-                <h3 className="font-editorial-serif text-2xl sm:text-3xl font-bold text-[#1f2119]">
+                <h3 className="font-editorial-serif text-2xl sm:text-3xl font-bold text-[var(--color-ink)]">
                   {isFr
                     ? "Générateur d'échelle typographique fluide"
                     : "Fluid Type Scale Calculator"}
                 </h3>
-                <p className="text-xs text-[#585a49] leading-relaxed">
+                <p className="text-xs text-[var(--color-ink-muted)] leading-relaxed">
                   {isFr
                     ? "Calcule automatiquement la formule CSS clamp() mathématiquement parfaite pour adapter vos titres éditoriaux sans sauts de mise en page abrupts."
                     : "Generates pure mathematical CSS clamp() values that scale headlines proportionally across viewport intervals with zero layout shift."}
@@ -275,7 +275,7 @@ export default function ExperimentsPage() {
                 {/* Input grid */}
                 <div className="grid grid-cols-2 gap-3 pt-2">
                   <div>
-                    <label className="text-[10px] uppercase font-bold text-[#716d5e] block mb-1">
+                    <label className="text-[10px] uppercase font-bold text-[var(--color-ink-muted)] block mb-1">
                       Min Font (rem)
                     </label>
                     <input
@@ -287,7 +287,7 @@ export default function ExperimentsPage() {
                     />
                   </div>
                   <div>
-                    <label className="text-[10px] uppercase font-bold text-[#716d5e] block mb-1">
+                    <label className="text-[10px] uppercase font-bold text-[var(--color-ink-muted)] block mb-1">
                       Max Font (rem)
                     </label>
                     <input
@@ -299,7 +299,7 @@ export default function ExperimentsPage() {
                     />
                   </div>
                   <div>
-                    <label className="text-[10px] uppercase font-bold text-[#716d5e] block mb-1">
+                    <label className="text-[10px] uppercase font-bold text-[var(--color-ink-muted)] block mb-1">
                       Min Viewport (px)
                     </label>
                     <input
@@ -311,7 +311,7 @@ export default function ExperimentsPage() {
                     />
                   </div>
                   <div>
-                    <label className="text-[10px] uppercase font-bold text-[#716d5e] block mb-1">
+                    <label className="text-[10px] uppercase font-bold text-[var(--color-ink-muted)] block mb-1">
                       Max Viewport (px)
                     </label>
                     <input
@@ -325,12 +325,12 @@ export default function ExperimentsPage() {
                 </div>
 
                 {/* Generated Code snippet */}
-                <div className="flex flex-col items-start justify-between gap-2 overflow-x-auto rounded-2xl bg-[#12160e] p-3 font-mono text-[11px] text-[#93c08a] sm:flex-row sm:items-center sm:p-4 sm:text-xs">
+                <div className="flex flex-col items-start justify-between gap-2 overflow-x-auto rounded-2xl bg-[#12160e] p-3 font-mono text-[11px] text-[var(--color-teal-bright)] sm:flex-row sm:items-center sm:p-4 sm:text-xs">
                   <span className="truncate max-w-full">font-size: {clampCode}</span>
                   <button
                     type="button"
                     onClick={copyClamp}
-                    className="shrink-0 cursor-pointer self-end rounded-full bg-[#93c08a] px-3 py-1.5 font-bold uppercase text-[10px] text-[#0e120b] transition-colors hover:bg-white sm:self-auto"
+                    className="shrink-0 cursor-pointer self-end rounded-full bg-[#93c08a] px-3 py-1.5 font-bold uppercase text-[10px] text-[#0e120b] transition-colors hover:bg-[var(--color-subtle)] sm:self-auto"
                   >
                     {copiedClamp ? "Copied!" : "Copy CSS"}
                   </button>
@@ -338,12 +338,12 @@ export default function ExperimentsPage() {
               </div>
 
               {/* Live Headline Preview */}
-              <div className="flex flex-col justify-center rounded-2xl border border-[#ddd4c0] bg-[#f8f3e8] p-5 min-h-[180px] sm:min-h-[200px] sm:p-6 lg:col-span-6">
-                <span className="text-[10px] uppercase font-bold text-[#716d5e] mb-3 tracking-widest block">
+              <div className="flex flex-col justify-center rounded-2xl border border-[var(--color-border)] bg-[#f8f3e8] p-5 min-h-[180px] sm:min-h-[200px] sm:p-6 lg:col-span-6">
+                <span className="text-[10px] uppercase font-bold text-[var(--color-ink-muted)] mb-3 tracking-widest block">
                   {isFr ? "Aperçu en direct" : "Live Render Preview"}
                 </span>
                 <p
-                  className="font-editorial-serif font-bold text-[#1f2119] leading-tight"
+                  className="font-editorial-serif font-bold text-[var(--color-ink)] leading-tight"
                   style={{
                     fontSize: `${Math.min(
                       maxFont,
@@ -355,7 +355,7 @@ export default function ExperimentsPage() {
                     ? "L'élégance de la typographie fluide."
                     : "The precision of fluid editorial typography."}
                 </p>
-                <span className="text-[10px] text-[#716d5e] mt-4">
+                <span className="text-[10px] text-[var(--color-ink-muted)] mt-4">
                   Calculated dynamically with CSS clamp() mathematics.
                 </span>
               </div>
@@ -364,28 +364,28 @@ export default function ExperimentsPage() {
 
           {/* Station 03: Zero-Bundle State Store */}
           <section className="surface-card p-5 sm:p-8 lg:p-10">
-            <div className="flex flex-wrap justify-between items-center pb-3 sm:pb-4 mb-4 sm:mb-6 border-b border-[#ddd4c0] gap-3">
+            <div className="flex flex-wrap justify-between items-center pb-3 sm:pb-4 mb-4 sm:mb-6 border-b border-[var(--color-border)] gap-3">
               <div className="flex items-center gap-2 sm:gap-3">
                 <span className="w-6 sm:w-7 h-6 sm:h-7 rounded-full bg-[#2f6b45] text-white flex items-center justify-center text-xs font-bold font-editorial-mono">
                   03
                 </span>
-                <span className="text-xs uppercase font-bold tracking-wider text-[#2f6b45]">
+                <span className="text-xs uppercase font-bold tracking-wider text-[var(--color-teal-text)]">
                   {isFr ? "Laboratoire de Performance" : "Microsecond Event Bus"}
                 </span>
               </div>
-              <span className="bg-[#e7edda] text-[#2f6b45] border border-[#2f6b45]/20 text-[10px] font-bold uppercase px-2.5 py-1 rounded-full">
+              <span className="bg-[#e7edda] text-[var(--color-teal-text)] border border-[#2f6b45]/20 text-[10px] font-bold uppercase px-2.5 py-1 rounded-full">
                 ★ 1.2k stars · MIT License
               </span>
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center">
               <div className="lg:col-span-6 space-y-3 sm:space-y-4">
-                <h3 className="font-editorial-serif text-2xl sm:text-3xl font-bold text-[#1f2119]">
+                <h3 className="font-editorial-serif text-2xl sm:text-3xl font-bold text-[var(--color-ink)]">
                   {isFr
                     ? "Bus d'événements ultra-léger (400 octets)"
                     : "Zero-Bundle Reactive State Store"}
                 </h3>
-                <p className="text-xs text-[#585a49] leading-relaxed">
+                <p className="text-xs text-[var(--color-ink-muted)] leading-relaxed">
                   {isFr
                     ? "Un micro-système de publication/abonnement sans aucune dépendance externe, exécutant les mutations d'état en fractions de microsecondes."
                     : "A pure 400-byte event bus executing state sync at near-zero runtime cost. Click the button to benchmark simulated dispatch latency."}
@@ -400,19 +400,19 @@ export default function ExperimentsPage() {
                     <span>{isFr ? "Déclencher un événement" : "Dispatch Event"}</span>{" "}
                     (#{eventCount})
                   </button>
-                  <span className="text-xs font-mono font-bold text-[#2f6b45]">
+                  <span className="text-xs font-mono font-bold text-[var(--color-teal-text)]">
                     ⏱ {lastLatency}ms latency
                   </span>
                 </div>
               </div>
 
               {/* Event Log Output */}
-              <div className="space-y-1.5 overflow-x-auto rounded-2xl border border-[#363d2b] bg-[#0e120b] p-4 font-mono text-[10px] text-[#93c08a] shadow-inner sm:p-5 sm:text-[11px] lg:col-span-6">
+              <div className="space-y-1.5 overflow-x-auto rounded-2xl border border-[#363d2b] bg-[#0e120b] p-4 font-mono text-[10px] text-[var(--color-teal-bright)] shadow-inner sm:p-5 sm:text-[11px] lg:col-span-6">
                 <div className="text-[10px] text-stone-400 uppercase tracking-widest pb-2 border-b border-[#363d2b]">
                   EVENT LOG BUFFER [LIVE]
                 </div>
                 {eventLog.map((log, idx) => (
-                  <p key={idx} className={`truncate ${idx === 0 ? "font-bold text-[#cfe6cf]" : "text-[#93c08a]/60"}`}>
+                  <p key={idx} className={`truncate ${idx === 0 ? "font-bold text-[#cfe6cf]" : "text-[var(--color-teal-bright)]/60"}`}>
                     &gt; {log}
                   </p>
                 ))}
@@ -422,22 +422,22 @@ export default function ExperimentsPage() {
 
           {/* Station 04: Editorial Essay */}
           <section className="surface-card p-5 sm:p-8 lg:p-12">
-            <div className="flex flex-wrap justify-between items-center pb-3 sm:pb-4 mb-6 sm:mb-8 border-b border-[#ddd4c0] gap-3">
+            <div className="flex flex-wrap justify-between items-center pb-3 sm:pb-4 mb-6 sm:mb-8 border-b border-[var(--color-border)] gap-3">
               <div className="flex items-center gap-2 sm:gap-3">
                 <span className="w-6 sm:w-7 h-6 sm:h-7 rounded-full bg-[#1f2119] text-white flex items-center justify-center text-xs font-bold font-editorial-mono">
                   04
                 </span>
-                <span className="text-xs uppercase font-bold tracking-wider text-[#1f2119]">
+                <span className="text-xs uppercase font-bold tracking-wider text-[var(--color-ink)]">
                   {isFr ? "Essai Éditorial" : "Editorial Essay"}
                 </span>
               </div>
-              <span className="text-xs font-editorial-mono text-[#716d5e]">
+              <span className="text-xs font-editorial-mono text-[var(--color-ink-muted)]">
                 {isFr ? "Temps de lecture : 6 min" : "Reading Time: 6 min"}
               </span>
             </div>
 
             <article className="max-w-3xl mx-auto space-y-4 sm:space-y-6">
-              <h2 className="font-editorial-serif text-3xl sm:text-5xl font-bold text-[#1f2119] tracking-tight">
+              <h2 className="font-editorial-serif text-3xl sm:text-5xl font-bold text-[var(--color-ink)] tracking-tight">
                 {isFr
                   ? "Le mythe du pur spécialiste."
                   : "The Myth of the Pure Specialist."}
@@ -448,9 +448,9 @@ export default function ExperimentsPage() {
                   : "Why the future of software belongs to generalists who can write resilient code, compose typographic layouts, and think in holistic systems."}
               </p>
 
-              <div className="font-editorial-serif text-base sm:text-lg text-[#1f2119]/85 leading-relaxed space-y-4 pt-4 border-t border-[#ddd4c0]">
+              <div className="font-editorial-serif text-base sm:text-lg text-[var(--color-ink)]/85 leading-relaxed space-y-4 pt-4 border-t border-[var(--color-border)]">
                 <p>
-                  <span className="text-4xl float-left font-bold mr-2 text-[#2f6b45] leading-none">F</span>
+                  <span className="text-4xl float-left font-bold mr-2 text-[var(--color-teal-text)] leading-none">F</span>
                   {isFr
                     ? "Pendant plus d'une décennie, l'industrie technologique a glorifié l'hyper-spécialisation. On a divisé les équipes en silos étanches : les ingénieurs backend isolés dans leurs bases de données, les concepteurs frontend cantonnés à des composants préfabriqués, et les designers enfermés dans des maquettes statiques déconnectées des contraintes d'exécution."
                     : "For over a decade, the software industry fetishized hyper-specialization. Teams were carved into isolated silos: backend architects walled off inside databases, frontend engineers stitching together rigid UI libraries, and product designers locked inside static Figma prototypes detached from runtime reality."}
@@ -462,7 +462,7 @@ export default function ExperimentsPage() {
                     : "The consequence has been an ocean of homogenized, soulless software bloated with unnecessary abstraction layers. Yet the most memorable digital products — from early personal computers to modern flagships like Aménagement R.P. — have always emerged when engineering and visual craftsmanship are exercised by the same curious mind."}
                 </p>
 
-                <blockquote className="p-3.5 sm:p-4 bg-[#f5f1e8] border-l-4 border-[#2f6b45] rounded-r-lg italic text-base sm:text-xl text-[#1f2119] my-4 sm:my-6">
+                <blockquote className="p-3.5 sm:p-4 bg-[var(--color-canvas)] border-l-4 border-[#2f6b45] rounded-r-lg italic text-base sm:text-xl text-[var(--color-ink)] my-4 sm:my-6">
                   {isFr
                     ? "« Lorsque vous maîtrisez à la fois la physique du shader et l'ordonnancement des microservices, vous ne négociez plus avec les limites de la plateforme : vous les redéfinissez. »"
                     : "“When you understand both the mathematics of a shader and the latency of distributed edge functions, you stop negotiating with technical boundaries — you expand them.”"}
@@ -475,9 +475,9 @@ export default function ExperimentsPage() {
                 </p>
               </div>
 
-              <div className="pt-6 sm:pt-8 border-t border-[#ddd4c0] flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 text-xs font-editorial-mono text-[#716d5e]">
+              <div className="pt-6 sm:pt-8 border-t border-[var(--color-border)] flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 text-xs font-editorial-mono text-[var(--color-ink-muted)]">
                 <span>© Xavier Boudreault · Montreal, QC</span>
-                <Link href="/talk" className="text-[#2f6b45] font-bold hover:underline">
+                <Link href="/talk" className="text-[var(--color-teal-text)] font-bold hover:underline">
                   {isFr ? "Discuter de ces idées →" : "Discuss these ideas →"}
                 </Link>
               </div>

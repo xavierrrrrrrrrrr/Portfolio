@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { useLanguage } from "../context/LanguageContext";
 import { getProjects } from "../../data/projects";
@@ -42,7 +43,7 @@ export default function WorkPage() {
         <div className="mb-6 sm:mb-8">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-xs uppercase tracking-wider text-[#716d5e] transition-colors hover:text-[#2f6b45]"
+            className="inline-flex items-center gap-2 text-xs uppercase tracking-wider text-[var(--color-ink-muted)] transition-colors hover:text-[var(--color-teal-text)]"
           >
             <span>←</span>
             <span>{isFr ? "Retour à l'accueil" : "Back to Home"}</span>
@@ -76,7 +77,7 @@ export default function WorkPage() {
                 className={`text-xs px-3.5 sm:px-4 py-2 rounded-full border transition-all cursor-pointer font-bold ${
                   filter === c.key
                     ? "bg-[#1f2119] text-white border-[#1f2119] shadow-2xs"
-                    : "border-[#ddd4c0] bg-[#fffdf8]/80 text-[#585a49] hover:border-[#c5bca7] hover:text-[#1f2119]"
+                    : "border-[var(--color-border)] bg-[var(--color-surface)]/80 text-[var(--color-ink-muted)] hover:border-[#c5bca7] hover:text-[var(--color-ink)]"
                 }`}
               >
                 {c.label}
@@ -93,7 +94,7 @@ export default function WorkPage() {
               className="surface-card surface-card-hover p-5 sm:p-8 lg:p-10"
             >
               {/* Card Top Metadata */}
-              <div className="flex flex-wrap justify-between items-center pb-4 sm:pb-6 mb-4 sm:mb-6 border-b border-[#ddd4c0] text-xs font-editorial-mono gap-3">
+              <div className="flex flex-wrap justify-between items-center pb-4 sm:pb-6 mb-4 sm:mb-6 border-b border-[var(--color-border)] text-xs font-editorial-mono gap-3">
                 <div className="flex items-center gap-2 sm:gap-3">
                   <span className="w-7 sm:w-8 h-7 sm:h-8 rounded-lg bg-[#1f2119] text-white flex items-center justify-center font-bold text-xs">
                     {project.id}
@@ -104,7 +105,7 @@ export default function WorkPage() {
                   {project.clientType && (
                     <>
                       <span className="text-[#d2c9b4] hidden sm:inline">/</span>
-                      <span className="text-[#716d5e] hidden sm:inline">
+                      <span className="text-[var(--color-ink-muted)] hidden sm:inline">
                         {project.clientType}
                       </span>
                     </>
@@ -123,12 +124,12 @@ export default function WorkPage() {
                       <span>↗</span>
                     </a>
                   ) : (
-                    <span className="rounded-full border border-[#ddd4c0] bg-[#ece7da] px-3 py-1 font-editorial-mono text-[10px] font-bold uppercase tracking-wider text-[#1f2119] sm:text-[11px]">
+                    <span className="rounded-full border border-[var(--color-border)] bg-[var(--color-subtle)] px-3 py-1 font-editorial-mono text-[10px] font-bold uppercase tracking-wider text-[var(--color-ink)] sm:text-[11px]">
                       {project.status}
                     </span>
                   )}
                   {project.year && (
-                    <span className="rounded-full border border-[#ddd4c0] px-2.5 py-1 font-editorial-mono text-[10px] text-[#716d5e] sm:text-[11px]">
+                    <span className="rounded-full border border-[var(--color-border)] px-2.5 py-1 font-editorial-mono text-[10px] text-[var(--color-ink-muted)] sm:text-[11px]">
                       {project.year}
                     </span>
                   )}
@@ -137,12 +138,13 @@ export default function WorkPage() {
 
               {/* Project image */}
               {project.image && (
-                <div className="relative mb-4 aspect-[16/9] max-h-[320px] w-full overflow-hidden rounded-2xl border border-[#ddd4c0] sm:mb-6">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
+                <div className="relative mb-4 aspect-[16/9] max-h-[320px] w-full overflow-hidden rounded-2xl border border-[var(--color-border)] sm:mb-6">
+                  <Image
                     src={project.image}
                     alt={project.fullTitle}
-                    className="absolute inset-0 w-full h-full object-cover"
+                    fill
+                    sizes="(min-width: 1024px) 70vw, 100vw"
+                    className="object-cover"
                   />
                 </div>
               )}
@@ -150,10 +152,10 @@ export default function WorkPage() {
               {/* Main Info */}
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
                 <div className="lg:col-span-8 space-y-4">
-                  <h2 className="font-editorial-serif text-2xl sm:text-4xl font-bold text-[#1f2119]">
+                  <h2 className="font-editorial-serif text-2xl sm:text-4xl font-bold text-[var(--color-ink)]">
                     {project.fullTitle}
                   </h2>
-                  <p className="font-editorial-mono text-xs sm:text-sm text-[#585a49] leading-relaxed max-w-2xl">
+                  <p className="font-editorial-mono text-xs sm:text-sm text-[var(--color-ink-muted)] leading-relaxed max-w-2xl">
                     {project.description}
                   </p>
 
@@ -162,7 +164,7 @@ export default function WorkPage() {
                     {project.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="rounded-full border border-[#ddd4c0] bg-[#ece7da]/70 px-3 py-1 font-editorial-mono text-[11px] text-[#1f2119] transition-colors hover:border-[#2f6b45]/50 hover:text-[#2f6b45] sm:text-xs"
+                        className="rounded-full border border-[var(--color-border)] bg-[var(--color-subtle)]/70 px-3 py-1 font-editorial-mono text-[11px] text-[var(--color-ink)] transition-colors hover:border-[#2f6b45]/50 hover:text-[var(--color-teal-text)] sm:text-xs"
                       >
                         {tag}
                       </span>
@@ -171,16 +173,16 @@ export default function WorkPage() {
                 </div>
 
                 {/* Right Specs & Action */}
-                <div className="space-y-3 rounded-2xl border border-[#ddd4c0] bg-[#f8f3e8] p-4 sm:space-y-4 sm:p-5 lg:col-span-4">
+                <div className="space-y-3 rounded-2xl border border-[var(--color-border)] bg-[#f8f3e8] p-4 sm:space-y-4 sm:p-5 lg:col-span-4">
                   <div>
-                    <span className="text-[10px] uppercase font-bold text-[#716d5e] block mb-1">
+                    <span className="text-[10px] uppercase font-bold text-[var(--color-ink-muted)] block mb-1">
                       {isFr ? "Pile technique" : "Tech Stack"}
                     </span>
-                    <p className="text-xs text-[#585a49]">
+                    <p className="text-xs text-[var(--color-ink-muted)]">
                       {project.techHeader}
                     </p>
                   </div>
-                  <div className="pt-3 sm:pt-4 border-t border-[#ddd4c0]">
+                  <div className="pt-3 sm:pt-4 border-t border-[var(--color-border)]">
                     {project.link ? (
                       <a
                         href={project.link}

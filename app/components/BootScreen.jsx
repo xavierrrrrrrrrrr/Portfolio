@@ -63,7 +63,7 @@ export default function BootScreen() {
 
       {/* Fake CRT screen bezel */}
       <div className="relative w-full max-w-md bg-[#1b2014] border-4 border-[#363d2b] rounded-2xl p-5 sm:p-8 shadow-[0_0_60px_rgba(147,192,138,0.15)]">
-        <div className="flex justify-between items-center mb-5 sm:mb-7 text-[9px] sm:text-[10px] font-editorial-mono tracking-widest text-[#8b8774] uppercase">
+        <div className="flex justify-between items-center mb-5 sm:mb-7 text-[9px] sm:text-[10px] font-editorial-mono tracking-widest text-[var(--color-ink-muted)] uppercase">
           <span>XB-OS · KERNEL 2.6</span>
           <span className="flex items-center gap-1.5">
             <span className="w-1.5 h-1.5 rounded-full bg-[#c0802c] animate-ping" />
@@ -71,10 +71,10 @@ export default function BootScreen() {
           </span>
         </div>
 
-        <div className="font-editorial-mono text-[#93c08a] text-xs sm:text-sm leading-relaxed space-y-1.5 drop-shadow-[0_0_6px_rgba(147,192,138,0.6)]">
-          <p>&gt; mounting {pathname} ... <span className="text-[#93c08a]/80">OK</span></p>
-          <p>&gt; rendering view_tree ... <span className="text-[#93c08a]/80">OK</span></p>
-          <p>&gt; calibrating crt_phosphor ... <span className="text-[#93c08a]/80">OK</span></p>
+        <div className="font-editorial-mono text-[var(--color-teal-bright)] text-xs sm:text-sm leading-relaxed space-y-1.5 drop-shadow-[0_0_6px_rgba(147,192,138,0.6)]">
+          <p>&gt; mounting {pathname} ... <span className="text-[var(--color-teal-bright)]/80">OK</span></p>
+          <p>&gt; rendering view_tree ... <span className="text-[var(--color-teal-bright)]/80">OK</span></p>
+          <p>&gt; calibrating crt_phosphor ... <span className="text-[var(--color-teal-bright)]/80">OK</span></p>
           <p className="pt-2">
             &gt; progress: <span className="text-white font-bold">{Math.floor(bootProgress)}%</span>
             <span className="inline-block w-2 h-3.5 bg-[#93c08a] ml-1 animate-pulse align-middle" />
@@ -89,7 +89,7 @@ export default function BootScreen() {
           />
         </div>
 
-        <div className="mt-4 flex justify-between text-[8px] sm:text-[9px] font-editorial-mono text-[#716d5e] tracking-widest uppercase">
+        <div className="mt-4 flex justify-between text-[8px] sm:text-[9px] font-editorial-mono text-[var(--color-ink-muted)] tracking-widest uppercase">
           <span>SONY TRINITRON 1989</span>
           <span>PLEASE STAND BY</span>
         </div>
